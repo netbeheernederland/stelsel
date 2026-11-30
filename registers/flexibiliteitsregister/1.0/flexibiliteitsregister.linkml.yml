@@ -14,7 +14,7 @@ comments:
     - `Redispatchrestrictie`: bescherming
     - `Systeemkoppeling`: BritNed
     - `Redispatchcapaciteit`: biedplichtcontract
-    - grid connection: `Aansluiting`, `Allocatiepunt`, `Capaciteitssturingsdienst`, `Systeemkoppeling`, `Redispatchdeelname`
+    - grid connection: `Aansluiting`, `Allocatiepunt`, `Capaciteitssturingsdienst`, `Systeemkoppeling`, `Marktactiviteit`
     - probleem: `Redispatchbehoefte`
     - marktbericht: `Biedverzoek`
     - order: `Bieding redispatch`
@@ -26,6 +26,7 @@ prefixes:
   this: https://modellen.netbeheernederland.nl/stelsel/registers/flexibiliteitsregister#
   aansluitingenregister: https://modellen.netbeheernederland.nl/stelsel/registers/aansluitingenregister#
   marktpartijenregister: https://modellen.netbeheernederland.nl/stelsel/registers/marktpartijenregister#
+  marktactiviteitenregister: https://modellen.netbeheernederland.nl/stelsel/registers/marktactiviteitenregister#
   transporteenhedenregister: https://modellen.netbeheernederland.nl/stelsel/registers/transporteenhedenregister#
   sce: https://wetten.overheid.nl/jci1.3:c:BWBR0052336&
 imports:
@@ -202,7 +203,7 @@ classes:
         range: Code
       # relaties:
       onder:
-        range: Redispatchdeelname
+        range: Marktactiviteit
         required: true
         multivalued: false
         annotations:
@@ -254,8 +255,8 @@ classes:
         unit:
           ucum_code: MW
       # relaties:
-      deel van:
-        range: Redispatchdeelname
+      biedplicht bij:
+        range: Marktactiviteit
         required: true
         multivalued: false
         annotations:
@@ -311,40 +312,6 @@ classes:
         annotations:
           inverse_cardinality: "0..1"
           volgt_tijdlijn_geldigheid: true
-  Redispatchdeelname:
-    class_uri: Redispatchdeelname
-    see_also:
-      - sce:hoofdstuk=9&paragraaf=9.2&artikel=9.17&g=2026-07-01
-    description: registratie van deelname aan congestiebeheer
-    annotations:
-      tijdlijn_geldigheid: true
-    slots:
-      - EAN-code
-    attributes:
-      # relaties:
-      van:
-        comments:
-          - Deze relatie is afgeleid uit het marktactiviteitenregister.
-        range: Marktpartijsubregistratie
-        required: true
-        multivalued: false
-        annotations:
-          inverse_cardinality: "*"
-      op:
-        comments:
-          - Per allocatiepunt kan er maximaal één redispatchdeelname zijn.
-        range: Any
-        exactly_one_of:
-          - range: Allocatiepunt
-          - range: Systeemkoppeling
-        required: true
-        multivalued: true
-        annotations:
-          inverse_cardinality: "*"
-    unique_keys:
-      identificatie:
-        unique_key_slots:
-          - EAN-code
   Capaciteitssturingsdienst:
     class_uri: Capaciteitssturingsdienst
     description: dienst waarbij een aangeslotene of een groep van aangeslotenen zich tegenover de systeembeheerder verplicht om voor een afgesproken periode een minimale of maximale capaciteit af te nemen of in te voeden
@@ -367,10 +334,8 @@ classes:
         unit:
           ucum_code: MW
       # relaties:
-      op:
-        comments:
-          - Als later de `Aansluiting` eventueel wordt gesplitst in `Aansluitrecht` en `Transportrecht` (vanwege de groepstransportovereenkomst), dan hoort deze relatie naar `Transportrecht` te gaan.
-        range: Aansluiting
+      onder:
+        range: Marktactiviteit
         required: true
         multivalued: false
         annotations:
@@ -378,7 +343,7 @@ classes:
     unique_keys:
       identificatie:
         unique_key_slots:
-          - EAN-code
+          - onder
   Wijze van activering:
     class_uri: Wijze-van-activering
     description: vastgelegde methode waarmee een capaciteitsdienst wordt geactiveerd
@@ -640,14 +605,10 @@ classes:
     class_uri: aansluitingenregister:Aansluiting
     annotations:
       external_registry: Aansluitingenregister
-  Allocatiepunt:
-    class_uri: aansluitingenregister:Allocatiepunt
+  Marktactiviteit:
+    class_uri: marktactiviteitenregister:Marktactiviteit
     annotations:
-      external_registry: Aansluitingenregister
-  Systeemkoppeling:
-    class_uri: aansluitingenregister:Systeemkoppeling
-    annotations:
-      external_registry: Aansluitingenregister
+      external_registry: Marktactiviteitenregister
   Marktpartijsubregistratie:
     class_uri: marktpartijenregister:Marktpartijsubregistratie
     annotations:

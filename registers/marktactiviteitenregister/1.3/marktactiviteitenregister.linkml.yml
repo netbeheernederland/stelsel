@@ -21,7 +21,7 @@ annotations:
     - `Systeemkoppeling` toegevoegd, omdat marktpartijen daarop actief kunnen zijn.
     - `Melding leveringsovereenkomst` vervallen: komt niet terug in de Regeling gegevensuitwisseling Energiewet.
     - `dynamische of tijdsafhankelijke leveringsprijs` toegevoegd, om te bepalen of een leverancier recht heeft op meetgegevens per kwartier.
-    - `ingangsdatum` toegevoegd en deel gemaakt van de identificatie van `Marktactiviteit` om 'reïncarnaties' op de geldigheidstijdlijn te voorkomen.
+    - `identificatie` toegevoegd om marktactiviteiten op groepen van aansluitingen, systeemkoppelingen of allocatiepunten mogelijk te maken.
 related_mappings:
   - begrip:ihyma #marktactiviteit
 
@@ -79,9 +79,9 @@ classes:
         comments:
           - Alleen van toepassing bij levering en teruglevering.
         range: Waarheidswaarde
-      ingangsdatum:
-        description: dag waarop de marktactiviteit aanvangt
-        range: Datum
+      identificatie:
+        description: unieke aanduiding waarmee iets binnen een gegeven context ondubbelzinnig herkenbaar is
+        range: Code
         required: true
       # relaties:
       op:
@@ -91,7 +91,7 @@ classes:
           - range: Allocatiepunt
           - range: Systeemkoppeling
         required: true
-        multivalued: false
+        multivalued: true
         annotations:
           inverse_cardinality: "*"
       van:
@@ -103,9 +103,7 @@ classes:
     unique_keys:
       identificatie:
         unique_key_slots:
-          - dienst
-          - ingangsdatum
-          - op
+          - identificatie
 
   # externe entiteiten:
   Aansluiting:
