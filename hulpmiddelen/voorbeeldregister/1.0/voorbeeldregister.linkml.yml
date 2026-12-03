@@ -52,12 +52,19 @@ classes:
       - begrip:voorbeeld # map op het exact overeenkomstige begrip
     # Er moet altijd een mapping zijn. Dus als er geen exact mapping bestaat, gebruik dan close_mappings, related_mappings, narrow_mappings of broad_mappings.
     description: exemplaar dat iets duidelijk maakt # definitie weglaten als er een exact mapping is
+    attributes:
+      identificatie: # gebruik de natuurlijke schrijfwijze
+        description: unieke aanduiding waarmee iets binnen een gegeven context ondubbelzinnig herkenbaar is
+        source: nen:nen-5825-2002-nl-83617 # bron waarop de term of definitie is gebaseerd (niet gebruiken in combinatie met exact_mappings)
+        required: true # bij verplichte registratie van de eigenschap
 
   # minimaal voorbeeld van een class (entiteitsoort):
   Minimaal voorbeeld:
     class_uri: Minimaal-voorbeeld
     is_a: Voorbeeld # bij specialisatie is een mapping niet vereist (want verankerd via de bovenliggende klasse)
     description: exemplaar dat duidelijk maakt wat men minimaal moet specificeren
+    annotations:
+      identificatie_binnen_specialisatie: true # geeft aan dat de combinatie van identificerende eigenschappen en relaties enkel uniek is binnen de context van deze subklasse
     attributes:
       minimale eigenschap: # gebruik de natuurlijke schrijfwijze, kleine letters
         exact_mappings:
@@ -74,16 +81,13 @@ classes:
       - Houd commentaren 'modulair'. Dat vereenvoudigt het onderhoud.
     annotations:
       tijdlijn_geldigheid: true # NEN 3610
+      identificatie_binnen_specialisatie: true # geeft aan dat de combinatie van identificerende eigenschappen en relaties enkel uniek is binnen de context van deze subklasse
     slots: # gebruik dit alleen wanneer je eigenschappen in meerdere klassen hergebruikt
       - EAN-code
     slot_usage: # hiermee kun je het slot aanpassen voor deze klasse
       EAN-code:
         required: true
     attributes: # attributes zijn lokaal gedefinieerde slots (voorkeur)
-      unieke voorbeeldcode: # gebruik de natuurlijke schrijfwijze
-        description: verzameling tekens om voorbeelden van elkaar te onderscheiden
-        source: nen:nen-5825-2002-nl-83617 # bron waarop de term of definitie is gebaseerd (alleen gebruik bij een eigen definitie/description)
-        required: true # bij verplichte registratie van de eigenschap
       aantal:
         description: hoeveelheid
         range: Geheel getal # Zie basistypen.yaml

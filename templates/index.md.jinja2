@@ -164,7 +164,16 @@
 
     {# specialization #}
     {%- if element.is_a -%}
-        {%- set _ = parts.items.append('Specialisatie van ' ~ link(element.is_a, true)) -%}
+        {%- if element.annotations.identificatie_binnen_specialisatie -%}
+           {%- set _ = parts.items.append('Specialisatie van ' ~ link(element.is_a, true) ~ ' met lokale identificatie (`#`)') -%}
+        {%- else -%}
+           {%- set _ = parts.items.append('Specialisatie van ' ~ link(element.is_a, true)) -%}
+        {%- endif -%}
+    {%- endif -%}
+
+    {# identificatie binnen specialisatie #}
+    {%- if element.annotations.identificatie_binnen_specialisatie -%}
+        {%- set _ = parts.items.append('\# identificatie uniek binnen specialisatie') -%}
     {%- endif -%}
 
     {# comments #}

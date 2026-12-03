@@ -66,6 +66,8 @@ classes:
     class_uri: Alternatieve-meterstand
     is_a: Meterstand
     description: in een dispuut door de wederpartij aangedragen vervangende meterstand
+    annotations:
+      identificatie_binnen_specialisatie: true
     attributes:
       # relaties:
       aangedragen in:
@@ -513,6 +515,8 @@ classes:
     class_uri: Vastgestelde-meterstand
     is_a: Meterstand
     description: officieel bevestigde meterstand
+    annotations:
+      identificatie_binnen_specialisatie: true
     attributes:
       # relaties:
       vastgesteld door:

@@ -68,6 +68,8 @@ Een entiteit die wordt omsloten door een andere entiteit is daarvan een speciali
 
 ![Overerving]({{ site.baseurl }}/assets/images/legenda5.drawio.svg)
 
+Standaard geldt dat de combinatie van identificerende eigenschappen en relaties (`#`) op de omvattende entiteit uniek is over alle specialisaties heen. Soms is die combinatie echter alleen uniek binnen elke afzonderlijke specialisatie. In dat geval spreken we van lokale identificatie en beginnen de namen van de specialisaties met een `#`.
+
 ## Tijdsaspecten
 
 Sommige entiteiten veranderen in de tijd. Denk aan een verzwaring van de aansluiting of adreswijziging. Als het van belang is om het verleden te reconstrueren of op de toekomst te anticiperen, dan zie je deze entiteiten geannoteerd met een kloksymbool (⏲). Voor meer informatie, zie de pagina over [Tijdlijnen](modelleurs/tijdlijnen).

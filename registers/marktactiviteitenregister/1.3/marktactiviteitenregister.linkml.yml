@@ -21,7 +21,7 @@ annotations:
     - `Systeemkoppeling` toegevoegd, omdat marktpartijen daarop actief kunnen zijn.
     - `Melding leveringsovereenkomst` vervallen: komt niet terug in de Regeling gegevensuitwisseling Energiewet.
     - `dynamische of tijdsafhankelijke leveringsprijs` toegevoegd, om te bepalen of een leverancier recht heeft op meetgegevens per kwartier.
-    - `identificatie` toegevoegd om marktactiviteiten op groepen van aansluitingen, systeemkoppelingen of allocatiepunten mogelijk te maken.
+    - Een `Marktactiviteit` kan nu relateren aan meer dan één item uit het Aansluitingenregister, voor bijvoorbeeld groepscongestiebeheersdiensten. Daarom heeft het een zelfstandige `identificatie` gekregen.
 related_mappings:
   - begrip:ihyma #marktactiviteit
 
