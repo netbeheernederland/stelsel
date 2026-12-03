@@ -171,11 +171,6 @@
         {%- endif -%}
     {%- endif -%}
 
-    {# identificatie binnen specialisatie #}
-    {%- if element.annotations.identificatie_binnen_specialisatie -%}
-        {%- set _ = parts.items.append('\# identificatie uniek binnen specialisatie') -%}
-    {%- endif -%}
-
     {# comments #}
     {%- if element.comments -%}
         {%- set _ = parts.items.append(element.comments | join(separator)) -%}
