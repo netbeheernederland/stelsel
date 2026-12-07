@@ -51,7 +51,7 @@ classes:
     class_uri: Capaciteitsdeling
     broad_mappings:
       - begrip:dwk8c #transportcapaciteit
-    description: relatie tussen routedelen waarbij hun transportcapaciteit bij gelijktijdig transport wordt begrensd door gedeelde netelementen
+    description: beperking van de gezamenlijke transportcapaciteit van meerdere transportroutes in een energienet doordat zij gebruikmaken van één of meer gedeelde netelementen
     attributes:
       noodcapaciteit:
         description: transportcapaciteit in alternatieve bedieningssituaties
@@ -79,7 +79,8 @@ classes:
           - tussen
   Geleidend netelement:
     class_uri: Geleidend-netelement
-    description: elementaire functionaliteit op een bepaalde plek in het energienet dat tenminste de (potentiële) geleiding van een energiedrager omvat
+    exact_mappings:
+      - begrip:76794
     annotations:
       tijdlijn_geldigheid: true
     slots:
@@ -121,7 +122,7 @@ classes:
           - identificatie
   Gelijktijdigheidsbeperking:
     class_uri: gelijktijdigheidsbeperking
-    description: beperking op het gelijktijdig actief zijn van routedelen
+    description: beperking in een energienet waardoor meerdere transportroutes niet tegelijkertijd in gebruik kunnen of mogen zijn voor het transporteren van energie
     attributes:
       # relaties:
       op:
@@ -169,16 +170,17 @@ classes:
           inverse_cardinality: "*"
   Knooppunt:
     class_uri: Knooppunt
-    description: begin- of eindpunt van één of meer routedelen
+    exact_mappings:
+      - begrip:n4sk8
     annotations:
       tijdlijn_geldigheid: true
     slots:
       - identificatie
     attributes:
-      netvlak:
-        description: deel van het energienet waarvoor geldt dat de netgebruikers aangesloten op dit deel van het net eenzelfde tarief in rekening krijgen
-        source: bge:g=2026-07-09
-        range: Netvlak
+      systeemvlak:
+        exact_mappings:
+          - begrip:gq244
+        range: Systeemvlak
         required: true
       voedingsgebied:
         description: deel van het aardoppervlak waarop de aan dit knooppunt gekoppelde overdrachtspunten van aansluitingen zich bevinden of zijn beoogd te worden gerealiseerd
@@ -215,7 +217,8 @@ classes:
           - identificatie
   Routedeel:
     class_uri: Routedeel
-    description: afzonderlijk relevante transportroute voor capaciteits- en faalscenario-analyse
+    exact_mappings:
+      - begrip:xfw8a
     comments:
       - Een routedeel is een afgebakende mogelijkheid voor het verplaatsen van energie. Deze afbakening is zodanig dat zij alle relevante capaciteits- en faalscenario's eenduidig representeert. Bij elektriciteit vormen de railsystemen typisch deze afbakening. Het railsysteem wordt functioneel toegerekend aan alle inkomende en uitgaande routedelen die er gebruik van maken, omdat dit voor capaciteitsdeling relevant is. Railkoppelingen hoeven niet als routedelen te worden gezien, tenzij zij, in uitzonderlijke gevallen, afzonderlijk relevante faalscenario's of capaciteitsbeperkingen introduceren.
       - Een routedeel heeft een ontwerprichting. Daarmee representeert het de transportstructuur zoals die is ontworpen, niet zoals zij incidenteel wordt gebruikt.
@@ -259,6 +262,8 @@ classes:
           - identificatie
   Transporteenheid:
     class_uri: Transporteenheid
+    exact_mappings:
+      - begrip:wrqpc
     description: samenhangende transportmogelijkheid op een verzameling knooppunten, waarvan de benutting niet onafhankelijk kan worden opgesplitst
     annotations:
       tijdlijn_geldigheid: true
@@ -267,7 +272,7 @@ classes:
     attributes:
       aanwezige transportcapaciteit:
         exact_mappings:
-          - begrip:2whwi #aanwezige transportcapaciteit
+          - begrip:2whwi
         range: Decimaal getal
         unit:
           ucum_code: MW
@@ -276,9 +281,10 @@ classes:
         range: Ontwerprichting
         required: true
       storingsreserveniveau:
-        description: aantal routedelen dat onbeschikbaar moet kunnen zijn zonder (lange) onderbreking van de transportdienst
+        exact_mappings:
+          - begrip:z7chc
         comments:
-          - Waarde 0 staat voor geen reserve (N-0). Waarde 1 staat voor enkelvoudige storingsreserve (N-1). Waarde 2 staat voor tweevoudige storingsreserve (N-2).
+          - Waarde `0` staat voor geen reserve (N-0). Waarde `1` staat voor enkelvoudige storingsreserve (N-1). Waarde `2` staat voor tweevoudige storingsreserve (N-2).
         range: Geheel getal
         required: true
       # relaties:
@@ -316,24 +322,6 @@ slots:
     required: true
 
 enums:
-  Netvlak:
-    description: deel van het energienet waarvoor geldt dat de netgebruikers aangesloten op dit deel van het net eenzelfde tarief in rekening krijgen
-    source: bce:g=2026-07-09
-    comments:
-      - Netvlakken hoeven niet altijd overeen te komen met een fysisch spanningsniveau.
-    permissible_values:
-      EHS:
-        description: extra hoogspanning
-      HS:
-        description: hoogspanning
-      TS:
-        description: tussenspanning
-      Trafo HS+TS / MS:
-      MS:
-        description: middenspanning
-      Trafo MS/LS:
-      LS:
-        description: laagspanning
   Ontwerprichting:
     permissible_values:
       stroomafwaarts:
@@ -346,6 +334,28 @@ enums:
     permissible_values:
       onderbroken:
       verbonden:
+  Systeemvlak:
+    permissible_values:
+      EHS:
+        meaning: begrip:esdhd
+      HS:
+        meaning: begrip:p8zjw
+      TS:
+        meaning: begrip:irw4s
+      Trafo HS+TS / MS:
+        meaning: begrip:feztm
+      MS:
+        meaning: begrip:mrhy7
+      Trafo MS/LS:
+        meaning: begrip:wdx6w
+      LS:
+        meaning: begrip:qi8ja
+      EHD:
+        meaning: begrip:anskq
+      HD:
+        meaning: begrip:9p2c3
+      LD:
+        meaning: begrip:f3ssk
 
 types:
   Multivlak:
