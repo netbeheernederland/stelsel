@@ -179,7 +179,7 @@ classes:
     attributes:
       systeemvlak:
         exact_mappings:
-          - begrip:gq244
+          - begrip:w8e9z
         range: Systeemvlak
         required: true
       voedingsgebied:
