@@ -1,0 +1,16 @@
+id: https://modellen.netbeheernederland.nl/stelsel/registers/congestiegebiedenregister
+name: congestiegebiedenregister
+title: Congestiegebiedenregister
+version: "1.0-draft"
+description: Het congestiegebiedenregister bevindt zich in een vroege fase van ontwikkeling en bevat daarom nog geen definities.
+prefixes:
+  linkml: https://w3id.org/linkml/
+  begrip: https://begrippen.netbeheernederland.nl/id/
+  this: https://modellen.netbeheernederland.nl/stelsel/registers/congestiegebiedenregister#
+  transporteenhedenregister: https://modellen.netbeheernederland.nl/stelsel/registers/transporteenhedenregister#
+default_prefix: this
+# imports:
+#   - ../../basiswaardesoorten
+default_range: Tekst
+related_mappings:
+  - begrip:7qmcr #congestiegebied
