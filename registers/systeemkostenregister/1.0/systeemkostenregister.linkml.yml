@@ -1,0 +1,19 @@
+id: https://modellen.netbeheernederland.nl/stelsel/registers/systeemkostenregister
+name: systeemkostenregister
+title: Systeemkostenregister
+version: "1.0-draft"
+description: Het systeemkostenregister bevindt zich in een vroege fase van ontwikkeling en bevat daarom nog geen definities.
+comments:
+  - "Dit model bevat uitsluitend de gegevens die in dit register autoritatief ontstaan of behouden moeten blijven. Gegevens die via de relatie met `Aansluiting` eenduidig uit andere registers zijn af te leiden (zoals tarieven, meterstanden en gegevens over de meetinrichting) zijn weggelaten. Dat de Energieregeling bepaalt dat leveranciers deze gegevens gecombineerd kunnen ophalen, wordt op technisch niveau ingevuld. Een uitzondering geldt voor `verbruik`, `herkomstindicatie` en `restvolume`: omdat de onderliggende kwartiergegevens (10 werkdagen) en tijdvakgegevens (24 maanden) in hun bronregisters een kortere wettelijke bewaartermijn hebben, zijn deze waarden na verloop van tijd niet meer uit andere registers af te leiden."
+see_also:
+  - rge:artikel=2.8
+prefixes:
+  linkml: https://w3id.org/linkml/
+  begrip: https://begrippen.netbeheernederland.nl/id/
+  this: https://modellen.netbeheernederland.nl/stelsel/registers/systeemkostenregister#
+  aansluitingenregister: https://modellen.netbeheernederland.nl/stelsel/registers/aansluitingenregister#
+  rge: https://www.internetconsultatie.nl/regeling_gegevensuitwisseling_energiewet/b1#
+default_prefix: this
+# imports:
+#   - ../../basiswaardesoorten
+default_range: Tekst

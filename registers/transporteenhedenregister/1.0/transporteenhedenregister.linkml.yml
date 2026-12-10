@@ -49,8 +49,6 @@ related_mappings:
 classes:
   Capaciteitsdeling:
     class_uri: Capaciteitsdeling
-    broad_mappings:
-      - begrip:dwk8c #transportcapaciteit
     description: beperking van de gezamenlijke transportcapaciteit van meerdere transportroutes in een energienet doordat zij gebruikmaken van één of meer gedeelde netelementen
     attributes:
       noodcapaciteit:

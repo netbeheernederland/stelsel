@@ -49,6 +49,7 @@ annotations:
     - `unieke EAN-code bij MLOEA` vervallen (zoals aangekondigd)
     - `Tarieftoepassing` vervangen door een directe relatie naar `Systeemtarief` (n.a.v. tijdsafhankelijke transporttarieven)
     - `leveringsrichting` toegevoegd (ontbrak)
+    - `Groep van strengen van lichtmasten` verwijderd: bestond om met elementaire tarieven te kunnen gaan werken in de markt, maar er is inmiddels gekozen om door te gaan met samengestelde tarieven in het tarievenregister.
 related_mappings:
   - begrip:gnhiy #aansluiting
 
@@ -374,31 +375,6 @@ classes:
         multivalued: false
         annotations:
           inverse_cardinality: "1..*"
-  Groep van strengen van lichtmasten:
-    class_uri: Groep-van-strengen-van-lichtmasten
-    description: verzameling van strengen van lichtmasten waarvan de aansluitingen eventueel ongeïdentificeerde overdrachtspunten bevatten
-    comments:
-      - Voorheen werden zogenaamde 'virtuele aansluitingen' geregistreerd (DIM). Dit register staat alleen de registratie van echte aansluitingen toe. De mooiste manier om een streng van lichtmasten te registreren, is als één aansluiting met één primair allocatiepunt en een overdrachtspunt per lichtmast. Is het aantal strengen bekend maar niet de verdeling van lichtmasten over die strengen, dan als één aansluiting/allocatiepunt/overdrachtspunt per streng, met al deze aansluitingen gegroepeerd in een groep van strengen van lichtmasten. Is het ook het aantal strengen niet bekend, dan als één aansluiting/allocatiepunt/overdrachtspunt. Al deze varianten leiden tot eenzelfde nettarief, volgens de afleidingsregels in het tarievenregister.
-    see_also:
-      - tce:hoofdstuk=3&paragraaf=3.3&artikel=3.3.3&g=2022-05-18
-    attributes:
-      totaal aantal overdrachtspunten:
-        description: som van het aantal overdrachtspunten van alle strengen in de groep, zowel de in dit register geïdentificeerde als niet-geïdentificeerde overdrachtspunten
-        comments:
-          - Gemeenten weten het aantal lichtmasten niet altijd per streng (of 'voedingspunt') op te geven.
-        range: Geheel getal
-      # relaties
-      in rekening te brengen bij:
-        range: Aansluiting
-        required: true
-        multivalued: false
-        annotations:
-          inverse_cardinality: "0..1"
-          volgt_tijdlijn_geldigheid: true
-    unique_keys:
-      identificatie:
-        unique_key_slots:
-          - in rekening te brengen bij
   Meettransformator:
     class_uri: Meettransformator
     annotations:
