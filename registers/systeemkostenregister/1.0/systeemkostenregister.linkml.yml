@@ -4,7 +4,7 @@ title: Systeemkostenregister
 version: "1.0-draft"
 description: Het systeemkostenregister bevindt zich in een vroege fase van ontwikkeling en bevat daarom nog geen definities.
 comments:
-  - "Dit model bevat uitsluitend de gegevens die in dit register autoritatief ontstaan of behouden moeten blijven. Gegevens die via de relatie met `Aansluiting` eenduidig uit andere registers zijn af te leiden (zoals tarieven, meterstanden en gegevens over de meetinrichting) zijn weggelaten. Dat de Regeling gegevensuitwisseling Energiewet bepaalt dat leveranciers deze gegevens gecombineerd kunnen ophalen, wordt op technisch niveau ingevuld. Een uitzondering geldt voor `verbruik`, `herkomstindicatie` en `restvolume`: omdat de onderliggende gegevens in hun bronregisters een kortere wettelijke bewaartermijn hebben, zijn deze waarden na verloop van tijd niet meer uit die andere registers af te leiden."
+  - "Dit model bevat uitsluitend de gegevens die in dit register autoritatief ontstaan (de vastgestelde bedragen en de daaraan ten grondslag liggende verbruiken en restvolumes). Gegevens die elders in het stelsel al als zelfstandig feit worden beheerd (zoals tarieven, meterstanden en gegevens over de meetinrichting) zijn via de relatie met `Aansluiting` herleidbaar en daarom in dit model niet opnieuw opgenomen. Dat de Regeling gegevensuitwisseling Energiewet bepaalt dat leveranciers deze gegevens gecombineerd kunnen ophalen, wordt op technisch niveau ingevuld."
 see_also:
   - rge:artikel=2.8
 prefixes:
