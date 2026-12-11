@@ -2,7 +2,7 @@ id: https://modellen.netbeheernederland.nl/stelsel/registers/systeemkostenregist
 name: systeemkostenregister
 title: Systeemkostenregister
 version: "1.0-draft"
-description: Het systeemkostenregister bevindt zich in een vroege fase van ontwikkeling en bevat daarom nog geen definities.
+description: Het systeemkostenregister legt de bedragen vast die distributiesysteembeheerders op grond van de Energiewet bij aangeslotenen in rekening brengen voor het transport van energie en het beheer van het net.
 comments:
   - "Dit model bevat uitsluitend de gegevens die in dit register autoritatief ontstaan (de vastgestelde bedragen en de daaraan ten grondslag liggende verbruiken en restvolumes). Gegevens die elders in het stelsel al als zelfstandig feit worden beheerd (zoals tarieven, meterstanden en gegevens over de meetinrichting) zijn via de relatie met `Aansluiting` herleidbaar en daarom in dit model niet opnieuw opgenomen. Dat de Regeling gegevensuitwisseling Energiewet bepaalt dat leveranciers deze gegevens gecombineerd kunnen ophalen, wordt op technisch niveau ingevuld."
 see_also:
@@ -14,6 +14,97 @@ prefixes:
   aansluitingenregister: https://modellen.netbeheernederland.nl/stelsel/registers/aansluitingenregister#
   rge: https://www.internetconsultatie.nl/regeling_gegevensuitwisseling_energiewet/b1#
 default_prefix: this
-# imports:
-#   - ../../basiswaardesoorten
+imports:
+  - ../../basiswaardesoorten
 default_range: Tekst
+related_mappings:
+  - begrip:4ekc2 #systeemkosten
+
+classes:
+  Transportkosten restvolume:
+    class_uri: Transportkosten-restvolume
+    is_a: Verbruiksafhankelijke transportkosten
+    exact_mappings:
+      - begrip:6rp4j
+    annotations:
+      identificatie_binnen_specialisatie: true
+    attributes:
+      restvolume:
+        description: verschil tussen het verbruik op basis van de dagovergangsmeterstanden en de som van de vastgestelde kwartierverbruiken in dezelfde periode
+        comments:
+          - De waarde kan positief of negatief zijn.
+        range: Decimaal getal
+        unit:
+          ucum_code: kWh
+  Verbruiksafhankelijke niet-tijdsafhankelijke transportkosten:
+    class_uri: Verbruiksafhankelijke-niet-tijdsafhankelijke-transportkosten
+    is_a: Verbruiksafhankelijke transportkosten
+    exact_mappings:
+      - begrip:q3hp7
+    attributes:
+      verbruik:
+        description: hoeveelheid afgenomen energie
+        range: Decimaal getal
+        required: true
+        unit:
+          ucum_code: kWh
+  Verbruiksafhankelijke tijdsafhankelijke transportkosten:
+    class_uri: Verbruiksafhankelijke-tijdsafhankelijke-transportkosten
+    is_a: Verbruiksafhankelijke transportkosten
+    exact_mappings:
+      - begrip:2jcky
+    attributes:
+      verbruik:
+        description: hoeveelheid afgenomen energie
+        range: Decimaal getal
+        required: true
+        unit:
+          ucum_code: kWh
+      herkomstindicatie:
+        description: oorsprong van een waarde
+        source: bce2026:g=2026-07-09
+        range: Herkomstindicatie
+        required: true
+  Verbruiksafhankelijke transportkosten:
+    class_uri: Verbruiksafhankelijke-transportkosten
+    exact_mappings:
+      - begrip:p9c84
+    attributes:
+      beginmoment:
+        description: eerste moment waarop iets geldt
+        range: Tijdstip
+        required: true
+      eindmoment:
+        description: eerste moment waarop iets niet meer geldt
+        range: Tijdstip
+        required: true
+      bedrag:
+        description: hoeveelheid euro's exclusief btw
+        comments:
+          - De waarde kan positief of negatief zijn.
+        range: Decimaal getal
+        required: true
+      # relaties:
+      voor:
+        range: Aansluiting
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - voor
+
+  # externe entiteiten:
+  Aansluiting:
+    class_uri: aansluitingenregister:Aansluiting
+    annotations:
+      external_registry: Aansluitingenregister
+
+enums:
+  Herkomstindicatie:
+    permissible_values:
+      berekend:
+      gemeten:
