@@ -54,7 +54,7 @@ classes:
       allocatiegroep:
         comments:
           - "Validatie bij een allocatiepunt bij aansluiting: gelijk aan de allocatiemethode, maar `DIM` als de allocatiemethode `telemetrie` is en de profielcategorie `OPC`."
-          - "Validatie bij een allocatiepunt bij netgebied: gelijk aan het type allocatiepunt."
+          - "Validatie bij een allocatiepunt bij systeemgebied: gelijk aan het type allocatiepunt."
           - "Validatie bij een overdrachtspunt (van netkoppeling): gelijk aan `NKP`."
         required: true
     attributes:
@@ -102,7 +102,7 @@ classes:
           - op
   Geaggregeerd toegerekend volume:
     class_uri: Geaggregeerd_toegerekend_volume
-    description: uitgewisselde energie met een netgebied, waarvan is verklaard dat zij een marktpartij toekomt
+    description: uitgewisselde energie met een systeemgebied, waarvan is verklaard dat zij een marktpartij toekomt
     comments:
       - Ook wel bekend als geaggregeerd allocatievolume dan wel reconciliatievolume.
     slots:
@@ -112,7 +112,6 @@ classes:
       - grootheid
       - proces
       - tariefperiode
-      - waarde
     attributes:
       profielcategorie:
         description: categorie van allocatiepunten op basis van objectief vast te stellen kenmerken en waarbij voor elk van deze categorieën een eigen, voor de desbetreffende categorie kenmerkende reeks profielfracties wordt vastgesteld
@@ -136,7 +135,7 @@ classes:
         annotations:
           inverse_cardinality: "*"
       in:
-        range: Netgebied
+        range: Systeemgebied
         required: false
         multivalued: false
         annotations:
@@ -162,8 +161,8 @@ classes:
           - per
   Maxverbruik:
     class_uri: Maxverbruik
-    description: bij een telemetriegrootverbruiker of ten behoeve van netverlies RNB in een uur gedurende de drie recentste volledig verstreken wintermaanden gemeten hoogste gasafname
-    source: bcg:g=2021-06-01
+    exact_mappings:
+      - begrip:6mcjr
     see_also:
       - iceg:hoofdstuk=2&paragraaf=2.1&artikel=2.1.5&z=2025-01-01&g=2025-01-01
     attributes:
@@ -197,7 +196,7 @@ classes:
         required: true
       # relaties:
       in:
-        range: Netgebied
+        range: Systeemgebied
         required: true
         multivalued: false
         annotations:
@@ -230,14 +229,14 @@ classes:
           - versie
   Transportverbruiksfactor:
     class_uri: Transportverbruiksfactor
-    description: getal waarmee het via een netgebied getransporteerde volume vermenigvuldigd moet worden om het transportafhankelijk netverlies (transportverbruik, TVB) te bepalen
+    description: getal waarmee het via een systeemgebied getransporteerde volume vermenigvuldigd moet worden om het transportafhankelijk netverlies (transportverbruik, TVB) te bepalen
     attributes:
       waarde:
         description: hoeveelheid waarmee vermenigvuldigd moet worden
         range: Reëel getal
       # relaties:
       in:
-        range: Netgebied
+        range: Systeemgebied
         required: true
         multivalued: false
         annotations:
@@ -256,8 +255,8 @@ classes:
     class_uri: marktpartijenregister:Marktpartijsubregistratie
     annotations:
       external_registry: Marktpartijenregister
-  Netgebied:
-    class_uri: aansluitingenregister:Netgebied
+  Systeemgebied:
+    class_uri: aansluitingenregister:Systeemgebied
     annotations:
       external_registry: Aansluitingenregister
   Overdrachtspunt:

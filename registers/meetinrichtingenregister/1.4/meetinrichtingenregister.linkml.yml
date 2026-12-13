@@ -31,7 +31,7 @@ related_mappings:
 classes:
   Grootverbruikmeetinrichting:
     class_uri: Grootverbruikmeetinrichting
-    description: Meetinrichting bij een grootverbruikaansluiting
+    description: meetinrichting bij een grootverbruikaansluiting
     see_also:
       - iceg:hoofdstuk=4&paragraaf=4.7&sub-paragraaf=4.7.2&g=2025-01-01
     attributes:
@@ -76,6 +76,15 @@ classes:
           - "Validatie: gelijk aan het aantal instanties van Telwerk bij deze meetinrichting."
         range: Geheel getal
         required: true
+      communicatiefunctionaliteit:
+        description: geeft weer of de meetinrichting over communicatiefunctionaliteit beschikt
+        comments:
+          - Ook wel bekend als 'slim'.
+        range: Waarheidswaarde
+        required: true
+      communicatiefunctionaliteit in gebruik:
+        description: geeft weer of de communicatiefunctionaliteit gelet op externe factoren van technische aard al dan niet kan worden gebruikt
+        range: Waarheidswaarde
       correctiefactor voor hoogteligging:
         description: factor waarmee het getal van de telwerken vermenigvuldigd moet worden om de meetwaarde te corrigeren voor hoogteligging
         comments:
@@ -98,22 +107,9 @@ classes:
         description: identificatie van de meetinrichting
         range: Code
         required: true
-      op afstand uitleesbaar:
-        description: geeft weer of de meetinrichting voldoet aan het Besluit op afstand uitleesbare meetinrichtingen
-        comments:
-          - Ook wel bekend als 'slim'.
-        see_also:
-          - boaum:g=2020-10-25
-        range: Waarheidswaarde
-        required: true
-      reden technisch niet op afstand uitleesbaar:
-        description: verklaring voor het technisch niet op afstand uitleesbaar zijn van de meetinrichting
-        range: Reden technisch niet op afstand uitleesbaar
-      technisch op afstand uitleesbaar:
-        description: geeft weer of de meetinrichting gelet op externe factoren van technische aard al dan niet op afstand uitleesbaar is
-        comments:
-          - "Validatie: afwezig bij een niet op afstand uitleesbare meetinrichting."
-        range: Waarheidswaarde
+      reden communicatiefunctionaliteit niet in gebruik:
+        description: verklaring voor het niet in gebruik zijn van de communicatiefunctionaliteit
+        range: Reden communicatiefunctionaliteit niet in gebruik
       temperatuurgecorrigeerd:
         description: geeft weer of de metingen door de meetinrichting worden gecorrigeerd voor temperatuur
         range: Waarheidswaarde
@@ -253,7 +249,7 @@ enums:
         description: volume aardgas gecorrigeerd voor druk, temperatuur en calorische waarde ten behoeve van vergelijking en verrekening, uitgedrukt in kubieke meter Groningen gas [m3(n;35,17)]
       calorische waarde:
         description: hoeveelheid energie die vrijkomt bij volledige verbranding van een eenheid aardgas, uitgedrukt in MJ/m3(n)
-  Reden technisch niet op afstand uitleesbaar:
+  Reden communicatiefunctionaliteit niet in gebruik:
     permissible_values:
       "39.1":
         description: geen fysieke toegang

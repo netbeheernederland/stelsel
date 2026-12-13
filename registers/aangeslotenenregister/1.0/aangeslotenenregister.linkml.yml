@@ -1,8 +1,11 @@
 id: https://modellen.netbeheernederland.nl/stelsel/registers/aangeslotenenregister
 name: aangeslotenenregister
 title: Aangeslotenenregister
-description: Het aangeslotenenregister bevat informatie over (natuurlijke en niet-natuurlijke) personen die de beschikking hebben gekregen over een elektriciteits- of gasaansluiting van een Nederlandse netbeheerder.
-version: 1.0-draft
+description: Het aangeslotenenregister bevat informatie over (natuurlijke en niet-natuurlijke) personen die de beschikking hebben gekregen over een aansluiting.
+see_also:
+  - rge:artikel=2.3
+  - energiedatawijzer:ts023-ts060-verstrekken-van-gegevens-van-de-aangeslotene-verbeteren-registratie-en-uitwisseling-naam-aangeslotene-deel-1-bestandsuitwisseling-deel-2-tussenoplossing
+version: "1.0"
 prefixes:
   linkml: https://w3id.org/linkml/
   begrip: https://begrippen.netbeheernederland.nl/id/
@@ -11,6 +14,8 @@ prefixes:
   energiewet: https://wetten.overheid.nl/jci1.3:c:BWBR0050714&
   hr: http://opendata.stelselcatalogus.nl/hr/id/begrip/
   kvk: https://www.kvk.nl/
+  rge: https://www.internetconsultatie.nl/regeling_gegevensuitwisseling_energiewet/b1#
+  energiedatawijzer: https://energiedatawijzer.nl/documenten/
 default_prefix: this
 imports:
   - ../../basiswaardesoorten
@@ -21,8 +26,10 @@ related_mappings:
 classes:
   Aangeslotene:
     class_uri: Aangeslotene
+    exact_mappings:
+      - begrip:m9e2q
     comments:
-      - Omdat netbeheerders aangeslotenen niet altijd uniek kunnen identificeren, wordt in dit register informatie over de aangeslotene per aansluiting vastgelegd. Hierdoor kan één aangeslotene meerdere keren voorkomen in dit register.
+      - Dit register legt informatie over de aangeslotene vast per aansluiting. Hierdoor kan één aangeslotene meerdere keren voorkomen in dit register.
       - Persoonsgegevens zijn zo veel mogelijk overeenkomstig NEN 1888. 
     attributes:
       e-mailadres:
@@ -59,7 +66,7 @@ classes:
       houder van:
         range: Aansluiting
         comments:
-          - Een aangeslotene kan over meer dan één aansluiting beschikken. Dit register legt informatie over de aangeslotene per aansluiting vast.
+          - Een aangeslotene kan over meer dan één aansluiting beschikken. Dit register legt informatie over de aangeslotene echter per aansluiting vast.
         required: true
         multivalued: false
         annotations:
@@ -127,10 +134,7 @@ enums:
   Type aangeslotene:
     permissible_values:
       huishoudelijk eindafnemer:
-        description: eindafnemer die elektriciteit of gas koopt of wil kopen voor eigen huishoudelijk gebruik
-        source: energiewet:g=2025-02-22
+        meaning: begrip:wtdt4
       geen huishoudelijk eindafnemer:
-        description:  eindafnemer die elektriciteit of gas koopt of wil kopen anders dan voor eigen huishoudelijk gebruik
-        source: energiewet:g=2025-02-22
-      onbekend:
-        description: eindafnemer waarvan niet bekend is of deze een huishoudelijk eindafnemer is
+        description:  aangeslotene die energie koopt of wil kopen voor eigen gebruik, niet zijnde huishoudelijk gebruik
+        source: energiewet:artikel=1.1&g=2026-07-01

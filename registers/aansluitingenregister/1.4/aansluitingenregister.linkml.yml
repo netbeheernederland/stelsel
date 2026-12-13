@@ -2,13 +2,11 @@ id: https://modellen.netbeheernederland.nl/stelsel/registers/aansluitingenregist
 name: aansluitingenregister
 title: Aansluitingenregister
 version: "1.4-draft"
-description: Het aansluitingenregister bevat alle elektriciteits- en gasaansluitingen in Nederland.
+description: Het aansluitingenregister bevat informatie over gebruiksrechten op aansluitverbindingen, ontstaan in aansluitovereenkomsten.
 comments:
-  - Het aansluitingenregister wordt gezamenlijk beheerd door de netbeheerders en bevat zowel fysieke als administratieve gegevens over aansluitingen. Het register is essentieel voor de werking van de energiemarkt omdat het de basis vormt voor processen zoals leverancierswisselingen, verhuizingen en facturatie.
-  - De verplichting tot het bijhouden van het aansluitingenregister is vastgelegd in de Informatiecode elektriciteit en gas, vastgesteld door de Autoriteit Consument en Markt (ACM).
   - Zie deze [uitlegvideo](https://www.youtube.com/watch?v=z7eVPSKf8l8) over de 'anatomie' van een aansluiting.
 see_also:
-  - iceg:hoofdstuk=2&paragraaf=2.1&g=2025-01-01
+  - iceg:paragraaf=2.1&g=2025-01-01
 prefixes:
   linkml: https://w3id.org/linkml/
   begrip: https://begrippen.netbeheernederland.nl/id/
@@ -17,7 +15,6 @@ prefixes:
   tarievenregister: https://modellen.netbeheernederland.nl/stelsel/registers/tarievenregister#
   nen: https://www.nen.nl/
   energiewet: https://wetten.overheid.nl/jci1.3:c:BWBR0050714&
-  mce: https://wetten.overheid.nl/jci1.3:c:BWBR0037946&
   nce: https://wetten.overheid.nl/jci1.3:c:BWBR0037940&
   iceg: https://wetten.overheid.nl/jci1.3:c:BWBR0037934&
   rge: https://www.internetconsultatie.nl/regeling_gegevensuitwisseling_energiewet/b1
@@ -50,6 +47,7 @@ annotations:
     - `Tarieftoepassing` vervangen door een directe relatie naar `Systeemtarief` (n.a.v. tijdsafhankelijke transporttarieven)
     - `leveringsrichting` toegevoegd (ontbrak)
     - `Groep van strengen van lichtmasten` verwijderd: bestond om met elementaire tarieven te kunnen gaan werken in de markt, maar er is inmiddels gekozen om door te gaan met samengestelde tarieven in het tarievenregister.
+    - `Primair deel meetinrichting` ondergebracht in eigen registermodel (meethulpmiddelenregister).
 related_mappings:
   - begrip:gnhiy #aansluiting
 
@@ -228,38 +226,6 @@ classes:
       identificatie:
         unique_key_slots:
           - locatienummer
-  Aftakking:
-    class_uri: Aftakking
-    description: splitsing van de wikkeling van een transformator
-    source: mce:bijlage=3&g=2023-04-01
-    see_also:
-      - mce:hoofdstuk=4&paragraaf=4.3&sub-paragraaf=4.3.2&artikel=4.3.2.4&g=2022-10-25
-    attributes:
-      in gebruik:
-        description: geeft aan of de aftakking wordt gebruikt
-        range: Waarheidswaarde
-      nominale waarde:
-        description: hoeveelheid spanning of stroom waarvoor de aftakking is ontworpen, en die in combinatie met de waarde van de aftakking aan de andere zijde de overzetverhouding vormt
-        range: Reëel getal
-        comments:
-          - "Eenheid: volt (V) of ampère (A)."
-      zijde:
-        description: aanduiding aan welke kant van de transformator de aftakking zich bevindt
-        range: Transformatorzijde
-      # relaties
-      deel van:
-        range: Meettransformator
-        required: true
-        multivalued: false
-        annotations:
-          inverse_cardinality: "1..*"
-          volgt_tijdlijn_geldigheid: true
-    unique_keys:
-      identificatie:
-        unique_key_slots:
-          - deel van
-          - zijde
-          - nominale waarde
   Allocatiepunt:
     class_uri: Allocatiepunt
     exact_mappings:
@@ -375,55 +341,6 @@ classes:
         multivalued: false
         annotations:
           inverse_cardinality: "1..*"
-  Meettransformator:
-    class_uri: Meettransformator
-    annotations:
-      tijdlijn_geldigheid: true
-    description: elektrisch apparaat dat wordt toegepast voor het verlagen van spanning of stroom zodat deze gemeten kan worden
-    see_also:
-      - mce:hoofdstuk=4&paragraaf=4.3&sub-paragraaf=4.3.2&artikel=4.3.2.4&g=2022-10-25
-    attributes:
-      fabrikant:
-        description: bedrijf dat industrieel goederen vervaardigt
-      meetbereik bovengrens:
-        description: maximale belasting waarbij de meettransformator de maximaal toelaatbare meetfout behorend bij de nauwkeurigheidsklasse niet overschrijdt
-        range: Reëel getal
-        unit:
-          ucum_code: V.A
-      meetbereik ondergrens:
-        description: minimale belasting waarbij de meettransformator de maximaal toelaatbare meetfout behorend bij de nauwkeurigheidsklasse niet overschrijdt
-        range: Reëel getal
-        unit:
-          ucum_code: V.A
-      nauwkeurigheidsklasse:
-        description: gestandaardiseerde cijfercode waarmee men de maximaal toelaatbare meetfout van meetapparatuur definieert
-        range: Nauwkeurigheidsklasse
-      nominaal vermogen:
-        description: maximaal vermogen bij continu gebruik waarbij een maximaal rendement wordt behaald
-        range: Reëel getal
-        unit:
-          ucum_code: V.A
-      serienummer:
-        description: code die door de fabrikant aan een exemplaar uit een reeks producten wordt gegeven
-        range: Code
-      soort schakeling:
-        description: aanduiding van een verzameling schakelingen die een gemeenschappelijk karakter hebben
-        range: Soort schakeling
-      typeaanduiding:
-        description: naam die door een fabrikant aan een reeks producten met vergelijkbare eigenschappen wordt gegeven
-        range: Code
-      # relaties
-      deel van:
-        range: Primair deel elektriciteitsmeetinrichting
-        required: true
-        multivalued: false
-        annotations:
-          inverse_cardinality: "*"
-    unique_keys:
-      identificatie:
-        unique_key_slots:
-          - deel van
-          - serienummer
   Overdrachtspunt:
     class_uri: Overdrachtspunt
     annotations:
@@ -478,15 +395,6 @@ classes:
         see_also:
           - iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.5&g=2023-06-28
         range: Waarheidswaarde
-      waarde hoofdzekering:
-        description: maximale stroomsterkte die de algemene veiligheid op de aansluitverbinding toelaat.
-        comments:
-          - In geval van een door de netbeheerder geplaatste LS-hoofdzekering.
-        see_also:
-          - iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.4&g=2023-06-28
-        range: Reëel getal
-        unit:
-          ucum_code: A
       # relaties
       deel van:
         range: Any
@@ -507,167 +415,6 @@ classes:
       identificatie:
         unique_key_slots:
           - EAN-code
-  Primair deel elektriciteitsmeetinrichting:
-    class_uri: Primair-deel-elektriciteitsmeetinrichting
-    is_a: Primair deel meetinrichting
-    description: eventueel aanwezige spannings- en stroommeettransformatoren met inbegrip van de aansluitklemmen waarop het secundaire deel van de meetinrichting is aangesloten
-    source: bce:hoofdstuk=1&artikel=1.1&g=2022-11-25
-    attributes:
-      aantal meetkabels:
-        description: totale hoeveelheid kabels waaruit de primaire bekabeling van de meetcircuits bestaan, waarbij een kabel een samenstel is van een of meer geïsoleerde elektrische leidingen met een gezamenlijke mantel
-        range: Geheel getal
-      trafocorrectiefactor:
-        description: factor waarmee vermenigvuldigd moet worden om de meetwaarde te corrigeren voor energieverlies in de MS/LS-transformator, indien deze zich bevindt tussen het overdrachtspunt en het meetpunt
-        source: mce:hoofdstuk=4&paragraaf=4.3&sub-paragraaf=4.3.1&artikel=4.3.1.3&g=2022-10-25
-        range: Reëel getal
-      soort meetzekering:
-        description: aanduiding van een verzameling meetzekeringen die een gemeenschappelijk karakter hebben
-        source: mce:hoofdstuk=4&paragraaf=4.3&sub-paragraaf=4.3.2&artikel=4.3.2.4&g=2022-10-25
-        comments:
-          -  In afwijking van de Meetcode elektriciteit spreken we niet van 'smeltveiligheid' om ook zekeringen die niet smelten in te sluiten.
-        range: Soort meetzekering
-      toegang vereist:
-        description: geeft weer of essentiële onderdelen van de meetinrichting zijn geplaatst in een aan de netbeheerder ter beschikking staande ruimte die niet vrij toegankelijk is voor de meetverantwoordelijke
-        source: mce:hoofdstuk=4&paragraaf=4.3&sub-paragraaf=4.3.1&artikel=4.3.1.1&g=2023-04-01
-        range: Waarheidswaarde
-      waarde meetzekering:
-        description: waarde van de meetzekering in de spanningsmeetcircuits
-        source: mce:hoofdstuk=4&paragraaf=4.3&sub-paragraaf=4.3.2&artikel=4.3.2.4&g=2022-10-25
-        comments:
-          -  In afwijking van de Meetcode elektriciteit spreken we niet van 'smeltveiligheid' om ook zekeringen die niet smelten in te sluiten.
-        range: Reëel getal
-        unit:
-          ucum_code: A
-  Primair deel gas- of waterstofmeetinrichting:
-    class_uri: Primair-deel-gas-of-waterstofmeetinrichting
-    is_a: Primair deel meetinrichting
-    description: hulpmiddelen bij een gasaansluiting waarop het secundaire deel van de meetinrichting is aangesloten
-    see_also:
-      - iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.5&g=2023-06-28
-    attributes:
-      flensafstand:
-        description: afstand tussen de flenzen waartussen het secundaire gedeelte van de meetinrichting kan worden geplaatst
-        comments:
-          - Ook bekend als inbouwmaat.
-        range: Reëel getal
-        unit:
-          ucum_code: mm
-      flensdrukklasse:
-        description: maximale druk die de flenzen, waartussen het secundaire gedeelte van de meetinrichting geplaatst kan worden, kunnen weerstaan bij een bepaalde temperatuur
-        range: Flensdrukklasse
-      flensmaat:
-        description: aanduiding van de ruimtelijke maten van de flenzen waartussen het secundaire gedeelte van de meetinrichting kan worden geplaatst
-        range: Flensmaat
-      geregelde meetdruk:
-        description: spanning van het gas of de waterstof, indien deze speciaal ten behoeve van het secundaire gedeelte van de meetinrichting wordt geregeld
-        range: Reëel getal
-        unit:
-          ucum_code: mbar
-      meetdruk geregeld:
-        description: aanduiding of de druk speciaal ten behoeve van het secundair gedeelte van de meetinrichting wordt geregeld
-        range: Waarheidswaarde
-      schroefdraaddiameter:
-        description: doorsnede van het schroefdraad waarop het secundaire gedeelte van de meetinrichting kan worden geplaatst
-        comments:
-          - Het secundaire gedeelte van de meetinrichting wordt óf op een schroefdraad óf tussen twee flenzen geplaatst.
-        range: Reëel getal
-        unit:
-          ucum_code: "[in_i]"
-  Primair deel meetinrichting:
-    class_uri: Primair-deel-meetinrichting
-    broad_mappings:
-      - begrip:9sgi2 #netcomponent
-    annotations:
-      tijdlijn_geldigheid: true
-    description: hulpmiddelen bij een aansluiting waarop het secundaire deel van de meetinrichting is aangesloten
-    comments:
-      - De naam 'primair deel meetinrichting' kan verwarrend zijn omdat het volgens de Energiewet om hulpmiddelen bij de aansluiting gaat (beheerd door de netbeheerder), niet om een deel van de meetinrichting (beheerd door de meetverantwoordelijke, ook wel het 'secundaire deel' genoemd).
-    attributes:
-      identificatie:
-        description: per overdrachtspunt unieke identificatie van het primair gedeelte van de meetinrichting
-        comments:
-          - Indien van toepassing, gelijk aan de aanduiding van het veld of de meetstraat.
-        see_also:
-          - mce:hoofdstuk=4&paragraaf=4.3&sub-paragraaf=4.3.2&artikel=4.3.2.8&g=2023-04-01
-          - iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.5&g=2023-06-28
-        range: Code
-      fysieke status:
-        description: aanduiding van de toestand met betrekking tot het daadwerkelijk aanwezig zijn van het primair gedeelte van de meetinrichting
-        see_also:
-          - iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.4&g=2023-06-28
-          - iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.5&g=2023-06-28
-        range: Fysieke status primair deel meetinrichting
-      # relaties
-      bij:
-        range: Overdrachtspunt
-        required: true
-        multivalued: false
-        annotations:
-          inverse_cardinality: "*"
-    unique_keys:
-      identificatie:
-        unique_key_slots:
-          - bij
-          - identificatie
-  Primaire meetkabel:
-    class_uri: Primaire-meetkabel
-    description: kabel tussen meettransformator en aansluitklemmen
-    source: iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.4&g=2023-06-28
-    attributes:
-      aantal aders:
-        description: hoeveelheid elektrisch geleidende draden
-        range: Geheel getal
-      aderdoorsnede:
-        description: oppervlakte van een elektrisch geleidende draad bij een doorsnijding loodrecht op de lengterichting
-        range: Reëel getal
-        unit:
-          ucum_code: mm2
-      lengte:
-        description: afmeting van de grootste kant van de kabel
-        range: Reëel getal
-        unit:
-          ucum_code: m
-      # relaties
-      verbonden met:
-        range: Meettransformator
-        required: true
-        multivalued: false
-        annotations:
-          inverse_cardinality: "1"
-          volgt_tijdlijn_geldigheid: true
-    unique_keys:
-      identificatie:
-        unique_key_slots:
-          - verbonden met
-  Spanningsmeettransformator:
-    class_uri: Spanningsmeettransformator
-    is_a: Meettransformator
-    description: elektrisch apparaat dat wordt toegepast voor het verlagen van spanning zodat deze gemeten kan worden
-    source: mce:hoofdstuk=4&paragraaf=4.3&sub-paragraaf=4.3.2&artikel=4.3.2.4&g=2023-04-01
-    attributes:
-      thermisch grensvermogen:
-        description: maximaal complex vermogen dat de transformator permanent kan leveren zonder de in de normen vastgelegde temperatuurlimieten te overschrijden
-        comments:
-          - Ook wel bekend als rated thermal limiting output (Sth).
-        range: Reëel getal
-        unit:
-          ucum_code: V.A
-  Stroommeettransformator:
-    class_uri: Stroommeettransformator
-    is_a: Meettransformator
-    description: elektrisch apparaat dat wordt toegepast voor het verlagen van stroom zodat deze gemeten kan worden
-    source: mce:hoofdstuk=4&paragraaf=4.3&sub-paragraaf=4.3.2&artikel=4.3.2.4&g=2023-04-01
-    attributes:
-      overbelastbaarheid:
-        description: maximale continue belasting van de meettransformator die geen schade veroorzaakt, uitgedrukt als factor van de nominale belasting - 100%
-        range: Reëel getal
-        unit:
-          ucum_code: "%"
-      overstroomfactor:
-        description: verhouding van de primaire kortsluitstroom en de primaire nominale stroom van de stroomtransformator
-        comments:
-          - Ook bekend als factor of security (FS) en instrumentsveiligheidsfactor.
-        range: Reëel getal
   Systeemgebied:
     class_uri: Systeemgebied
     exact_mappings:
@@ -697,8 +444,8 @@ classes:
     class_uri: Systeemkoppeling
     annotations:
       tijdlijn_geldigheid: true
-    description: recht op het gebruik van één of meer verbindingen tussen twee energienetten of tussen een energienet en een interconnector
-    source: bcg:hoofdstuk=1&artikel=1.1&g=2021-06-01
+    exact_mappings:
+      - begrip:rt6rw
     comments:
       - "Een koppeling met een gesloten distributiesysteem wordt in dit register beschouwd als systeemkoppeling als de beheerder gebruik maakt van het elektronische berichtenverkeer ten behoeve van het faciliteren van derdentoegang (zie artikel 2.4, vierde lid van de Netcode elektriciteit)."
     slots:

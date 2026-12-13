@@ -208,7 +208,7 @@ classes:
     class_uri: Elektriciteitsopslageenheid
     is_a: Elektriciteitsinstallatie-eenheid
     exact_mappings:
-      - begrip:97gd7 #elektriciteitsopslageenheid
+      - begrip:97gd7
     attributes:
       automatische invoeding bij frequentiedaling:
         description: geeft aan of een opslageenheid automatisch kan wisselen tussen afname en invoeding in reactie op frequentiedalingen
@@ -236,7 +236,7 @@ classes:
     class_uri: Elektriciteitsproductie-eenheid
     is_a: Elektriciteitsinstallatie-eenheid
     exact_mappings:
-      - begrip:zr8ka #elektriciteitsproductie-eenheid
+      - begrip:zr8ka
     attributes:
       primaire energiebron:
         description: stof, object of natuurlijke plaats waaruit de meeste energie wordt gehaald
@@ -266,7 +266,7 @@ classes:
     class_uri: Elektriciteitslaadeenheid
     is_a: Elektriciteitsinstallatie-eenheid
     exact_mappings: 
-      - begrip:zebbw #elektriciteitslaadeenheid
+      - begrip:zebbw
     see_also:
       - https://www.rvo.nl/files/file/2021/06/Laden%20van%20Elektrische%20Voertuigen%20-%20Definities%20en%20Toelichting%20januari%202021.pdf
     attributes:
@@ -309,14 +309,14 @@ classes:
           inverse_cardinality: "1..*"
   GvO-installatie:
     class_uri: GvO-installatie
-    description: Installatie waarin energie wordt opgewekt met een garantie van oorsprong
-    source: rgcvo:g=2026-09-02
+    exact_mappings:
+      - begrip:4ceze
     slots:
       - EAN-code
     attributes:
       energiedrager:
         exact_mappings:
-          begrip:bwjrm #energiedrager
+          begrip:bwjrm
         range: Energiedrager
         required: true
       hoogrenderende warmtekrachtkoppeling:
@@ -493,7 +493,7 @@ classes:
     class_uri: Verbruikseenheid
     is_a: Elektriciteitsinstallatie-eenheid
     exact_mappings:
-      - begrip:rehzn #verbruikseenheid
+      - begrip:rehzn
     attributes:
       communicatieprotocol:
         description: protocol dat wordt gebruikt om de verbruikseenheid op afstand aan te sturen

@@ -38,95 +38,6 @@ related_mappings:
   - begrip:e8frg #transportvrijgave
 
 classes:
-  Redispatchbehoefte:
-    class_uri: Redispatchbehoefte
-    description: wat de systeembeheerder nodig heeft aan biedingen redispatch om een transportprobleem op te lossen
-    slots:
-      - begin levering
-      - richting
-    attributes:
-      # relaties:
-      op:
-        range: Routedeel
-        required: true
-        multivalued: false
-        annotations:
-          inverse_cardinality: "*"
-    unique_keys:
-      identificatie:
-        unique_key_slots:
-          - begin levering
-          - op
-  Biedverzoek:
-    class_uri: Biedverzoek
-    description: uitnodiging aan marktpartijen om biedingen redispatch te doen
-    attributes:
-      begin biedperiode:
-        description: eerste tijdstip vanaf wanneer biedingen kunnen worden ingediend
-        range: Tijdstip
-        required: true
-      einde biedperiode:
-        description: eerste tijdstip vanaf wanneer biedingen niet meer kunnen worden ingediend
-        range: Tijdstip
-        required: true
-      # relaties:
-      vanwege:
-        range: Redispatchbehoefte
-        required: true
-        multivalued: false
-        annotations:
-          inverse_cardinality: "*"
-    unique_keys:
-      identificatie:
-        unique_key_slots:
-          - begin biedperiode
-          - vanwege
-  Deelbehoefte:
-    class_uri: Deelbehoefte
-    description: door een leveringsperiode afgebakend deel van een redispatchbehoefte
-    slots:
-      - begin levering
-      - einde levering
-    attributes:
-      volume vereist:
-        description: benodigde hoeveelheid energie
-        range: Decimaal getal
-        required: true
-        unit:
-          ucum_code: MWh
-      # relaties:
-      deel van:
-        range: Redispatchbehoefte
-        required: true
-        multivalued: false
-        annotations:
-          inverse_cardinality: "1..*"
-    unique_keys:
-      identificatie:
-        unique_key_slots:
-          - begin levering
-          - deel van
-  Redispatch:
-    class_uri: Redispatch
-    description: verplaatsing van energietransport door de gecombineerde afroep van één of meer biedingen redispatch
-    attributes:
-      identificatie:
-        description: unieke aanduiding van de redispatch
-        required: true
-      balansneutraal:
-        description: geeft aan of het totale volume van de afroepen in beide richtingen gelijk is
-        required: true
-      # relaties:
-      door:
-        range: Marktpartijsubregistratie
-        required: true
-        multivalued: false
-        annotations:
-          inverse_cardinality: "*"
-    unique_keys:
-      identificatie:
-        unique_key_slots:
-          - identificatie
   Afroep van bieding redispatch:
     class_uri: Afroep-van-bieding-redispatch
     description: opdracht om de geplande energie-uitwisseling aan te passen op basis van een bieding redispatch
@@ -154,27 +65,46 @@ classes:
           - begin levering
           - deel van
           - inzet van
-  Redispatchrestrictie:
-    class_uri: Redispatchrestrictie
-    description: beperking op de inzet van redispatch
+  Afroep van variabele capaciteitssturing:
+    class_uri: Afroep-van-variabele-capaciteitssturing
+    description: opdracht om tijdelijk een overeengekomen transportcapaciteit toe te passen
     slots:
-      - beginmoment
-      - eindmoment
-      - richting
+      - begin levering
+      - einde levering
     attributes:
+      bovengrens:
+        description: maximaal toegestane capaciteit
+        comments:
+          - Een positieve waarde representeert afname, een negatieve invoeding.
+        range: Decimaal getal
+        unit:
+          ucum_code: MW
+      ondergrens:
+        description: minimaal toegestane capaciteit
+        comments:
+          - Een positieve waarde representeert afname, een negatieve invoeding.
+        range: Decimaal getal
+        unit:
+          ucum_code: MW
       # relaties:
-      op:
-        range: Routedeel
+      van:
+        range: Capaciteitssturingsdienst bij richting
         required: true
         multivalued: false
         annotations:
-          inverse_cardinality: "0..1"
+          inverse_cardinality: "*"
+      door:
+        range: Marktpartijsubregistratie
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
     unique_keys:
       identificatie:
         unique_key_slots:
-          - beginmoment
-          - richting
-          - op
+          - begin levering
+          - van
+          - door
   Bieding redispatch:
     class_uri: Bieding-redispatch
     exact_mappings:
@@ -213,109 +143,34 @@ classes:
         unique_key_slots:
           - begin levering
           - onder
-  Redispatchcapaciteit:
-    class_uri: Redispatchcapaciteit
-    description: plicht om op verzoek biedingen redispatch te doen
-    annotations:
-      tijdlijn_geldigheid: true
-    slots:
-      - richting
-    slot_usage:
-      richting:
-        multivalued: true
+  Biedverzoek:
+    class_uri: Biedverzoek
+    description: uitnodiging aan marktpartijen om biedingen redispatch te doen
     attributes:
-      identificatie:
-        description: unieke aanduiding waarmee iets binnen een gegeven context ondubbelzinnig herkenbaar is
-        range: Code
+      begin biedperiode:
+        description: eerste tijdstip vanaf wanneer biedingen kunnen worden ingediend
+        range: Tijdstip
         required: true
-      marktgebaseerd:
-        description: geeft aan of marktwerking de totstandkoming bepaalt
-        range: Waarheidswaarde
+      einde biedperiode:
+        description: eerste tijdstip vanaf wanneer biedingen niet meer kunnen worden ingediend
+        range: Tijdstip
         required: true
-      minimale transportvraag:
-        description: ondergrens van de transportvraag waarbeneden geen redispatchbiedingen hoeven te worden gedaan
-        comments:
-          - Een negatieve waarde representeert invoeding, een positieve afname.
-        required: true
-        unit:
-          ucum_code: MW
-      maximale transportvraag:
-        description: bovengrens van de transportvraag waarboven geen redispatchbiedingen hoeven te worden gedaan
-        comments:
-          - Een negatieve waarde representeert invoeding, een positieve afname.
-        unit:
-          ucum_code: MW
-      variabel:
-        description: geeft aan of de transportvraag in delen beschikbaar is voor het doen van biedingen redispatch
-        required: true
-        range: Waarheidswaarde
-      stapgrootte:
-        description: minimale hoeveelheid waarin de transportvraag kan worden gevarieerd
-        required: true
-        unit:
-          ucum_code: MW
       # relaties:
-      biedplicht bij:
-        range: Marktactiviteit
+      vanwege:
+        range: Redispatchbehoefte
         required: true
         multivalued: false
         annotations:
-          inverse_cardinality: "0..1"
+          inverse_cardinality: "*"
     unique_keys:
       identificatie:
         unique_key_slots:
-          - identificatie
-  Redispatchcapaciteitsperiode:
-    class_uri: Redispatchcapaciteitsperiode
-    description: tijdsvenster waarbinnen de redispatchcapaciteit beschikbaar is
-    attributes:
-      beginmaand:
-        description: eerste kalendermaand waarin het venster van toepassing is
-        comments:
-          - Representatie volgt ISO 8601 met waarden 1 (januari) tot en met 12 (december).
-        required: true
-        range: Geheel getal
-      eindmaand:
-        description: laatste kalendermaand waarin het venster van toepassing is
-        comments:
-          - Representatie volgt ISO 8601 met waarden 1 (januari) tot en met 12 (december).
-          - Indien `eindmaand` kleiner is dan `beginmaand` (bijv. 2 en 12), overspant de periode de jaarwisseling.
-        required: true
-        range: Geheel getal
-      dag van de week:
-        description: elk van de zeven opeenvolgende, uniek benoemde periodes van 24 uur waaruit een vaste cyclus (de week) bestaat
-        comments:
-          - Representatie volgt ISO 8601 met waarden 1 (maandag) tot en met 7 (zondag).
-          - Heeft altijd betrekking op de dag waarop de `begintijd` valt.
-        required: true
-        multivalued: true
-        range: Geheel getal
-      begintijd:
-        description: aanvangstijd van het venster op de geselecteerde dag(en)
-        required: true
-        range: Kloktijd
-      eindtijd:
-        description: eerste tijd waarop het venster niet meer van toepassing is
-        comments:
-          - Indien `eindtijd` kleiner is dan `begintijd` (bijv. van 22 tot 6 uur), dan loopt het venster door tot de volgende kalenderdag, tenzij die dag na de `eindmaand` valt..
-        required: true
-        range: Kloktijd
-      tijdens feestdagen:
-        description: geeft aan of het venster ook van kracht is op een algemeen erkende feestdag als bedoeld in artikel 3, eerste lid, van de Algemene Termijnenwet, of een in het tweede of krachtens het derde lid van genoemd artikel met een algemeen erkende feestdag gelijkgestelde dag
-        required: true
-        range: Waarheidswaarde
-      # relaties:
-      beschikbaarheid van:
-        range: Redispatchcapaciteit
-        required: true
-        multivalued: false
-        annotations:
-          inverse_cardinality: "0..1"
-          volgt_tijdlijn_geldigheid: true
+          - begin biedperiode
+          - vanwege
   Capaciteitssturingsdienst:
     class_uri: Capaciteitssturingsdienst
-    description: dienst waarbij een aangeslotene of een groep van aangeslotenen zich tegenover de systeembeheerder verplicht om voor een afgesproken periode een minimale of maximale capaciteit af te nemen of in te voeden
-    source: sce:bijlage=6&g=2026-10-01
+    exact_mappings:
+      - begrip:phw6y
     comments:
       - Niet weergegeven zijn tarieven, de toestemming voor de operationele acceptatietest en overige afspraken.
     annotations:
@@ -344,35 +199,6 @@ classes:
       identificatie:
         unique_key_slots:
           - onder
-  Wijze van activering:
-    class_uri: Wijze-van-activering
-    description: vastgelegde methode waarmee een capaciteitsdienst wordt geactiveerd
-    attributes:
-      kanaal:
-        description: communicatiemethode
-        range: Kanaal
-        required: true
-      API-parameters:
-        description: benodigde gegevens voor communicatie via een programmeerinterface
-        comments:
-          - Verplicht bij `API`.
-        range: Code
-      e-mailadres:
-        description: adres voor elektronische post
-        comments:
-          - Verplicht bij `GUI`.
-        range: Code
-      # relaties:
-      van:
-        range: Capaciteitssturingsdienst
-        required: true
-        multivalued: false
-        annotations:
-          inverse_cardinality: "0..1"
-    unique_keys:
-      identificatie:
-        unique_key_slots:
-          - van
   Capaciteitssturingsdienst bij richting:
     class_uri: Capaciteitssturingsdienst-bij-richting
     description: voorwaarden van de capaciteitssturingsdienst specifiek voor opregelen óf afregelen
@@ -494,34 +320,42 @@ classes:
         annotations:
           inverse_cardinality: "*"
           volgt_tijdlijn_geldigheid: true
-  Afroep van variabele capaciteitssturing:
-    class_uri: Afroep-van-variabele-capaciteitssturing
-    description: opdracht om tijdelijk een overeengekomen transportcapaciteit toe te passen
+  Deelbehoefte:
+    class_uri: Deelbehoefte
+    description: door een leveringsperiode afgebakend deel van een redispatchbehoefte
     slots:
       - begin levering
       - einde levering
     attributes:
-      bovengrens:
-        description: maximaal toegestane capaciteit
-        comments:
-          - Een positieve waarde representeert afname, een negatieve invoeding.
+      volume vereist:
+        description: benodigde hoeveelheid energie
         range: Decimaal getal
+        required: true
         unit:
-          ucum_code: MW
-      ondergrens:
-        description: minimaal toegestane capaciteit
-        comments:
-          - Een positieve waarde representeert afname, een negatieve invoeding.
-        range: Decimaal getal
-        unit:
-          ucum_code: MW
+          ucum_code: MWh
       # relaties:
-      van:
-        range: Capaciteitssturingsdienst bij richting
+      deel van:
+        range: Redispatchbehoefte
         required: true
         multivalued: false
         annotations:
-          inverse_cardinality: "*"
+          inverse_cardinality: "1..*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - begin levering
+          - deel van
+  Redispatch:
+    class_uri: Redispatch
+    description: verplaatsing van energietransport door de gecombineerde afroep van één of meer biedingen redispatch
+    attributes:
+      identificatie:
+        description: unieke aanduiding van de redispatch
+        required: true
+      balansneutraal:
+        description: geeft aan of het totale volume van de afroepen in beide richtingen gelijk is
+        required: true
+      # relaties:
       door:
         range: Marktpartijsubregistratie
         required: true
@@ -531,9 +365,146 @@ classes:
     unique_keys:
       identificatie:
         unique_key_slots:
+          - identificatie
+  Redispatchbehoefte:
+    class_uri: Redispatchbehoefte
+    description: wat de systeembeheerder nodig heeft aan biedingen redispatch om een transportprobleem op te lossen
+    slots:
+      - begin levering
+      - richting
+    attributes:
+      # relaties:
+      op:
+        range: Routedeel
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
           - begin levering
-          - van
-          - door
+          - op
+  Redispatchcapaciteit:
+    class_uri: Redispatchcapaciteit
+    description: plicht om op verzoek biedingen redispatch te doen
+    annotations:
+      tijdlijn_geldigheid: true
+    slots:
+      - richting
+    slot_usage:
+      richting:
+        multivalued: true
+    attributes:
+      identificatie:
+        description: unieke aanduiding waarmee iets binnen een gegeven context ondubbelzinnig herkenbaar is
+        range: Code
+        required: true
+      marktgebaseerd:
+        description: geeft aan of marktwerking de totstandkoming bepaalt
+        range: Waarheidswaarde
+        required: true
+      minimale transportvraag:
+        description: ondergrens van de transportvraag waarbeneden geen redispatchbiedingen hoeven te worden gedaan
+        comments:
+          - Een negatieve waarde representeert invoeding, een positieve afname.
+        required: true
+        unit:
+          ucum_code: MW
+      maximale transportvraag:
+        description: bovengrens van de transportvraag waarboven geen redispatchbiedingen hoeven te worden gedaan
+        comments:
+          - Een negatieve waarde representeert invoeding, een positieve afname.
+        unit:
+          ucum_code: MW
+      variabel:
+        description: geeft aan of de transportvraag in delen beschikbaar is voor het doen van biedingen redispatch
+        required: true
+        range: Waarheidswaarde
+      stapgrootte:
+        description: minimale hoeveelheid waarin de transportvraag kan worden gevarieerd
+        required: true
+        unit:
+          ucum_code: MW
+      # relaties:
+      biedplicht bij:
+        range: Marktactiviteit
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "0..1"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - identificatie
+  Redispatchcapaciteitsperiode:
+    class_uri: Redispatchcapaciteitsperiode
+    description: tijdsvenster waarbinnen de redispatchcapaciteit beschikbaar is
+    attributes:
+      beginmaand:
+        description: eerste kalendermaand waarin het venster van toepassing is
+        comments:
+          - Representatie volgt ISO 8601 met waarden 1 (januari) tot en met 12 (december).
+        required: true
+        range: Geheel getal
+      eindmaand:
+        description: laatste kalendermaand waarin het venster van toepassing is
+        comments:
+          - Representatie volgt ISO 8601 met waarden 1 (januari) tot en met 12 (december).
+          - Indien `eindmaand` kleiner is dan `beginmaand` (bijv. 2 en 12), overspant de periode de jaarwisseling.
+        required: true
+        range: Geheel getal
+      dag van de week:
+        description: elk van de zeven opeenvolgende, uniek benoemde periodes van 24 uur waaruit een vaste cyclus (de week) bestaat
+        comments:
+          - Representatie volgt ISO 8601 met waarden 1 (maandag) tot en met 7 (zondag).
+          - Heeft altijd betrekking op de dag waarop de `begintijd` valt.
+        required: true
+        multivalued: true
+        range: Geheel getal
+      begintijd:
+        description: aanvangstijd van het venster op de geselecteerde dag(en)
+        required: true
+        range: Kloktijd
+      eindtijd:
+        description: eerste tijd waarop het venster niet meer van toepassing is
+        comments:
+          - Indien `eindtijd` kleiner is dan `begintijd` (bijv. van 22 tot 6 uur), dan loopt het venster door tot de volgende kalenderdag, tenzij die dag na de `eindmaand` valt..
+        required: true
+        range: Kloktijd
+      tijdens feestdagen:
+        description: geeft aan of het venster ook van kracht is op een algemeen erkende feestdag als bedoeld in artikel 3, eerste lid, van de Algemene Termijnenwet, of een in het tweede of krachtens het derde lid van genoemd artikel met een algemeen erkende feestdag gelijkgestelde dag
+        required: true
+        range: Waarheidswaarde
+      # relaties:
+      beschikbaarheid van:
+        range: Redispatchcapaciteit
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "0..1"
+          volgt_tijdlijn_geldigheid: true
+  Redispatchrestrictie:
+    class_uri: Redispatchrestrictie
+    description: beperking op de inzet van redispatch
+    slots:
+      - beginmoment
+      - eindmoment
+      - richting
+    attributes:
+      # relaties:
+      op:
+        range: Routedeel
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "0..1"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - richting
+          - op
   Transportvrijgave:
     class_uri: Transportvrijgave
     exact_mappings:
@@ -568,6 +539,35 @@ classes:
         unique_key_slots:
           - beginmoment
           - op
+  Wijze van activering:
+    class_uri: Wijze-van-activering
+    description: vastgelegde methode waarmee een capaciteitsdienst wordt geactiveerd
+    attributes:
+      kanaal:
+        description: communicatiemethode
+        range: Kanaal
+        required: true
+      API-parameters:
+        description: benodigde gegevens voor communicatie via een programmeerinterface
+        comments:
+          - Verplicht bij `API`.
+        range: Code
+      e-mailadres:
+        description: adres voor elektronische post
+        comments:
+          - Verplicht bij `GUI`.
+        range: Code
+      # relaties:
+      van:
+        range: Capaciteitssturingsdienst
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "0..1"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - van
   Wijze van vrijgave:
     class_uri: Wijze-van-vrijgave
     description: methode om de transportdienst vrij te geven op een aansluiting

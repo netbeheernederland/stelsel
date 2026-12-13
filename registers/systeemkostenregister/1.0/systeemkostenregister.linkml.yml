@@ -7,6 +7,7 @@ comments:
   - "Dit model bevat uitsluitend de gegevens die in dit register autoritatief ontstaan (de vastgestelde bedragen en de daaraan ten grondslag liggende verbruiken en restvolumes). Gegevens die elders in het stelsel al als zelfstandig feit worden beheerd (zoals tarieven, meterstanden en gegevens over de meetinrichting) zijn via de relatie met `Aansluiting` herleidbaar en daarom in dit model niet opnieuw opgenomen. Dat de Regeling gegevensuitwisseling Energiewet bepaalt dat leveranciers deze gegevens gecombineerd kunnen ophalen, wordt op technisch niveau ingevuld."
 see_also:
   - rge:artikel=2.8
+  - rge:artikel=2.11
 prefixes:
   linkml: https://w3id.org/linkml/
   begrip: https://begrippen.netbeheernederland.nl/id/
@@ -30,9 +31,8 @@ classes:
       identificatie_binnen_specialisatie: true
     attributes:
       restvolume:
-        description: verschil tussen het verbruik op basis van de dagovergangsmeterstanden en de som van de vastgestelde kwartierverbruiken in dezelfde periode
-        comments:
-          - De waarde kan positief of negatief zijn.
+        exact_mappings:
+          - begrip:6zpkh
         range: Decimaal getal
         unit:
           ucum_code: kWh

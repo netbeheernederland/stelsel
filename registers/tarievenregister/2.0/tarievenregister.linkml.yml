@@ -205,8 +205,6 @@ classes:
           - werkdag
   Wegingsfactor:
     class_uri: Wegingsfactor
-    broad_mappings:
-      - begrip:t2df3 #transporttariefperiode
     description: relatief gewicht van een tarief
     annotations:
       tijdlijn_geldigheid: true
