@@ -85,11 +85,14 @@ classes:
         required: true
       # relaties:
       op:
+        comments:
+          - Naar welke entiteit de relatie gaat, is afhankelijk van de dienst. Zo is `(terug)levering` altijd op een `Allocatiepunt` en `capaciteitssturing` op een `Transportrecht`.
         range: Any
         exactly_one_of:
           - range: Aansluiting
           - range: Allocatiepunt
           - range: Systeemkoppeling
+          - range: Transportrecht
         required: true
         multivalued: true
         annotations:
@@ -107,11 +110,11 @@ classes:
 
   # externe entiteiten:
   Aansluiting:
-    class_uri: aansluitingenregister:aansluiting
+    class_uri: aansluitingenregister:Aansluiting
     annotations:
       external_registry: Aansluitingenregister
   Allocatiepunt:
-    class_uri: aansluitingenregister:allocatiepunt
+    class_uri: aansluitingenregister:Allocatiepunt
     annotations:
       external_registry: Aansluitingenregister
   Any:
@@ -121,7 +124,11 @@ classes:
     annotations:
       external_registry: Marktpartijenregister
   Systeemkoppeling:
-    class_uri: aansluitingenregister:systeemkoppeling
+    class_uri: aansluitingenregister:Systeemkoppeling
+    annotations:
+      external_registry: Aansluitingenregister
+  Transportrecht:
+    class_uri: aansluitingenregister:Transportrecht
     annotations:
       external_registry: Aansluitingenregister
 

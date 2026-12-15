@@ -174,7 +174,8 @@ classes:
         exactly_one_of:
           - range: Aansluiting
           - range: Allocatiepunt
-          - range: Netkoppeling
+          - range: Systeemkoppeling
+          - range: Transportrecht
         required: false
         multivalued: false
         annotations:
@@ -295,14 +296,18 @@ classes:
     class_uri: aansluitingenregister:Allocatiepunt
     annotations:
       external_registry: Aansluitingenregister
-  Netkoppeling:
-    class_uri: aansluitingenregister:Netkoppeling
-    annotations:
-      external_registry: Aansluitingenregister
   Marktpartijsubregistratie:
     class_uri: marktpartijenregister:Marktpartijsubregistratie
     annotations:
       external_registry: Marktpartijenregister
+  Systeemkoppeling:
+    class_uri: aansluitingenregister:Systeemkoppeling
+    annotations:
+      external_registry: Aansluitingenregister
+  Transportrecht:
+    class_uri: aansluitingenregister:Transportrecht
+    annotations:
+      external_registry: Aansluitingenregister
 
 slots:
   identificatie:

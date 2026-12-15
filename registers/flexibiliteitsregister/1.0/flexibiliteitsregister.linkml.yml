@@ -263,6 +263,8 @@ classes:
   Capaciteitssturingsperiode:
     class_uri: Capaciteitssturingsperiode
     description: tijdgebonden afspraak over capaciteitssturing
+    slots:
+      - feestdagen
     attributes:
       leveringsregime:
         description: aard van de leveringsverplichting
@@ -285,8 +287,7 @@ classes:
         description: elk van de zeven opeenvolgende, uniek benoemde periodes van 24 uur waaruit een vaste cyclus (de week) bestaat
         comments:
           - Representatie volgt ISO 8601 met waarden 1 (maandag) tot en met 7 (zondag).
-          - Heeft altijd betrekking op de dag waarop de `begintijd` valt.
-        required: true
+          - Heeft betrekking op de dag waarop de `begintijd` valt.
         multivalued: true
         range: Geheel getal
       begintijd:
@@ -299,10 +300,6 @@ classes:
           - Indien `eindtijd` kleiner is dan `begintijd` (bijv. van 22 tot 6 uur), dan loopt het venster door tot de ochtend van de volgende kalenderdag.
         required: true
         range: Kloktijd
-      tijdens feestdagen:
-        description: geeft aan of de afspraak ook van kracht is op een algemeen erkende feestdag als bedoeld in artikel 3, eerste lid, van de Algemene Termijnenwet, of een in het tweede of krachtens het derde lid van genoemd artikel met een algemeen erkende feestdag gelijkgestelde dag
-        required: true
-        range: Waarheidswaarde
       grenscapaciteit:
         description: uiterste capaciteit tot waar de systeembeheerder kan sturen (op afroep) dan wel die de aangeslotene niet mag overschrijden (vast)
         comments:
@@ -440,6 +437,8 @@ classes:
   Redispatchcapaciteitsperiode:
     class_uri: Redispatchcapaciteitsperiode
     description: tijdsvenster waarbinnen de redispatchcapaciteit beschikbaar is
+    slots:
+      - feestdagen
     attributes:
       beginmaand:
         description: eerste kalendermaand waarin het venster van toepassing is
@@ -458,8 +457,7 @@ classes:
         description: elk van de zeven opeenvolgende, uniek benoemde periodes van 24 uur waaruit een vaste cyclus (de week) bestaat
         comments:
           - Representatie volgt ISO 8601 met waarden 1 (maandag) tot en met 7 (zondag).
-          - Heeft altijd betrekking op de dag waarop de `begintijd` valt.
-        required: true
+          - Heeft betrekking op de dag waarop de `begintijd` valt.
         multivalued: true
         range: Geheel getal
       begintijd:
@@ -472,10 +470,6 @@ classes:
           - Indien `eindtijd` kleiner is dan `begintijd` (bijv. van 22 tot 6 uur), dan loopt het venster door tot de volgende kalenderdag, tenzij die dag na de `eindmaand` valt..
         required: true
         range: Kloktijd
-      tijdens feestdagen:
-        description: geeft aan of het venster ook van kracht is op een algemeen erkende feestdag als bedoeld in artikel 3, eerste lid, van de Algemene Termijnenwet, of een in het tweede of krachtens het derde lid van genoemd artikel met een algemeen erkende feestdag gelijkgestelde dag
-        required: true
-        range: Waarheidswaarde
       # relaties:
       beschikbaarheid van:
         range: Redispatchcapaciteit
@@ -639,6 +633,10 @@ slots:
     description: laatste moment van een leveringsperiode
     required: true
     range: Tijdstip
+  feestdagen:
+    description: geeft aan hoe dagen worden behandeld die gelden als algemeen erkende feestdag als bedoeld in artikel 3, eerste lid, van de Algemene Termijnenwet, of een in het tweede of krachtens het derde lid van genoemd artikel met een algemeen erkende feestdag gelijkgestelde dag
+    required: true
+    range: Feestdagen
   richting:
     description: oriëntatie van het energietransport
     required: true
@@ -650,6 +648,14 @@ slots:
       ucum_code: MWh
 
 enums:
+  Feestdagen:
+    permissible_values:
+      inbegrepen:
+        description: alle feestdagen zijn inbegrepen, ongeacht de dag van de week ze vallen
+      uitgesloten:
+        description: alle feestdagen zijn uitgesloten
+      genegeerd:
+        description: feestdagen spelen geen rol
   Grondslag voor vergoeding:
     permissible_values:
       gecontracteerde transportcapaciteit voor afname:

@@ -321,7 +321,7 @@ enums:
     permissible_values:
       kWh:
       m3(n):
-      m3(n;35;17):
+      m3(n;35,17):
   Energierichting:
     permissible_values:
       afname:

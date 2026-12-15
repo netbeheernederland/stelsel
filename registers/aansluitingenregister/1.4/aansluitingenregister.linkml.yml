@@ -20,6 +20,7 @@ prefixes:
   rge: https://www.internetconsultatie.nl/regeling_gegevensuitwisseling_energiewet/b1
   acg: https://wetten.overheid.nl/jci1.3:c:BWBR0037931&
   tce: https://wetten.overheid.nl/jci1.3:c:BWBR0037951&
+  tce2026: https://wetten.overheid.nl/jci1.3:c:BWBR0052321&
   tcg: https://wetten.overheid.nl/jci1.3:c:BWBR0037948&
   bce: https://wetten.overheid.nl/jci1.3:c:BWBR0037938&
   bcg: https://wetten.overheid.nl/jci1.3:c:BWBR0037923&
@@ -48,6 +49,7 @@ annotations:
     - `leveringsrichting` toegevoegd (ontbrak)
     - `Groep van strengen van lichtmasten` verwijderd: bestond om met elementaire tarieven te kunnen gaan werken in de markt, maar er is inmiddels gekozen om door te gaan met samengestelde tarieven in het tarievenregister.
     - `Primair deel meetinrichting` ondergebracht in eigen registermodel (meethulpmiddelenregister).
+    - `Transportrecht` toegevoegd om de combinatie van groepstransportovereenkomsten, alternatieve transportrechten en capaciteitssturing mogelijk te maken.
 related_mappings:
   - begrip:gnhiy #aansluiting
 
@@ -89,18 +91,10 @@ classes:
       soort:
         description: classificatie gebaseerd op het aangesloten object en het overeengekomen gebruik
         deprecated: Deze eigenschap combineert meerdere dimensies (betreffende de aansluitlocatie, elektriciteitsproductie-eenheden, systeemkoppelingen en netverlies) en zal daarom in de toekomst buiten gebruik gesteld gaan worden.
-      uitsluitend elektriciteitsproductie-eenheden:
-        description: geeft aan of achter een aansluiting zich uitsluitend elektriciteitsproductie-eenheden bevinden en geen ander verbruik dan het eigen verbruik van de desbetreffende elektriciteitsproductie-eenheden
-        see_also:
-          - tce:hoofdstuk=3&paragraaf=3.7&artikel=3.7.13.b&g=2022-05-18
-        comments:
-          - Ook wel bekend als 'zuivere teruglevering'.
-        range: Waarheidswaarde
-        required: true
       weekmax:
         description: geeft aan of de kWmax per week gemeten moet worden
         see_also:
-          - tce:hoofdstuk=3&paragraaf=3.7&artikel=3.7.5a&g=2022-05-18
+          - tce2026:artikel=3.9&g=2026-07-09
         range: Waarheidswaarde
       # relaties
       beheerd door:
@@ -472,6 +466,191 @@ classes:
       identificatie:
         unique_key_slots:
           - EAN-code
+  Transportrecht:
+    class_uri: Transportrecht
+    exact_mappings:
+      - begrip:zh4p4
+    comments:
+      - Het aansluitingenregister bevatte altijd al informatie over transportrechten, onder meer in de vorm van de gecontracteerde transportcapaciteit. Voorheen viel het transportrecht altijd een-op-een samen met het gebruiksrecht op de aansluitverbindingen (het 'aansluitrecht'). Met de komst van groepstransportovereenkomsten (en de impact op marktactiviteiten zoals capaciteitssturing) is deze relatie niet meer een-op-een. Daarom ontvlechten we het transportrecht van het aansluitrecht (dat we in dit register gewoon 'aansluiting' blijven noemen).
+    annotations:
+      tijdlijn_geldigheid: true
+    attributes:
+      identificatie:
+        description: unieke aanduiding waarmee iets binnen een gegeven context ondubbelzinnig herkenbaar is
+        comments:
+          - De identificatie mag de vorm van een EAN-code hebben en deze mag gelijk zijn aan de EAN-code van de aansluiting.
+        range: Code
+        required: true
+      # relaties:
+      gevestigd op:
+        range: Aansluiting
+        comments:
+          - Een transportrecht is gevestigd op één kleinverbruikaansluiting of op één of meer grootverbruikaansluitingen (in het geval van een groepstransportovereenkomst).
+        required: true
+        multivalued: true
+        annotations:
+          inverse_cardinality: "0..1"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - identificatie
+  Kleinverbruiktransportrecht:
+    class_uri: Kleinverbruiktransportrecht
+    is_a: Transportrecht
+    description: transportrecht op een kleinverbruikaansluiting
+    comments:
+      - De omvang van de transportcapaciteit volgt rechtswege uit de aansluitcapaciteit.
+    attributes:
+      uitsluitend elektriciteitsproductie-eenheden:
+        description: geeft aan of achter een aansluiting zich uitsluitend elektriciteitsproductie-eenheden bevinden en geen ander verbruik dan het eigen verbruik van de desbetreffende elektriciteitsproductie-eenheden
+        see_also:
+          - tce:artikel=3.7.13.b&g=2022-05-18
+        comments:
+          - Ook wel bekend als 'zuivere teruglevering'.
+        range: Waarheidswaarde
+        required: true
+  Grootverbruiktransportrecht:
+    class_uri: Grootverbruiktransportrecht
+    is_a: Transportrecht
+    description: transportrecht op één of meer grootverbruikaansluitingen
+    comments:
+      - Transportcapaciteiten worden expliciet overeengekomen.
+    attributes:
+      gecontracteerde transportcapaciteit voor afname:
+        description: gecontracteerde transportcapaciteit voor de energierichting afname
+        comments:
+          - Uitgedrukt in kW (bij elektriciteit) of m3(n;35,17)/uur (bij gas).
+          - Gelijk aan de som van de volledig vaste, volledig variabele en tijdsduurgebonden transportcapaciteit voor afname, vermeerderd met de hoogste waarde van de tijdsblokgebonden transportrechten voor afname (of 0 indien deze er niet zijn).
+        broad_mappings:
+          - begrip:bp9rr #gecontracteerde transportcapaciteit
+        related_mappings:
+          - begrip:3j33z #afname
+        range: Decimaal getal
+        required: true
+      gecontracteerde transportcapaciteit voor invoeding:
+        description: gecontracteerde transportcapaciteit voor de energierichting invoeding
+        comments:
+          - Uitgedrukt in kW (bij elektriciteit) of m3(n;35,17)/uur (bij gas).
+          - Gelijk aan de som van de volledig vaste, volledig variabele en tijdsduurgebonden transportcapaciteit voor invoeding, vermeerderd met de hoogste waarde van de tijdsblokgebonden transportrechten voor invoeding (of 0 indien deze er niet zijn).
+        broad_mappings:
+          - begrip:bp9rr #gecontracteerde transportcapaciteit
+        related_mappings:
+          - begrip:j8cpp #invoeding
+        range: Decimaal getal
+        required: true
+      volledig vaste transportcapaciteit voor afname:
+        description: transportcapaciteit behorende bij het volledig vaste transportrecht voor afname
+        broad_mappings:
+          - begrip:9x498 #volledig vast transportrecht
+        related_mappings:
+          - begrip:3j33z #afname
+        comments:
+          - Uitgedrukt in kW (bij elektriciteit) of m3(n;35,17)/uur (bij gas).
+        range: Decimaal getal
+        required: true
+      volledig vaste transportcapaciteit voor invoeding:
+        description: transportcapaciteit behorende bij het volledig vaste transportrecht voor invoeding
+        broad_mappings:
+          - begrip:9x498 #volledig vast transportrecht
+        related_mappings:
+          - begrip:j8cpp #invoeding
+        comments:
+          - Uitgedrukt in kW (bij elektriciteit) of m3(n;35,17)/uur (bij gas).
+        range: Decimaal getal
+        required: true
+      volledig variabele transportcapaciteit voor afname:
+        description: transportcapaciteit behorende bij het volledig variabele transportrecht voor invoeding
+        broad_mappings:
+          - begrip:tz4pf #volledig variabel transportrecht
+        related_mappings:
+          - begrip:3j33z #afname
+        range: Decimaal getal
+        unit:
+          ucum_code: kW
+      volledig variabele transportcapaciteit voor invoeding:
+        description: transportcapaciteit behorende bij het volledig variabele transportrecht voor invoeding
+        broad_mappings:
+          - begrip:tz4pf #volledig variabel transportrecht
+        related_mappings:
+          - begrip:j8cpp #invoeding
+        range: Decimaal getal
+        unit:
+          ucum_code: kW
+      tijdsduurgebonden transportcapaciteit voor afname:
+        description: transportcapaciteit behorende bij het tijdsduurgebonden transportrecht voor invoeding
+        broad_mappings:
+          - begrip:ad8dm #tijdsduurgebonden transportrecht
+        related_mappings:
+          - begrip:3j33z #afname
+        range: Decimaal getal
+        unit:
+          ucum_code: kW
+      tijdsduurgebonden transportcapaciteit voor invoeding:
+        description: transportcapaciteit behorende bij het tijdsduurgebonden transportrecht voor invoeding
+        broad_mappings:
+          - begrip:ad8dm #tijdsduurgebonden transportrecht
+        related_mappings:
+          - begrip:j8cpp #invoeding
+        range: Decimaal getal
+        unit:
+          ucum_code: kW
+  Tijdsblokgebonden transportrecht:
+    class_uri: Tijdsblokgebonden-transportrecht
+    exact_mappings:
+      - begrip:9yxny
+    attributes:
+      energierichting:
+        exact_mappings:
+          - begrip:yn3hb #energierichting
+        range: Energierichting
+        required: true
+      beginmaand:
+        description: eerste kalendermaand waarin het tijdsblok van toepassing is
+        comments:
+          - Representatie volgt ISO 8601 met waarden 1 (januari) tot en met 12 (december).
+        required: true
+        range: Geheel getal
+      eindmaand:
+        description: laatste kalendermaand waarin het tijdsblok van toepassing is
+        comments:
+          - Representatie volgt ISO 8601 met waarden 1 (januari) tot en met 12 (december).
+          - Indien `eindmaand` kleiner is dan `beginmaand` (bijv. 2 en 12), overspant de periode de jaarwisseling.
+        required: true
+        range: Geheel getal
+      dag van de week:
+        description: elk van de zeven opeenvolgende, uniek benoemde periodes van 24 uur waaruit een vaste cyclus (de week) bestaat
+        comments:
+          - Representatie volgt ISO 8601 met waarden 1 (maandag) tot en met 7 (zondag).
+          - Heeft betrekking op de dag waarop de `begintijd` valt.
+        multivalued: true
+        range: Geheel getal
+      feestdagen:
+        description: geeft aan hoe dagen worden behandeld die gelden als algemeen erkende feestdag als bedoeld in artikel 3, eerste lid, van de Algemene Termijnenwet, of een in het tweede of krachtens het derde lid van genoemd artikel met een algemeen erkende feestdag gelijkgestelde dag
+        required: true
+        range: Feestdagen
+      begintijd:
+        description: aanvangstijd van het tijdsblok op de geselecteerde dag(en)
+        required: true
+        range: Kloktijd
+      eindtijd:
+        description: eerste tijd waarop het venster niet meer van toepassing is
+        comments:
+          - Indien `eindtijd` kleiner is dan `begintijd` (bijv. van 22 tot 6 uur), dan loopt het venster door tot de volgende kalenderdag, tenzij die dag na de `eindmaand` valt..
+        required: true
+        range: Kloktijd
+      transportcapaciteit:
+        description: maximale capaciteit die mag worden gebruikt binnen dit tijdsblok, onder het tijdsblokgebonden transportrecht
+        range: Decimaal getal
+        unit:
+          ucum_code: kW
+      # relaties:
+      deel van:
+        range: Grootverbruiktransportrecht
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+          volgt_tijdlijn_geldigheid: true
 
   # Exnterne entiteiten
   Any:
@@ -588,6 +767,14 @@ enums:
         meaning: begrip:3j33z #afname
       invoeding:
         meaning: begrip:j8cpp #invoeding
+  Feestdagen:
+    permissible_values:
+      inbegrepen:
+        description: alle feestdagen zijn inbegrepen, ongeacht de dag van de week ze vallen
+      uitgesloten:
+        description: alle feestdagen zijn uitgesloten
+      genegeerd:
+        description: feestdagen spelen geen rol
   Flensdrukklasse:
     permissible_values:
       onbekend:
