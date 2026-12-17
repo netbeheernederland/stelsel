@@ -5,22 +5,42 @@ parent: Modelleurs
 
 # Tijdlijnen
 
-Een conceptueel informatiemodel beschrijft de toestand van de wereld op abstract niveau: welke soorten entiteiten er zijn, met welke eigenschappen en relaties. Het model representeert de wereld zoals die bedoeld of waargenomen wordt, maar bevat geen informatie over veranderingen in de tijd, versies of individuele voorkomens.
+Voor het modelleren van tijd volgen we [NEN 3610](https://www.geonovum.nl/geo-standaarden/nen-3610-basismodel-voor-informatiemodellen) (§8.3), waarin onderscheid wordt gemaakt tussen de **tijdlijn geldigheid** en de **tijdlijn registratie**.
 
-Toch is tijd vaak wél een essentieel onderdeel van de betekenis van entiteiten. Daarom nemen we in het conceptueel model een expliciete tijdlijnmarkering op. In het logisch model worden deze tijdlijnen vervolgens uitgewerkt in attributen en versiestructuren. We volgen hierbij [NEN 3610](https://www.geonovum.nl/geo-standaarden/nen-3610-basismodel-voor-informatiemodellen) §8.3. Daarin geeft de 'tijdlijn geldigheid' aan wanneer een entiteit in de werkelijke wereld van toestand verandert, onafhankelijk van het moment van registratie. De 'tijdlijn registratie' representeert het moment waarop informatie in een systeem bekend is, en kan verschillen van de feitelijke geldigheid in de werkelijkheid. Omdat we de 'tijdlijn registratie' beschouwen als een generiek implementatiekader voor het hele register, richten we ons bij conceptueel modelleren enkel op de tijdlijn geldigheid.
+Omdat we de tijdlijn registratie beschouwen als een generiek implementatiekader voor elk register, modelleren we deze niet in het conceptueel model. Bij conceptueel modelleren markeren we uitsluitend de tijdlijn geldigheid.
 
-Een geldigheidstijdlijn is alleen van toepassing op *enduranten*: entiteiten die op meerdere tijdstippen kunnen bestaan en daarbij hun identiteit behouden (zoals een gebouw, aansluiting of tarief). *Perduranten* (zoals gebeurtenissen, metingen of processen) bestaan uit meerdere fasen in de tijd en zijn niet als geheel aanwezig op één moment. Bij perduranten maakt tijd deel uit van de definitie van de entiteit zelf (bijvoorbeeld via `tijdstip`, `begintijd` of `duur`). Een geldigheidstijdlijn kan daarnaast alleen worden toegepast op enduranten met een niet-herbruikbare identificatie, om te voorkomen dat er gaten of 'reïncarnaties' in de tijdlijn ontstaan.
+## Wanneer pas je een geldigheidstijdlijn toe?
 
-De markering op een entiteit gebeurt als volgt:
+Een geldigheidstijdlijn (`⏲`) mag alleen worden toegepast onder de volgende voorwaarden:
 
-- In draw.io: `⏲` achter de entiteitnaam.
-- In LinkML: `tijdlijn_geldigheid: true` binnen `annotations`.
+* **Alleen op blijvende objecten die van toestand veranderen (*enduranten*):** Denk aan entiteiten zoals een aansluiting, meetinrichting of tarief, die gedurende hun levensduur hun identiteit behouden terwijl eigenschappen wijzigen.
+* **Niet op gebeurtenissen, metingen of processen (*perduranten*):** Deze veranderen niet van toestand, maar vinden plaats op een tijdstip of binnen een periode. Tijd hoort daar als eigenschap bij de entiteit zelf (zoals `tijdstip`, `begintijd` of `duur`).
+* **Alleen bij niet-herbruikbare identificatie:** Als een identificerend kenmerk na verloop van tijd opnieuw kan worden uitgegeven aan een ander object, ontstaan er gaten op de tijdlijn. Een geldigheidstijdlijn is dan niet bruikbaar.
 
-Bij een verwijzing naar een entiteit met geldigheidstijdlijn is het van belang of deze verwijzing voor een specifieke versie in de tijd geldt (de toestand). In dat geval markeren we deze relatie als volgt:
+## Markering in het conceptueel model
 
-- In draw.io: `⏲` voor de relatienaam, maar volgend op een eventueel hekje (`#`).
-- In LinkML: `volgt_tijdlijn_geldigheid: true` binnen `annotations`.
+### Entiteit
 
-Deze tijdslijnmarkeringen in het conceptuele model helpen bij consistente versiemodellering in het gegevensmodel conform NEN 3610:
+Als de geldigheidstijdlijn voor een entiteit relevant is, markeer je deze als volgt:
+
+* **In draw.io:** `⏲` achter de entiteitnaam.
+* **In LinkML:** `tijdlijn_geldigheid: true` binnen `annotations`.
+
+### Relatie
+
+Bij een verwijzing naar een entiteit met geldigheidstijdlijn bepaal je als modelleur of de relatie geldt voor de entiteit als geheel, of voor een specifieke toestand (versie) daarvan in de tijd. Alleen in dat laatste geval markeer je de relatie:
+
+* **In draw.io:** `⏲` voor de relatienaam, volgend op een eventueel hekje (`#`).
+* **In LinkML:** `volgt_tijdlijn_geldigheid: true` binnen `annotations`.
+
+## Doorvertaling naar het logisch gegevensmodel
+
+De markeringen in het conceptueel model sturen een consistente versiemodellering in het logisch gegevensmodel conform NEN 3610:
+
+* **Entiteit zonder `⏲`:** Kent alleen de registratietijdlijn (`tijdstip_registratie` / `eind_registratie`) om vast te leggen wanneer gegevens zijn geregistreerd of vervangen.
+* **Entiteit met `⏲`:** Combineert de registratietijdlijn met de geldigheidstijdlijn (`begin_geldigheid` / `eind_geldigheid`).
+* **Relatie zonder vs. met `⏲`:** Een relatie zonder `⏲` verwijst naar de tijdsonafhankelijke identiteit van de doelentiteit. Een relatie met `⏲` verwijst naar een specifieke versie.
+
+In het gegevensmodel leiden tijdlijnen doorgaans tot een scheiding tussen de tijdsonafhankelijke identiteit van de entiteit en de in de tijd geldige versies ervan.
 
 ![Tijdlijnen in een gegevensmodel]({{ site.baseurl }}/assets/images/tijdlijnen.drawio.svg)

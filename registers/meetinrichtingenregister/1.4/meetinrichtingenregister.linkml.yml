@@ -76,10 +76,10 @@ classes:
           - "Validatie: gelijk aan het aantal instanties van Telwerk bij deze meetinrichting."
         range: Geheel getal
         required: true
-      communicatiefunctionaliteit:
+      voorzien van communicatiefunctionaliteit:
         description: geeft weer of de meetinrichting over communicatiefunctionaliteit beschikt
-        comments:
-          - Ook wel bekend als 'slim'.
+        related_mappings:
+          - begrip:akq32 #kleinverbruikmeetinrichting met communicatiefunctionaliteit
         range: Waarheidswaarde
         required: true
       communicatiefunctionaliteit in gebruik:

@@ -361,7 +361,7 @@ classes:
         range: Any
         any_of:
           - range: Niet-numerieke aansluitcapaciteit
-          - range: Reëel getal
+          - range: Decimaal getal
       aansluitspanning of leveringsdruk:
         description: nominale spanning of druk op het overdrachtspunt
         comments:
@@ -370,7 +370,7 @@ classes:
           - nce:hoofdstuk=13&paragraaf=13.1&artikel=13.1&g=2023-06-10
           - iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.4&g=2023-06-28
           - iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.5&g=2023-06-28
-        range: Reëel getal
+        range: Decimaal getal
       energierichting:
         description: richting waarin energie kan stromen over het overdrachtspunt
         broad_mappings:

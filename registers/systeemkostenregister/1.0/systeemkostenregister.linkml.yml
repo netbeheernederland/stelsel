@@ -30,36 +30,21 @@ classes:
     annotations:
       identificatie_binnen_specialisatie: true
     attributes:
-      restvolume:
-        exact_mappings:
-          - begrip:6zpkh
+      gewogen gemiddeld tarief:
+        description: tarief per eenheid afgenomen energie, berekend als het naar rato van het afgenomen volume bepaalde gemiddelde van de geldende tijdsafhankelijke transporttarieven in de betreffende periode
         range: Decimaal getal
-        unit:
-          ucum_code: kWh
+        required: true
   Verbruiksafhankelijke niet-tijdsafhankelijke transportkosten:
     class_uri: Verbruiksafhankelijke-niet-tijdsafhankelijke-transportkosten
     is_a: Verbruiksafhankelijke transportkosten
     exact_mappings:
       - begrip:q3hp7
-    attributes:
-      verbruik:
-        description: hoeveelheid afgenomen energie
-        range: Decimaal getal
-        required: true
-        unit:
-          ucum_code: kWh
   Verbruiksafhankelijke tijdsafhankelijke transportkosten:
     class_uri: Verbruiksafhankelijke-tijdsafhankelijke-transportkosten
     is_a: Verbruiksafhankelijke transportkosten
     exact_mappings:
       - begrip:2jcky
     attributes:
-      verbruik:
-        description: hoeveelheid afgenomen energie
-        range: Decimaal getal
-        required: true
-        unit:
-          ucum_code: kWh
       herkomstindicatie:
         description: oorsprong van een waarde
         source: bce2026:g=2026-07-09
@@ -70,6 +55,10 @@ classes:
     exact_mappings:
       - begrip:p9c84
     attributes:
+      bedrag:
+        description: hoeveelheid euro's exclusief btw
+        range: Decimaal getal
+        required: true
       beginmoment:
         description: eerste moment waarop iets geldt
         range: Tijdstip
@@ -78,15 +67,15 @@ classes:
         description: eerste moment waarop iets niet meer geldt
         range: Tijdstip
         required: true
-      bedrag:
-        description: hoeveelheid euro's exclusief btw
-        comments:
-          - De waarde kan positief of negatief zijn.
+      volume:
+        description: hoeveelheid van het energienet afgenomen energie behorend bij deze transportkostenpost
         range: Decimaal getal
         required: true
+        unit:
+          ucum_code: kW.h
       # relaties:
       voor:
-        range: Aansluiting
+        range: Allocatiepunt bij aansluiting
         required: true
         multivalued: false
         annotations:
@@ -96,10 +85,34 @@ classes:
         unique_key_slots:
           - beginmoment
           - voor
+  Verwachte verbruiksafhankelijke transportkosten:
+    class_uri: Verwachte-verbruiksafhankelijke-transportkosten
+    exact_mappings:
+      - begrip:z6pkn
+    attributes:
+      bedrag:
+        description: hoeveelheid euro's exclusief btw
+        range: Decimaal getal
+        required: true
+      # relaties:
+      voor:
+        range: Aansluiting
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "0..1"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - voor
 
   # externe entiteiten:
   Aansluiting:
     class_uri: aansluitingenregister:Aansluiting
+    annotations:
+      external_registry: Aansluitingenregister
+  Allocatiepunt bij aansluiting:
+    class_uri: aansluitingenregister:Allocatiepunt-bij-aansluiting
     annotations:
       external_registry: Aansluitingenregister
 

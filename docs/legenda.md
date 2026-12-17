@@ -72,7 +72,11 @@ Standaard geldt dat de combinatie van identificerende eigenschappen en relaties 
 
 ## Tijdsaspecten
 
-Sommige entiteiten veranderen in de tijd. Denk aan een verzwaring van de aansluiting of adreswijziging. Als het van belang is om het verleden te reconstrueren of op de toekomst te anticiperen, dan zie je deze entiteiten geannoteerd met een kloksymbool (⏲). Voor meer informatie, zie de pagina over [Tijdlijnen](modelleurs/tijdlijnen).
+Sommige entiteiten veranderen in de tijd, zoals de verzwaring van een aansluiting. Dat moment in de werkelijkheid valt vaak niet samen met het moment waarop de wijziging wordt geregistreerd. Als het van belang is om die werkelijke overgangen vast te leggen, staat er een kloksymbool (`⏲`) achter de entiteitnaam. Dit heet een geldigheidstijdlijn. Daarmee kunnen we situaties in het verleden met terugwerkende kracht corrigeren en verwachte toekomstige situaties alvast vastleggen.
+
+Staat het `⏲`-symbool bij een relatienaam, dan verwijst die relatie naar een specifieke toestand in de tijd en niet naar het object als geheel.
+
+Daarnaast kent elke entiteit in het stelsel altijd impliciet een registratietijdlijn. Daardoor kunnen we voor rapportage en verantwoording altijd reconstrueren wat er op een bepaald moment in het register stond, ook bij entiteiten zonder `⏲`.
 
 ## Kleuren
 
@@ -81,4 +85,3 @@ Elke entiteit heeft een kleur die de relatie naar [NBility](https://nbility-mode
 Zo behoort de `Aangeslotene` bij **Klant**, de `Aansluiting` en het `Overdrachtspunt` bij **Aansluiting** (binnen de **Energiemarkt**) en het `Primair deel meetinrichting` bij **Netcomponent** (binnen het **Energienet**).
 
 ![Kleuren]({{ site.baseurl }}/assets/images/legenda6.drawio.svg)
-
