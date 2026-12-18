@@ -70,7 +70,7 @@ classes:
         description: aanduiding van het formaat van de aansluiting op basis van de gewenste aansluitcapaciteiten van de overdrachtspunten
         comments:
           - De historische aanduiding 'artikel-1-lid-2-of-3-aansluiting' is nu afleidbaar uit de combinatie van 'technische grootte' en 'marktsegment'.
-          - "Validatie: als de gewenste aansluitcapaciteit van een van de overdrachtspunten 'groot' is of een geheel getal dan 'groot' anders 'klein'."
+          - Als de gewenste aansluitcapaciteit van een van de overdrachtspunten 'groot' is of een geheel getal dan is de technische grootte 'groot' anders 'klein'.
         range: Technische grootte
         required: true
       marktsegment:
@@ -84,7 +84,7 @@ classes:
         required: true
       soort:
         description: classificatie gebaseerd op het aangesloten object en het overeengekomen gebruik
-        deprecated: Deze eigenschap combineert meerdere dimensies (betreffende de aansluitlocatie, elektriciteitsproductie-eenheden, systeemkoppelingen en netverlies) en zal daarom in de toekomst buiten gebruik gesteld gaan worden.
+        deprecated: Deze eigenschap combineert meerdere dimensies (betreffende de aansluitlocatie, elektriciteitsproductie-eenheden, systeemkoppelingen en systeemverlies) en zal daarom in de toekomst buiten gebruik gesteld gaan worden.
       weekmax:
         description: geeft aan of de kWmax per week gemeten moet worden
         see_also:
@@ -100,8 +100,8 @@ classes:
           inverse_cardinality: "*"
       deel van:
         comments:
-        - "Validatie: deze relatie is verplicht als een van de allocatiepunten 'in bedrijf' is."
-        - "Validatie: aansluiting en systeemgebied hebben dezelfde beheerder."
+        - Deze relatie is verplicht als een van de allocatiepunten 'in bedrijf' is.
+        - Aansluiting en systeemgebied hebben dezelfde beheerder.
         range: Systeemgebied
         required: false
         multivalued: false
@@ -225,7 +225,7 @@ classes:
     slot_usage:
       EAN-code:
         comments:
-          - "Validatie: bij primair allocatiepunt gelijk aan EAN-code aansluiting, bij additioneel allocatiepunt ongelijk."
+          - Bij een primair allocatiepunt gelijk aan de EAN-code van de aansluiting, bij een additioneel allocatiepunt ongelijk.
         see_also:
           - nce:hoofdstuk=2&paragraaf=2.1&artikel=2.4&g=2022-11-25
     attributes:
@@ -269,7 +269,7 @@ classes:
       fysieke status:
         description: toestand van door de netbeheerder en eventuele meetverantwoordelijke beheerde onderdelen die samen energie-uitwisseling op het allocatiepunt mogelijk maken
         comments:
-          - "Validatie: bij een bemeten kleinverbruikaansluiting zonder meter is geen overgang mogelijk naar 'in bedrijf'."
+          - Bij een bemeten kleinverbruikaansluiting zonder meter is geen overgang mogelijk naar 'in bedrijf'.
         see_also:
           - iceg:hoofdstuk=2&paragraaf=2.1&artikel=2.1.3&g=2022-05-18
         range: Fysieke status allocatiepunt
@@ -282,7 +282,7 @@ classes:
         range: Geheel getal
         comments:
           - Waarde in het bereik 1-12 conform ISO 8601.
-          - "Validatie: in geval van een aansluiting waarbij eenmaal per jaar het verbruik wordt bepaald."
+          - Van toepassing op een aansluiting waarbij eenmaal per jaar het verbruik wordt bepaald.
       reden uit bedrijf:
         description: verklaring van het uit bedrijf zijn van één of meer onderdelen zodat energie-uitwisseling op het allocatiepunt onmogelijk is
         see_also:
@@ -318,9 +318,9 @@ classes:
     is_a: Allocatiepunt
     attributes:
       type:
-        description: geeft weer bij welke vorm van netverlies het allocatiepunt hoort
+        description: geeft weer bij welke vorm van systeemverlies het allocatiepunt hoort
         comments:
-          - "Validatie: per systeemgebied en type is er maximaal één allocatiepunt."
+          - Per systeemgebied en type is er maximaal één allocatiepunt.
         range: Type allocatiepunt bij systeemgebied
       # relaties
       toegekend aan:
@@ -872,15 +872,15 @@ enums:
   Type allocatiepunt bij systeemgebied:
     permissible_values:
       NVB:
-        description: netverlies door transportonafhankelijk netverbruik
+        description: systeemverlies door transportonafhankelijk netverbruik
       TVB:
-        description: netverlies door transportverbruik
+        description: systeemverlies door transportverbruik
       OVB:
-        description: netverlies door onbetaald verbruik
+        description: systeemverlies door onbetaald verbruik
       NVL:
-        description: netverlies elektriciteit
+        description: systeemverlies elektriciteit
       GMN:
-        description: netverlies gas
+        description: systeemverlies gas
         see_also:
           - acg:hoofdstuk=4&paragraaf=4.3&artikel=4.3.1.12&g=2023-03-18
   Wijze uit bedrijf:

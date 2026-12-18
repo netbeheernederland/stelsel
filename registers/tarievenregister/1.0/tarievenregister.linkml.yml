@@ -92,17 +92,17 @@ classes:
       subtotaal PAV:
         description: totaalbedrag van de periodieke aansluitvergoeding na vermenigvuldiging met het aantal
         comments:
-          - "Validatie: gelijk aan aantal PAV * bedrag van tariefcomponent waar soort = PAV."
+          - Gelijk aan aantal PAV * bedrag van tariefcomponent waar soort = PAV.
         range: Decimaal getal
       subtotaal TOVT:
         description: totaalbedrag van het transportonafhankelijk transporttarief dan wel verbruikerstarief na vermenigvuldiging met het aantal
         comments:
-          - "Validatie: gelijk aan aantal TOVT * bedrag van tariefcomponent waar soort = TOVT."
+          - Gelijk aan aantal TOVT * bedrag van tariefcomponent waar soort = TOVT.
         range: Decimaal getal
       subtotaal MT:
         description: totaalbedrag van het meettarief na vermenigvuldiging met het aantal
         comments:
-          - "Validatie: gelijk aan aantal MT * bedrag van tariefcomponent waar soort = MT."
+          - Gelijk aan aantal MT * bedrag van tariefcomponent waar soort = MT.
         range: Decimaal getal
       totaalbedrag:
         description: som van alle bedragen van onderliggende tariefcomponenten, na vermenigvuldiging met het aantal

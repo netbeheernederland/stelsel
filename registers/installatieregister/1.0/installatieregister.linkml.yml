@@ -137,7 +137,7 @@ classes:
       maximumcapaciteit voor afname:
         description: maximaal continu werkzame vermogen dat een elektricitsinstallatie-eenheid kan verbruiken, als gespecificeerd in de aansluitovereenkomst of overeengekomen tussen de netbeheerder en de eigenaar van de installatie
         comments:
-          - "Validatieregel: verplicht bij opslageenheid en laadeenheid. Verplicht leeg bij productie-eenheid."
+          - "Verplicht bij een opslag- of laadeenheid. Niet van toepassing bij een productie-eenheid."
         broad_mappings:
           - begrip:gsewd #maximumcapaciteit
         range: Decimaal getal
@@ -146,7 +146,7 @@ classes:
       maximumcapaciteit voor invoeding:
         description: maximaal continu werkzame vermogen dat een elektriciteitsinstallatie-eenheid kan produceren, verminderd met de vraag die uitsluitend verband houdt met het bedrijf van die eenheid zelf en die niet voor het energienet beschikbaar is, als gespecificeerd in de aansluitovereenkomst of overeengekomen tussen de netbeheerder en de eigenaar van de installatie
         comments:
-          - "Validatieregel: verplicht bij productie-eenheid en opslageenheid."
+          - "Verplicht bij een productie- of opslageenheid."
         broad_mappings:
           - begrip:gsewd #maximumcapaciteit
         range: Decimaal getal

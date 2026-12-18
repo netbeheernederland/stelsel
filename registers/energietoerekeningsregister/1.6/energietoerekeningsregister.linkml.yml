@@ -1,0 +1,391 @@
+id: https://modellen.netbeheernederland.nl/stelsel/registers/energietoerekeningsregister
+name: energietoerekeningsregister
+title: Energietoerekeningsregister
+version: "1.6-draft"
+description: Het energietoerekeningsregister bevat de verklaringen van netbeheerders over de uitgewisselde energie die marktpartijen toebehoort zodat zij deze kunnen verrekenen.
+see_also:
+  - iceg:hoofdstuk=7&z=2025-01-01&g=2025-01-01
+prefixes:
+  linkml: https://w3id.org/linkml/
+  begrip: https://begrippen.netbeheernederland.nl/id/
+  this: https://modellen.netbeheernederland.nl/stelsel/registers/energietoerekeningsregister#
+  aansluitingenregister: https://modellen.netbeheernederland.nl/stelsel/registers/aansluitingenregister#
+  marktpartijenregister: https://modellen.netbeheernederland.nl/stelsel/registers/marktpartijenregister#
+  acg: https://wetten.overheid.nl/jci1.3:c:BWBR0037931&
+  bce: https://wetten.overheid.nl/jci1.3:c:BWBR0037938&z=2025-12-20&
+  bcg: https://wetten.overheid.nl/jci1.3:c:BWBR0037923&
+  iceg: https://wetten.overheid.nl/jci1.3:c:BWBR0037934&
+  nce: https://wetten.overheid.nl/jci1.3:c:BWBR0037940&
+default_prefix: this
+imports:
+  - ../../basiswaardesoorten
+default_range: Tekst
+related_mappings:
+  - begrip:xbzft #energietoerekening
+annotations:
+  changes: |
+    - `grootheid` en `eenheid` aangepast naar `meetsoort` en `eenheid`, in lijn met andere registermodellen.
+
+classes:
+  Aggregatiesoort:
+    class_uri: Aggregatiesoort
+    comments:
+      - De lijst van eigenschappen is nog niet volledig.
+    attributes:
+      identificatie:
+        description: unieke aanduiding waarmee iets binnen een gegeven context ondubbelzinnig herkenbaar is
+        range: Code
+        required: true
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - identificatie
+  Afzonderlijk toegerekend volume:
+    class_uri: Afzonderlijk_toegerekend_volume
+    description: uitgewisselde energie op een aansluiting, waarvan is verklaard dat zij een marktpartij toekomt
+    comments:
+      - Ook wel bekend als individueel allocatievolume.
+    slots:
+      - allocatiegroep
+      - beginmoment
+      - eindmoment
+      - eenheid
+      - energierichting
+      - meetsoort
+      - proces
+      - tariefperiode
+    slot_usage:
+      allocatiegroep:
+        comments:
+          - "Bij een allocatiepunt bij aansluiting: gelijk aan de allocatiemethode, maar `DIM` als de allocatiemethode `telemetrie` is en de profielcategorie `OPC`."
+          - "Bij een allocatiepunt bij systeemgebied: gelijk aan het type allocatiepunt."
+          - "Bij een overdrachtspunt (van systeemkoppeling): gelijk aan `NKP`."
+        required: true
+    attributes:
+      herkomstindicatie:
+        description: oorsprong van een waarde
+        source: bce:g=2025-12-20
+        comments:
+          - "Zelfde waarde als bij overeenkomend Uitgewisseld volume (Energie-uitwisselingsregister)."
+        range: Herkomstindicatie
+        required: true
+      reparatiemethodiek:
+        description: wijze waarop een waarde is gecorrigeerd of berekend
+        source: bce:g=2025-12-20
+        range: Reparatiemethodiek
+        comments:
+          - "Zelfde waarde als bij overeenkomend Uitgewisseld volume (Energie-uitwisselingsregister)."
+      validatiestatus:
+        description: resultaat van de validatie van een waarde
+        source: bce:g=2025-12-20
+        range: Validatiestatus
+      waarde:
+        description: hoeveelheid eenheden
+        range: Decimaal getal
+        required: true
+      # relaties:
+      op:
+        comments:
+          - "Bij een relatie naar een overdrachtspunt betreft het een overdrachtspunt van een systeemkoppeling."
+        range: Any
+        exactly_one_of:
+          - range: Overdrachtspunt
+          - range: Allocatiepunt
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - proces
+          - energierichting
+          - meetsoort
+          - tariefperiode
+          - op
+  Geaggregeerd toegerekend volume:
+    class_uri: Geaggregeerd_toegerekend_volume
+    description: uitgewisselde energie met een systeemgebied, waarvan is verklaard dat zij een marktpartij toekomt
+    comments:
+      - Ook wel bekend als geaggregeerd allocatievolume dan wel reconciliatievolume.
+    slots:
+      - allocatiegroep
+      - eenheid
+      - energierichting
+      - meetsoort
+      - proces
+      - tariefperiode
+    attributes:
+      profielcategorie:
+        description: categorie van allocatiepunten op basis van objectief vast te stellen kenmerken en waarbij voor elk van deze categorieën een eigen, voor de desbetreffende categorie kenmerkende reeks profielfracties wordt vastgesteld
+        range: Profielcategorie
+      te verrekenen bedrag:
+        description: hoeveelheid geld dat vanwege het toegerekend volume in de berekening moet worden meegenomen
+        range: Decimaal getal
+        unit:
+          symbol: EUR
+      typering:
+        description: classificatie
+        comments:
+          - Conform ENTSO-E Codelist zoals A15 (systeemverlies) of A20 (onbalansvolume).
+        range: Code
+      waarde:
+        description: hoeveelheid eenheden
+        range: Decimaal getal
+        required: true
+      # relaties:
+      aan:
+        range: Marktpartijsubregistratie
+        required: false
+        multivalued: true
+        annotations:
+          inverse_cardinality: "*"
+      in:
+        range: Systeemgebied
+        required: false
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+      per:
+        range: Aggregatiesoort
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - aan
+          - allocatiegroep
+          - energierichting
+          - in
+          - meetsoort
+          - per
+          - proces
+          - profielcategorie
+          - tariefperiode
+          - typering
+  Maxverbruik:
+    class_uri: Maxverbruik
+    exact_mappings:
+      - begrip:6mcjr
+    see_also:
+      - iceg:hoofdstuk=2&paragraaf=2.1&artikel=2.1.5&z=2025-01-01&g=2025-01-01
+    attributes:
+      waarde:
+        description: hoeveelheid m3(n;35,17)/uur
+        range: Decimaal getal
+        required: true
+      # relaties:
+      op:
+        range: Allocatiepunt
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - op
+  Restantvolumecorrectiefactor:
+    class_uri: Restantvolumecorrectiefactor
+    description: getal waarmee de veronderstelde geprofileerde afname vermenigvuldigd moet worden om het restantvolume toe te wijzen
+    comments:
+      - Ook wel bekend als meetcorrectiefactor (MCF).
+    see_also:
+      - nce:bijlage=18&g=2025-12-31
+      - acg:g=2025-05-08
+    attributes:
+      waarde:
+        description: hoeveelheid waarmee vermenigvuldigd moet worden
+        range: Decimaal getal
+        required: true
+      # relaties:
+      in:
+        range: Systeemgebied
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - in
+  Run:
+    class_uri: Run
+    description: reeks opeenvolgende berekeningen
+    slots:
+      - proces
+    attributes:
+      maand:
+        description: kalendermaand waarin de run heeft plaatsgevonden
+        see_also:
+          - nce:hoofdstuk=10&paragraaf=10.5&artikel=10.27&g=2025-12-31
+        range: Code
+      versie:
+        description: relatief moment waarop de uitgewisselde energie wordt toegerekend
+        comments:
+          - Bijvoorbeeld `N-1`, `N-3`, etc.
+        range: Code
+        required: true
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - proces
+          - versie
+  Transportverbruiksfactor:
+    class_uri: Transportverbruiksfactor
+    description: getal waarmee het via een systeemgebied getransporteerde volume vermenigvuldigd moet worden om het transportafhankelijk systeemverlies (transportverbruik, TVB) te bepalen
+    attributes:
+      waarde:
+        description: hoeveelheid waarmee vermenigvuldigd moet worden
+        range: Decimaal getal
+      # relaties:
+      in:
+        range: Systeemgebied
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - in
+
+  # externe entiteiten:
+  Allocatiepunt:
+    class_uri: aansluitingenregister:Allocatiepunt
+    annotations:
+      external_registry: Aansluitingenregister
+  Marktpartijsubregistratie:
+    class_uri: marktpartijenregister:Marktpartijsubregistratie
+    annotations:
+      external_registry: Marktpartijenregister
+  Systeemgebied:
+    class_uri: aansluitingenregister:Systeemgebied
+    annotations:
+      external_registry: Aansluitingenregister
+  Overdrachtspunt:
+    class_uri: aansluitingenregister:Overdrachtspunt
+    annotations:
+      external_registry: Aansluitingenregister
+  Any:
+    class_uri: linkml:Any
+
+slots:
+  allocatiegroep:
+    description: aanduiding van de wijze waarop de toerekening van uitgewisselde energie plaatsvindt
+    range: Allocatiegroep
+  beginmoment:
+    description: eerste tijdstip waarop iets geldt
+    range: Tijdstip
+    required: true
+  eenheid:
+    description: maat waarin natuurkundige grootheden numeriek kunnen worden uitgedrukt
+    range: Eenheid
+    required: true
+  eindmoment:
+    description: eerste tijdstip waarop iets niet meer geldt
+    range: Tijdstip
+    required: true
+  energierichting:
+    exact_mappings:
+      - begrip:yn3hb #energierichting
+    range: Energierichting
+    required: true
+  meetsoort:
+    description: vorm waarin energie-uitwisseling wordt gekwantificeerd
+    range: Meetsoort
+    required: true
+  netlevering:
+    description: geeft aan of het volume is ingevoed op het energienet
+    range: Waarheidswaarde
+    required: true
+  proces:
+    description: set van samenhangende activiteiten om de uitgewisselde energie toe te wijzen
+    range: Proces
+    required: true
+  tariefperiode:
+    description: aaneengesloten periode van normaaluren of laaguren
+    range: Tariefperiode
+    required: true
+
+enums:
+  Allocatiegroep:
+    permissible_values:
+      TMT:
+      SMA:
+      PRF:
+      DIM:
+      NVL:
+      OVB:
+      NVB:
+      TVB:
+      GMN:
+      NKP:
+  Eenheid:
+    permissible_values:
+      kWh:
+        description: kilowattuur
+      m3:
+        description: kubieke meter
+  Energierichting:
+    permissible_values:
+      afname:
+        meaning: begrip:3j33z #afname
+      invoeding:
+        meaning: begrip:j8cpp #invoeding
+  Herkomstindicatie:
+    permissible_values:
+      berekend:
+      fysieke opname:
+      gemeten door MV:
+      "gemeten door MV: update":
+      klantstand:
+      overeengekomen:
+      P4-stand:
+  Meetsoort:
+    permissible_values:
+      actieve energie:
+        description: elektrische energie die wordt omgezet in nuttige arbeid, doorgaans uitgedrukt in kWh
+      herleid volume:
+        description: volume aardgas herleid naar vastgestelde referentieomstandigheden voor druk en temperatuur, doorgaans uitgedrukt in normaal kubieke meter [m3(n)]
+      calorisch gecorrigeerd volume:
+        description: volume aardgas gecorrigeerd voor druk, temperatuur en calorische waarde ten behoeve van vergelijking en verrekening, doorgaans uitgedrukt in kubieke meter Groningen gas [m3(n;35,17)]
+  Proces:
+    permissible_values:
+      allocatie:
+      reconciliatie:
+  Profielcategorie:
+    permissible_values:
+      E1A:
+      E1B:
+      E1C:
+      E2A:
+      E2B:
+      E4A:
+      G1A:
+      G2A:
+      G2C:
+      GGV:
+      GIN:
+      GIS:
+      GXX:
+  Reparatiemethodiek:
+    permissible_values:
+      controlemeter:
+      correctie factorfout:
+      correctie inbouwfout:
+      interpolatie bij meterwissel:
+      nuldata bij spanningloos:
+      correctie o.b.v. meterstanden:
+      extra informatie:
+      reclamatie PV:
+      reclamatie NB:
+      geschat:
+  Validatiestatus:
+    permissible_values:
+      handmatig goedgekeurd:
+      niet valide:
+      valide:

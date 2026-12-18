@@ -73,7 +73,7 @@ classes:
       aantal telwerken:
         description: hoeveelheid telwerken waarin daadwerkelijk de gemeten hoeveelheid energie wordt vastgelegd en waarvan de stand wordt uitgelezen ten behoeve van de marktprocessen
         comments:
-          - "Validatie: gelijk aan het aantal instanties van Telwerk bij deze meetinrichting."
+          - Gelijk aan het aantal instanties van `Telwerk` bij deze meetinrichting.
         range: Geheel getal
         required: true
       voorzien van communicatiefunctionaliteit:
@@ -162,7 +162,7 @@ classes:
       vermenigvuldigingsfactor:
         description: samenstel van alle specifiek voor de meetinrichting van toepassing zijnde correctiefactoren, met uitzondering van de volumeherleidingsfactor, die nodig zijn om uit de tellerstanden de daadwerkelijke hoeveelheid met het net uitgewisselde energie te kunnen vaststellen of om tot een normaalvolume te komen
         comments:
-          - "Validatie bij telwerk van kleinverbruikmeetinrichting: product van de correctiefactoren voor hoogteligging, leveringsdruk en indirecte meting."
+          - Bij het telwerk van een kleinverbruikmeetinrichting is dit het product van de correctiefactoren voor hoogteligging, leveringsdruk en indirecte meting.
         range: Decimaal getal
         required: true
       # relaties:

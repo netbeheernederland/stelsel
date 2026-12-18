@@ -38,14 +38,14 @@ classes:
         description: datum van geboorte van een persoon
         range: Datum
         comments:
-          - "Validatie: afwezig bij 'geen huishoudelijk eindafnemer'."
+          - Alleen van toepassing op een huishoudelijk afnemer.
       naam:
         description: statutaire naam van de niet-natuurlijke persoon of achternaam zonder voorvoegsel van de natuurlijke persoon
         required: true
       roepnaam:
         description: naam waarmee iemand wil worden aangesproken
         comments:
-          - "Validatie: afwezig bij 'geen huishoudelijk eindafnemer'."
+          - Alleen van toepassing op een huishoudelijk afnemer.
       telefoonnummer:
         description: uniek nummer dat toegekend wordt om een aansluiting op het publieke telefoonnet te identificeren, bestaande uit het plusteken, een landnummer, een netnummer en een abonneenummer
       type:
@@ -55,13 +55,13 @@ classes:
       voorletters:
         description: verzameling letters die wordt gevormd door de eerste letter van alle in volgorde voorkomende voornamen
         comments:
-          - "Validatie: afwezig bij 'geen huishoudelijk eindafnemer'."
+          - Alleen van toepassing op een huishoudelijk afnemer.
           - NEN 1888 onderscheidt voorletters-n van voorletters-1. Bijvoorbeeld Theo Adriaan wordt afgekort als Th.Adr. (voorletters-n) en als TA (voorletters-1, zonder puntjes). Dit register hanteert voorletters-1.
       voorvoegsel:
         description: verzameling van een of meer voorzetsels en/of lidwoorden die aan het significante deel van de achternaam vooraf gaat en daarmee gezamenlijk de achternaam vormt
         comments:
           - Ook wel tussenvoegsel.
-          - "Validatie: afwezig bij 'geen huishoudelijk eindafnemer'."
+          - Alleen van toepassing op een huishoudelijk afnemer.
       # relaties
       houder van:
         range: Aansluiting
@@ -80,7 +80,7 @@ classes:
         annotations:
           inverse_cardinality: "*"
         comments:
-          - "Validatie: afwezig bij een 'huishoudelijk eindafnemer'."
+          - Niet van toepassing op een huishoudelijk eindafnemer.
     unique_keys:
       identificatie:
         unique_key_slots:

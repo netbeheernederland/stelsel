@@ -78,6 +78,10 @@ Staat het `⏲`-symbool bij een relatienaam, dan verwijst die relatie naar een s
 
 Daarnaast kent elke entiteit in het stelsel altijd impliciet een registratietijdlijn. Daardoor kunnen we voor rapportage en verantwoording altijd reconstrueren wat er op een bepaald moment in het register stond, ook bij entiteiten zonder `⏲`.
 
+## Verouderde elementen
+
+Een entiteit, eigenschap of relatie met het teken `†` is verouderd en vervalt mogelijk in een volgende versie. Deze is nu nog opgenomen om de betekenis van huidige implementaties vast te leggen, maar hoort conceptueel niet (meer) in het model thuis.
+
 ## Kleuren
 
 Elke entiteit heeft een kleur die de relatie naar [NBility](https://nbility-model.github.io/) weergeeft.

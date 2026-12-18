@@ -260,7 +260,7 @@ enums:
       TAVT:
         meaning: begrip:jraj2 #transportafhankelijk transporttarief
         comments:
-          - Niet van toepassing bij elektriciteit
+          - Niet van toepassing op elektriciteit
       TOVT:
         meaning: begrip:jm8kj #transportonafhankelijk transporttarief
       MT:

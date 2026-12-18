@@ -684,7 +684,7 @@ enums:
   Meetsoort:
     permissible_values:
       actieve energie:
-        description: elektrische energie die wordt omgezet in nuttige arbeid, doorgaans uitgedrukt in kWh (of Wh of MWh)
+        description: elektrische energie die wordt omgezet in nuttige arbeid, doorgaans uitgedrukt in kWh
       reactieve energie:
         description: elektrische energie die periodiek wordt uitgewisseld tussen bron en belasting voor het opbouwen van elektrische of magnetische velden en niet wordt omgezet in netto nuttige energie, doorgaans uitgedrukt in kvarh
       actief vermogen:

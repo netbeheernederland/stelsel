@@ -178,7 +178,7 @@
 
     {# deprecated #}
     {%- if element.deprecated -%}
-        {%- set _ = parts.items.append('Gaat vervallen: ' ~ element.deprecated) -%}
+        {%- set _ = parts.items.append('Verouderd (`†`): ' ~ element.deprecated) -%}
     {%- endif -%}
 
     {# see_also #}

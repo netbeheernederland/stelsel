@@ -77,7 +77,7 @@ classes:
       dynamische of tijdsafhankelijke leveringsprijs:
         description: geeft aan of de prijs voor geleverde of teruggeleverde energie afhankelijk is van het moment waarop het leveren of terugleveren plaatsvindt, waarbij de prijsperiodes afwijken van de normaal- en laaguren
         comments:
-          - Alleen van toepassing bij levering en teruglevering.
+          - Alleen van toepassing op (terug)levering.
         range: Waarheidswaarde
       identificatie:
         description: unieke aanduiding waarmee iets binnen een gegeven context ondubbelzinnig herkenbaar is
