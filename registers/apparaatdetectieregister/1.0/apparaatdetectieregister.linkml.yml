@@ -45,7 +45,7 @@ classes:
         comments:
           - "Validatie: de waarde mag niet kleiner zijn dan 0."
         unit:
-          ucum_code: kW
+          symbol: kW
         required: true
       geschatte opslagcapaciteit:
         description: vermoedelijke maximale hoeveelheid energie die de gedetecteerde apparaten gezamenlijk kunnen opslaan in ⚠️ kWh ⚠️
@@ -53,7 +53,7 @@ classes:
         comments:
           - "Validatie: de waarde mag niet kleiner zijn dan 0."
         unit:
-          ucum_code: kWh
+          symbol: kWh
         required: false
       # relaties:
       op:

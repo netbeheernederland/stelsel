@@ -35,6 +35,8 @@ classes:
         description: numerieke monetaire omvang per rekeneenheid
         required: true
         range: Decimaal getal
+        unit:
+          symbol: EUR
       # relaties:
       gewogen met:
         range: Wegingsfactor
@@ -70,6 +72,8 @@ classes:
         comments:
           - Verplicht bij alle tariefsoorten behalve `VA-TA`.
         range: Decimaal getal
+        unit:
+          symbol: EUR
       # relaties:
       ingedeeld naar:
         range: Tariefcategorie
@@ -132,6 +136,8 @@ classes:
         description: numerieke monetaire omvang per rekeneenheid
         required: true
         range: Decimaal getal
+        unit:
+          symbol: EUR
       # relaties:
       deel van:
         range: Systeemtarief

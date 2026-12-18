@@ -71,7 +71,7 @@ classes:
         required: true
         range: Decimaal getal
         unit:
-          ucum_code: ms
+          symbol: ms
       #relaties
       bij:
         range: Overdrachtspunt
@@ -111,13 +111,13 @@ classes:
         description: nominale spanning op het overdrachtspunt van de aansluiting
         range: Decimaal getal
         unit:
-          ucum_code: kV
+          symbol: kV
         deprecated: Deze eigenschap hoort thuis in het aansluitingenregister.
       absolute kortsluitbijdrage:
         description: grootte van de stroomsterkte die de elektriciteitsinstallatie-eenheid injecteert op het overdrachtspunt gedurende een kortsluiting in het net
         range: Decimaal getal
         unit:
-          ucum_code: kA
+          symbol: kA
       fabrikant van parkregelaar:
         description: (merk)naam van een bedrijf dat perkregelaars vervaardigt
       relatieve kortsluitbijdrage:
@@ -131,7 +131,7 @@ classes:
           - begrip:gsewd #maximumcapaciteit
         range: Decimaal getal
         unit:
-          ucum_code: kW
+          symbol: kW
       maximumcapaciteit voor invoeding:
         description: maximaal continu werkzame vermogen dat een elektriciteitsinstallatie-eenheid kan produceren, verminderd met de vraag die uitsluitend verband houdt met het bedrijf van die eenheid zelf en die niet voor het energienet beschikbaar is, als gespecificeerd in de aansluitovereenkomst of overeengekomen tussen de netbeheerder en de eigenaar van de installatie
         comments:
@@ -140,17 +140,17 @@ classes:
           - begrip:gsewd #maximumcapaciteit
         range: Decimaal getal
         unit:
-          ucum_code: kW
+          symbol: kW
       maximale afregelsnelheid:
         description: maximale vermogensafname per tijdeenheid, als deel van de maximumcapaciteit
         range: Decimaal getal
         unit:
-          ucum_code: '%/s'
+          symbol: '%/s'
       maximale opregelsnelheid:
         description: maximale vermogenstoename per tijdeenheid, als deel van de maximumcapaciteit
         range: Decimaal getal
         unit:
-          ucum_code: '%/s'
+          symbol: '%/s'
       moment van inbedrijfname:
         description: moment waarop de eenheid in bedrijf is genomen
         range: Date
@@ -177,7 +177,7 @@ classes:
           - ⚠ Bij type A staat kW op het formulier, bij type B, C en D, MW. Is het oké om in het register enkel MW (of enkel kW) te hanteren?
         range: Decimaal getal
         unit:
-          ucum_code: MW
+          symbol: MW
       type:
         description: classificatie op basis van maximumcapaciteit en spanning op het overdrachtspunt
         source: celex:32016R0631
@@ -225,13 +225,13 @@ classes:
         description: hoeveelheid elektrische energie die maximaal in een elektriciteitsopslageenheid kan worden geïnjecteerd en daaruit kan worden onttrokken voor het energienet
         range: Decimaal getal
         unit:
-          ucum_code: kWh
+          symbol: kWh
         required: true
       opslagcapaciteit:
         description: maximale hoeveel energie die de opslageenheid kan opslaan
         range: Decimaal getal
         unit:
-          ucum_code: MWh
+          symbol: MWh
   Elektriciteitsproductie-eenheid:
     class_uri: Elektriciteitsproductie-eenheid
     is_a: Elektriciteitsinstallatie-eenheid
@@ -251,17 +251,17 @@ classes:
           - ⚠ Bij type A staat kW op het formulier, bij type B, C en D, MW. Is het oké om in het register enkel MW (of enkel kW) te hanteren?
         range: Decimaal getal
         unit:
-          ucum_code: MW
+          symbol: MW
       x-coördinaat:
         description: oost-westpositie van een punt in het Rijksdriehoeksstelsel (RD)
         range: Decimaal getal
         unit:
-          ucum_code: m
+          symbol: m
       y-coördinaat:
         description: noord-zuidpositie van een punt in het Rijksdriehoeksstelsel (RD)
         range: Decimaal getal
         unit:
-          ucum_code: m
+          symbol: m
   Elektriciteitslaadeenheid: 
     class_uri: Elektriciteitslaadeenheid
     is_a: Elektriciteitsinstallatie-eenheid
@@ -288,12 +288,12 @@ classes:
         range: Decimaal getal
         required: true
         unit:
-          ucum_code: kW
+          symbol: kW
       nominaal invoedvermogen per laadpunt:
         description: door de fabrikant aangegeven maximale vermogen bij continu gebruik waarbij een maximaal rendement wordt behaald
         range: Decimaal getal
         unit:
-          ucum_code: kW
+          symbol: kW
       stuurbaarheid: 
         description: categorie die aangeeft op welke manier de laadpunten op afstand kunnen worden aangestuurd
         range: Stuurbaarheid
@@ -376,7 +376,7 @@ classes:
         description: door de fabrikant aangegeven maximale vermogen bij continu gebruik waarbij een maximaal rendement wordt behaald
         range: Decimaal getal
         unit:
-          ucum_code: MVA
+          symbol: MVA
       soort opwekkingseenheid:
         description: aanduiding van een verzameling opwekkingseenheden die een gemeenschappelijk karakter hebben
         range: Soort opwekkingseenheid
@@ -385,7 +385,7 @@ classes:
         description: verticale afstand in meters tot het middelpunt van de as waarop de wieken draaien
         range: Decimaal getal
         unit:
-          ucum_code: m
+          symbol: m
       hoogtereferentie:
         description: nulpunt van waaraf de ashoogte is gemeten
         range: Hoogtereferentie
@@ -396,19 +396,19 @@ classes:
           - Dit betreft de fysieke vorm van traagheid, ter onderscheiding van de synthetische variant die door omvormers wordt geleverd.
         range: Decimaal getal
         unit:
-          ucum_code: kg.m2
+          symbol: kg.m2
       azimut:
         description: horizontale hoek, gemeten met de klok mee vanaf het geografische noorden
         comments:
           - Bij een oost-west opstelling zijn er minimaal twee groepen, elk met een eigen azimut.
         range: Decimaal getal
         unit:
-          ucum_code: deg
+          symbol: deg
       hellingshoek:
         description: hoek ten opzichte van het horizontale vlak
         range: Decimaal getal
         unit:
-          ucum_code: deg
+          symbol: deg
       oost-west opstelling:
         description: indicatie of de groep van opwekkingseenheden in een oost-west opstelling staat 
         range: Waarheidswaarde
@@ -427,37 +427,37 @@ classes:
         description: maximale totale vermogen dat de transformator onder normale bedrijfsomstandigheden kan verwerken zonder overbelasting
         range: Decimaal getal
         unit:
-          ucum_code: MVA
+          symbol: MVA
         required: true
       nominale spanning primair:
         description: standaardspanning waarvoor de transformator is ontworpen om optimaal te functioneren aan de primaire zijde
         range: Decimaal getal
         unit:
-          ucum_code: kV
+          symbol: kV
         required: true
       nominale spanning secundair:
         description: standaardspanning waarvoor de transformator is ontworpen om optimaal te functioneren aan de secundaire zijde
         range: Decimaal getal
         unit:
-          ucum_code: kV
+          symbol: kV
         required: true
       nominale kortsluitspanning:
         description: spanning die nodig is om de volledige nominale stroom door de transformator te laten vloeien bij een kortsluiting op de uitgang, wanneer er geen belasting is
         range: Decimaal getal
         unit:
-          ucum_code: "%"
+          symbol: "%"
         required: true
       nominale koper- of kortsluitverliezen:
         description: warmteverliezen die optreden in de wikkelingen van de transformator wanneer deze onder nominale belasting werkt
         range: Decimaal getal
         unit:
-          ucum_code: kW
+          symbol: kW
         required: true
       nominale ijzer- of nullastverliezen:
         description: verliezen in de transformator die optreden wanneer deze onder nominale spanning werkt, maar zonder belasting
         range: Decimaal getal
         unit:
-          ucum_code: kW
+          symbol: kW
         required: true
       schakelgroep wikkelingen:
         description: configuratie van de wikkelingen in de transformator die aangeeft hoe de spanningsfasen aan de primaire en secundaire zijde zich tot elkaar verhouden
@@ -469,19 +469,19 @@ classes:
         description: hoogste spanningsniveau van de regelschakelaar
         range: Decimaal getal
         unit:
-          ucum_code: kV
+          symbol: kV
       laagste trap:
         description: laagste spanningsniveau van de regelschakelaar
         range: Decimaal getal
         unit:
-          ucum_code: kV
+          symbol: kV
       stapgrootte:
         description: spanningsverschil tussen opeenvolgende standen van de regelschakelaar
         range: Decimaal getal
         comments:
           - Tot vier decimalen.
         unit:
-          ucum_code: kV
+          symbol: kV
       #relaties
       verbonden met:
         range: Elektriciteitsinstallatie-eenheid
@@ -517,7 +517,7 @@ classes:
         description: door de fabrikant aangegeven maximale vermogen bij continu gebruik waarbij een maximaal rendement wordt behaald
         range: Decimaal getal
         unit:
-          ucum_code: kW
+          symbol: kW
       technologie:
         description: aanduiding van de technologie die wordt gebruikt om elektrische energie te verbruiken
         range: Technologie
@@ -526,7 +526,7 @@ classes:
         description: maximale hoeveelheid warmtapwater die de verbruikseenheid kan bevatten
         range: Decimaal getal
         unit:
-          ucum_code: L
+          symbol: L
       backupverwarming aanwezig:
         description: geeft aan of er een back-up verwarmingssysteem aanwezig is in de verbruikseenheid
         range: Waarheidswaarde
@@ -537,7 +537,7 @@ classes:
         description: maximaal continu werkzame vermogen dat het back-up verwarmingssysteem kan verbruiken
         range: Decimaal getal
         unit:
-          ucum_code: kW
+          symbol: kW
       #relaties
       deel van:
         range: Verbruikseenheid
@@ -565,7 +565,6 @@ slots:
     required: true
   typeaanduiding:
     description: naam die door een fabrikant aan een reeks producten met vergelijkbare eigenschappen wordt gegeven
-    range: Code
     required: true
 
 enums:

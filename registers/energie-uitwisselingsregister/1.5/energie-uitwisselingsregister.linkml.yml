@@ -1,0 +1,765 @@
+id: https://modellen.netbeheernederland.nl/stelsel/registers/energie-uitwisselingsregister
+name: energie-uitwisselingsregister
+title: Energie-uitwisselingsregister
+version: "1.5-draft"
+description: Het energie-uitwisselingsregister legt de bemeten energie-uitwisseling met een energienet vast, evenals de parameters waarmee de onbemeten energie-uitwisseling kan worden bepaald.
+comments:
+  - De volumes voor onbemeten energie-uitwisseling worden bewust niet in dit register vastgelegd. Deze volumes worden namelijk voor een specifiek doel (zoals alloceren of factureren) afzonderlijk berekend, met een bij dat doel passend vaststellingsmoment en granulariteit.
+  - "Met het oog op doelbinding en de bescherming van persoonsgegevens, onderscheiden we uitgewisselde volumes naar hun resolutiecategorie: `interval` (met hoge resolutie, zoals kwartier- of uurwaarden) en `periodiek` (met lage resolutie, zoals maand- of jaarvolumes)."
+see_also:
+  - iceg:g=2025-01-01
+  - rge:#
+prefixes:
+  linkml: https://w3id.org/linkml/
+  begrip: https://begrippen.netbeheernederland.nl/id/
+  this: https://modellen.netbeheernederland.nl/stelsel/registers/energie-uitwisselingsregister#
+  aansluitingenregister: https://modellen.netbeheernederland.nl/stelsel/registers/aansluitingenregister#
+  installatieregister: https://modellen.netbeheernederland.nl/stelsel/registers/installatieregister#
+  marktpartijenregister: https://modellen.netbeheernederland.nl/stelsel/registers/marktpartijenregister#
+  meetinrichtingenregister: https://modellen.netbeheernederland.nl/stelsel/registers/meetinrichtingenregister#
+  asg: https://wetten.overheid.nl/jci1.3:c:BWBR0052342&
+  bce: https://wetten.overheid.nl/jci1.3:c:BWBR0037938&
+  bce2026: https://wetten.overheid.nl/jci1.3:c:BWBR0052320&
+  bcg2026: https://wetten.overheid.nl/jci1.3:c:BWBR0052329&
+  iceg: https://wetten.overheid.nl/jci1.3:c:BWBR0037934&
+  rge: https://www.internetconsultatie.nl/regeling_gegevensuitwisseling_energiewet/b1
+  rgvo: https://wetten.overheid.nl/jci1.3:c:BWBR0035971&
+default_prefix: this
+imports:
+  - ../../basiswaardesoorten
+default_range: Tekst
+annotations:
+  changes: |
+    - `eenheid` toegevoegd aan `Vastgestelde meterstand`, `Alternatieve meterstand`, `Uitgewisseld volume`, `Restvolume` en `Piekbelasting` omdat deze per `meetsoort` kan variëren, bijvoorbeeld tussen `Wh`, `kWh` en `MWh`.
+related_mappings:
+  - begrip:tibcm #energie-uitwisseling
+
+classes:
+  Actuele temperatuurcoëfficiënt:
+    class_uri: Actuele-temperatuurcoefficient
+    description: etmaalgemiddelde effectieve temperatuur, berekend op basis van de gemiddelde temperatuur en windsnelheid, die wordt gebruikt voor gasallocatieprocessen
+    slots:
+      - beginmoment
+      - eindmoment
+      - waarde
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+  Alternatieve meterstand:
+    class_uri: Alternatieve-meterstand
+    description: in een dispuut door de wederpartij aangedragen vervangende meterstand
+    slots:
+      - eenheid
+      - herkomstindicatie
+      - meetsoort
+      - waarde
+    attributes:
+      moment:
+        description: tijdstip
+        range: Tijdstip
+        required: true
+      # relaties:
+      aangedragen in:
+        range: Dispuut
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "1..*"
+      van:
+        range: Telwerk
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - aangedragen in
+          - moment
+          - van
+  Calorische omrekenfactor:
+    class_uri: Calorische-omrekenfactor
+    exact_mappings:
+      - begrip:bk4n8
+    slots:
+      - beginmoment
+      - eindmoment
+      - waarde
+    attributes:
+      # relaties:
+      in:
+        range: Systeemgebied
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - in
+  Dispuut:
+    class_uri: Dispuut
+    description: formele betwisting van de juistheid van een vastgestelde meterstand
+    comments:
+      - De partij die de originele meterstand heeft vastgesteld heet de 'initiërende partij'. De partij die een dispuutmelding indient, heet de 'wederpartij'.
+    slots:
+      - herkomstindicatie
+    attributes:
+      identificatie:
+        description: unieke aanduiding waarmee iets binnen een gegeven context ondubbelzinnig herkenbaar is
+        range: Code
+        required: true
+      referentie:
+        description: kenmerk van het dispuut bij de wederpartij
+        range: Code
+      toelichting:
+        description: onderbouwing van de betwisting door de wederpartij
+      resultaat:
+        description: formele uitkomst van de beoordeling door de initiërende partij
+        range: Resultaat
+      toelichting op resultaat:
+        description: onderbouwing van het besluit door de initiërende partij
+      # relaties:
+      gericht tegen:
+        description: geeft aan wie de 'initiërende partij' is in het dispuutproces
+        comments:
+          - Dit is niet altijd de partij die de meterstand heeft vastgesteld.
+        range: Marktpartijsubregistratie
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+      ingediend door:
+        description: geeft aan wie de 'wederpartij' is in het dispuutproces
+        range: Marktpartijsubregistratie
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+      over:
+        range: Vastgestelde meterstand
+        required: true
+        multivalued: true
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - identificatie
+  Dynamische profielfractie elektriciteit:
+    class_uri: Dynamische-profielfractie-elektriciteit
+    is_a: Profielfractie
+    description: per systeemgebied vastgestelde quotiënt van uitgewisselde elektriciteit in een onbalansverrekeningsperiode en uitgewisselde elektriciteit in het bijbehorende kalenderjaar
+    slots:
+      - beginmoment
+      - eindmoment
+      - energierichting
+      - profielcategoriecode
+      - vastgesteld afnametype
+      - waarde
+    attributes:
+      bepalingsmethode:
+        description: manier waarop de waarde van de profielfractie is bepaald
+        range: Bepalingsmethode
+        required: true
+      # relaties:
+      in:
+        range: Systeemgebied
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - energierichting
+          - in
+          - profielcategoriecode
+          - vastgesteld afnametype
+  Jaarverbruik telemetrieverbruikers:
+    class_uri: Jaarverbruik-telemetrieverbruikers
+    exact_mappings:
+      - begrip:4aypb
+    slots:
+      - beginmoment
+      - eindmoment
+      - waarde
+    slot_usage:
+      eindmoment:
+        required: false
+      waarde:
+        comments:
+          - Uitgedrukt in kubieke meter Groningen gas [m3(n;35,17)].
+        unit:
+          symbol: m3
+    attributes:
+      # relaties:
+      op:
+        range: Allocatiepunt
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - op
+  Gewogen gemiddelde calorische waarde:
+    class_uri: Gewogen-gemiddelde-calorische-waarde
+    description: per systeemgebied gewogen gemiddelde hoeveelheid energie die vrijkomt bij verbranding per eenheid van volume
+    slots:
+      - beginmoment
+      - eindmoment
+      - waarde
+    slot_usage:
+      waarde:
+        comments:
+          - Uitgedrukt in megajoule per kubieke meter Groningen gas [MJ/m3(n;35,17)].
+        unit:
+          symbol: MJ/m3
+    attributes:
+      # relaties:
+      in:
+        range: Systeemgebied
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - in
+  Piekbelasting:
+    class_uri: Piekbelasting
+    exact_mappings:
+      - begrip:3d2kq
+    slots:
+      - beginmoment
+      - eenheid
+      - eindmoment
+      - energierichting
+      - meetsoort
+      - resolutie
+      - waarde
+    attributes:
+      # relaties:
+      op:
+        range: Overdrachtspunt
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+      vastgesteld door:
+        range: Marktpartijsubregistratie
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - eindmoment
+          - energierichting
+          - meetsoort
+          - op
+  Productievolume:
+    class_uri: Productievolume
+    description: energie opgewekt in een installatie van een aangeslotene
+    source: rgvo:g=2026-09-02
+    slots:
+      - beginmoment
+      - eindmoment
+      - netlevering
+      - waarde
+    slot_usage:
+      waarde:
+        unit:
+          symbol: MWh
+    attributes:
+      # relaties:
+      opgewekt in:
+        range: GvO-installatie
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+      vastgesteld door:
+        range: Marktpartijsubregistratie
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - eindmoment
+          - netlevering
+          - opgewekt in
+  Profielfractie:
+    class_uri: Profielfractie
+    description: relatief deel van uitgewisseld volume in een kalenderjaar
+  Profielfractie gas:
+    class_uri: Profielfractie-gas
+    is_a: Profielfractie
+    description: quotiënt van uitgewisseld gas in een uur en uitgewisseld gas in het bijbehorende kalenderjaar, niet gecorrigeerd voor temperatuur
+    see_also:
+      - iceg:bijlage=3&g=2025-01-01
+    slots:
+      - beginmoment
+      - eindmoment
+      - aansluitingcategorie
+    attributes:
+      regressiecoëfficiënt:
+        description: fractie van een (jaar)verbruik dat het temperatuurafhankelijke verbruik per graad Celsius van het desbetreffende uur weergeeft
+        comments:
+          - In graden Celcius per uur, met 8 decimalen.
+        range: Decimaal getal
+        required: true
+      stooktemperatuur:
+        description: temperatuur waarboven geen temperatuurafhankelijk verbruik is
+        comments:
+          - In graden Celcius per uur, met 4 decimalen.
+        range: Decimaal getal
+        required: true
+      temperatuuronafhankelijke deel:
+        description: fractie van een (jaar)verbruik dat het temperatuuronafhankelijke verbruik van het desbetreffende uur weergeeft
+        comments:
+          - Getal met 8 decimalen.
+        range: Decimaal getal
+        required: true
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - aansluitingcategorie
+  Restvolume:
+    class_uri: Restvolume
+    exact_mappings:
+      - begrip:6zpkh
+    slots:
+      - beginmoment
+      - eenheid
+      - eindmoment
+      - energierichting
+      - meetsoort
+      - waarde
+    attributes:
+      # relaties:
+      op:
+        range: Any
+        exactly_one_of:
+          - range: Allocatiepunt
+          - range: Overdrachtspunt
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+      vastgesteld door:
+        range: Marktpartijsubregistratie
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - eindmoment
+          - energierichting
+          - meetsoort
+          - op
+  Standaard profielfractie elektriciteit:
+    class_uri: Standaard-profielfractie-elektriciteit
+    is_a: Profielfractie
+    description: verwachte energie-uitwisseling op een allocatiepunt bij gestandaardiseerde condities en op basis van een genormaliseerd jaar
+    see_also:
+      - bce2026:g=2026-07-09
+    slots:
+      - beginmoment
+      - eindmoment
+      - energierichting
+      - profielcategoriecode
+      - vastgesteld afnametype
+      - waarde
+    slot_usage:
+      vastgesteld afnametype:
+        required: false
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - energierichting
+          - profielcategoriecode
+          - vastgesteld afnametype
+  Standaardjaarvolume:
+    class_uri: Standaardjaarvolume
+    exact_mappings:
+      - begrip:y4yex #standaardjaarvolume
+    comments:
+      - Ook wel bekend als standaardjaarafname (SJA) elektriciteit, standaardjaarinvoeding (SJI) elektriciteit, standaardjaarverbruik (SJV) gas of jaarverbruik gas.
+      - Niet te verwarren met jaarverbruik telemetrieverbruikers.
+    see_also:
+      - iceg:artikel=2.1.3&g=2025-01-01
+    slots:
+      - beginmoment
+      - eindmoment
+      - energierichting
+      - tariefperiode
+      - waarde
+    slot_usage:
+      eindmoment:
+        required: false
+      waarde:
+        description: Uitgedrukt in kilowattuur [kWh] bij elektriciteit of Groningen gas [m3(n;35,17)].
+    attributes:
+      # relaties:
+      op:
+        range: Allocatiepunt
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - energierichting
+          - op
+          - tariefperiode
+  Temperatuur gecorrigeerde profielfractie gas:
+    class_uri: Temperatuur-gecorrigeerde-profielfractie-gas
+    is_a: Profielfractie
+    description: quotiënt van uitgewisseld gas in een uur en uitgewisseld gas in het bijbehorende kalenderjaar, gecorrigeerd voor temperatuur
+    see_also:
+      - iceg:artikel=2.4.2&g=2025-01-01
+    slots:
+      - beginmoment
+      - eindmoment
+      - aansluitingcategorie
+      - waarde
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - aansluitingcategorie
+  Uitgewisseld volume:
+    class_uri: Uitgewisseld-volume
+    description: hoeveelheid of kwaliteit van energie, uitgewisseld met een energienet
+    slots:
+      - beginmoment
+      - eenheid
+      - eindmoment
+      - energierichting
+      - herkomstindicatie
+      - meetsoort
+      - resolutie
+      - tariefperiode
+      - waarde
+    attributes:
+      reparatiemethodiek:
+        description: wijze waarop de waarde is gecorrigeerd of berekend
+        source: bce:g=2025-12-20
+        range: Reparatiemethodiek
+      resolutiecategorie:
+        description: classificatie van resoluties
+        comments:
+          - Afleidbaar van de resolutie.
+        range: Resolutiecategorie
+      validatiestatus:
+        description: resultaat van de validatie van de waarde
+        source: bce2026:g=2026-07-09
+        range: Validatiestatus
+      # relaties:
+      op:
+        range: Any
+        exactly_one_of:
+          - range: Allocatiepunt
+          - range: Overdrachtspunt
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+      vastgesteld door:
+        range: Marktpartijsubregistratie
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - beginmoment
+          - energierichting
+          - meetsoort
+          - op
+          - resolutie
+          - tariefperiode
+  Vastgestelde meterstand:
+    class_uri: Vastgestelde-meterstand
+    exact_mappings:
+      - begrip:xeca4
+    slots:
+      - eenheid
+      - herkomstindicatie
+      - meetsoort
+      - waarde
+    attributes:
+      moment:
+        description: tijdstip
+        range: Tijdstip
+        required: true
+      # relaties:
+      van:
+        range: Telwerk
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+      vastgesteld door:
+        range: Marktpartijsubregistratie
+        required: true
+        multivalued: false
+        annotations:
+          inverse_cardinality: "*"
+    unique_keys:
+      identificatie:
+        unique_key_slots:
+          - moment
+          - van
+
+  # externe entiteiten:
+  Allocatiepunt:
+    class_uri: aansluitingenregister:Allocatiepunt
+    annotations:
+      external_registry: Aansluitingenregister
+  Any:
+    class_uri: linkml:Any
+  GvO-installatie:
+    class_uri: installatieregister:GvO-installatie
+    annotations:
+      external_registry: Installatieregister
+  Marktpartijsubregistratie:
+    class_uri: marktpartijenregister:Marktpartijsubregistratie
+    annotations:
+      external_registry: Marktpartijenregister
+  Meetinrichtingenregister:
+    class_uri: meetinrichtingenregister:Telwerk
+    annotations:
+      external_registry: Meetinrichtingenregister
+  Systeemgebied:
+    class_uri: aansluitingenregister:Systeemgebied
+    annotations:
+      external_registry: Aansluitingenregister
+  Overdrachtspunt:
+    class_uri: aansluitingenregister:Overdrachtspunt
+    annotations:
+      external_registry: Aansluitingenregister
+
+slots:
+  aansluitingcategorie:
+    description: classificering van allocatiepunten bij gasaansluitingen op grond van objectief vast te stellen kenmerken, zoals in de Allocatiecode systeembeheerders gas nader vastgesteld
+    source: bcg2026:g=2026-02-21
+    comments:
+      - Voorheen `profielcategorie`.
+    range: Aansluitingcategorie
+    required: true
+  beginmoment:
+    description: eerste tijdstip waarop iets geldt
+    range: Tijdstip
+    required: true
+  eenheid:
+    description: maat waarin natuurkundige grootheden numeriek kunnen worden uitgedrukt
+    range: Eenheid
+    required: true
+  eindmoment:
+    description: eerste tijdstip waarop iets niet meer geldt
+    range: Tijdstip
+    required: true
+  energierichting:
+    exact_mappings:
+      - begrip:yn3hb #energierichting
+    range: Energierichting
+    required: true
+  herkomstindicatie:
+    description: oorsprong van een waarde
+    source: bce2026:g=2026-07-09
+    range: Herkomstindicatie
+    required: true
+  meetsoort:
+    description: vorm waarin energie-uitwisseling wordt gekwantificeerd
+    range: Meetsoort
+    required: true
+  netlevering:
+    description: geeft aan of het volume is ingevoed op het energienet
+    range: boolean
+    required: true
+  profielcategoriecode:
+    description: classificering van allocatiepunten bij elektriciteitsaansluitingen op grond van objectief vast te stellen kenmerken, exclusief het vastgesteld afnametype
+    comments:
+      - De combinatie van `profielcategoriecode` en `vastgesteld afnametype` identificeert een profielcategorie.
+    range: Profielcategoriecode
+    required: true
+  resolutie:
+    description: voorgenomen tijdsduur tussen beginmoment en eindmoment
+    range: Resolutie
+  tariefperiode:
+    description: aaneengesloten periode van normaaluren of laaguren
+    comments:
+      - Van toepassing op elektriciteit bij tijdsperioden langer dan een dag.
+    range: Tariefperiode
+  vastgesteld afnametype:
+    description: bepaling of op een allocatiepunt sprake is van afname met invoeding of afname zonder invoeding
+    range: Vastgesteld afnametype
+    required: true
+  waarde:
+    description: numerieke aanduiding van een grootheid
+    range: Decimaal getal
+    required: true
+
+enums:
+  Aansluitingcategorie:
+    see_also:
+      - asg:hoofdstuk=1&g=2026-02-21
+    permissible_values:
+      G1A:
+      G2A:
+      G2C:
+      GGV:
+      GIN:
+      GIS:
+      GXX:
+  Bepalingsmethode:
+    permissible_values:
+      DYN:
+        description: dynamisch berekend
+      FBR:
+        description: fallback regime
+  Eenheid:
+    permissible_values:
+      kvar:
+        description: kilovoltampère reactief
+      kvarh:
+        description: kilovoltampère reactief uur
+      kW:
+        description: kilowatt
+      kWh:
+        description: kilowattuur
+      m3:
+        description: kubieke meter
+      MJ:
+        description: megajoule
+      MJ/m3:
+        description: megajoule per kubieke meter
+      Mvar:
+        description: megavoltampère reactief
+      Mvarh:
+        description: megavoltampère reactief uur
+      MW:
+        description: megawatt
+      MWh:
+        description: megawattuur
+      Wh:
+        description: wattuur
+  Energierichting:
+    permissible_values:
+      afname:
+        meaning: begrip:3j33z #afname
+      invoeding:
+        meaning: begrip:j8cpp #invoeding
+  Herkomstindicatie:
+    permissible_values:
+      berekend:
+      fysieke opname:
+      gemeten door MV:
+      "gemeten door MV: update":
+      klantstand:
+      overeengekomen:
+      P4-stand:
+  Meetsoort:
+    permissible_values:
+      actieve energie:
+        description: elektrische energie die wordt omgezet in nuttige arbeid, doorgaans uitgedrukt in kWh (of Wh of MWh)
+      reactieve energie:
+        description: elektrische energie die periodiek wordt uitgewisseld tussen bron en belasting voor het opbouwen van elektrische of magnetische velden en niet wordt omgezet in netto nuttige energie, doorgaans uitgedrukt in kvarh
+      actief vermogen:
+        description: snelheid waarmee actieve energie wordt overgedragen, doorgaans uitgedrukt in kW
+      reactief vermogen:
+        description: snelheid waarmee reactieve energie wordt uitgewisseld, doorgaans uitgedrukt in kvar
+      niet-herleid volume:
+        description: volume aardgas gemeten onder de actuele druk- en temperatuuromstandigheden, doorgaans uitgedrukt in kubieke meter [m3]
+      herleid volume:
+        description: volume aardgas herleid naar vastgestelde referentieomstandigheden voor druk en temperatuur, doorgaans uitgedrukt in normaal kubieke meter [m3(n)]
+      calorisch gecorrigeerd volume:
+        description: volume aardgas gecorrigeerd voor druk, temperatuur en calorische waarde ten behoeve van vergelijking en verrekening, doorgaans uitgedrukt in kubieke meter Groningen gas [m3(n;35,17)]
+      calorische waarde:
+        description: hoeveelheid energie die vrijkomt bij volledige verbranding van een eenheid aardgas, doorgaans uitgedrukt in MJ/m3(n)
+  Profielcategoriecode:
+    permissible_values:
+      E1A:
+      E1B:
+      E1C:
+      E2A:
+      E2B:
+      E4A:
+  Reparatiemethodiek:
+    permissible_values:
+      controlemeter:
+      correctie factorfout:
+      correctie inbouwfout:
+      interpolatie bij meterwissel:
+      nuldata bij spanningloos:
+      correctie o.b.v. meterstanden:
+      extra informatie:
+      reclamatie PV:
+      reclamatie NB:
+      geschat:
+  Resolutie:
+    comments:
+      - Conform ISO 8601.
+    permissible_values:
+      PT1M:
+        description: 1 minuut
+      PT5M:
+        description: 5 minuten
+      PT15M:
+        description: 15 minuten
+      PT1H:
+        description: 1 uur
+      P1D:
+        description: 1 dag
+      P1M:
+        description: 1 maand
+      P1Y:
+        description: 1 jaar
+  Resolutiecategorie:
+    permissible_values:
+      interval:
+        description: kleiner dan een dag
+      periodiek:
+        description: een dag of langer
+  Resultaat:
+    permissible_values:
+      geaccepteerd:
+      niet geaccepteerd:
+  Tariefperiode:
+    permissible_values:
+      laaguren:
+        meaning: begrip:6hz4b #laaguren
+      normaaluren:
+  Validatiestatus:
+    permissible_values:
+      handmatig goedgekeurd:
+      niet valide:
+      valide:
+  Vastgesteld afnametype:
+    permissible_values:
+      AMI:
+        description: afname met invoeding
+      AZI:
+        description: afname zonder invoeding

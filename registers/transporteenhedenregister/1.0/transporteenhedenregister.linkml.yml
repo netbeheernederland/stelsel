@@ -56,13 +56,13 @@ classes:
         required: true
         range: Decimaal getal
         unit:
-          ucum_code: MVA
+          symbol: MVA
       normale capaciteit:
         description: transportcapaciteit in de standaardbedieningssituatie
         required: true
         range: Decimaal getal
         unit:
-          ucum_code: MVA
+          symbol: MVA
       # relaties:
       tussen:
         range: Routedeel
@@ -92,13 +92,13 @@ classes:
         required: true
         range: Decimaal getal
         unit:
-          ucum_code: MVA
+          symbol: MVA
       nominale capaciteit:
         description: door de fabrikant aangegeven maximale capaciteit bij continu gebruik onder ideale omstandigheden
         required: true
         range: Decimaal getal
         unit:
-          ucum_code: MVA
+          symbol: MVA
       normale capaciteit:
         description: transportcapaciteit in de standaardbedieningssituatie
         comments:
@@ -106,7 +106,7 @@ classes:
         required: true
         range: Decimaal getal
         unit:
-          ucum_code: MVA
+          symbol: MVA
       # relaties:
       verbonden met:
         range: Geleidend netelement
@@ -234,7 +234,7 @@ classes:
         required: true
         range: Decimaal getal
         unit:
-          ucum_code: MVA
+          symbol: MVA
       normale capaciteit:
         description: transportcapaciteit in de standaardbedieningssituatie
         comments:
@@ -242,7 +242,7 @@ classes:
         required: true
         range: Decimaal getal
         unit:
-          ucum_code: MVA
+          symbol: MVA
       standaard toestand:
         description: bedieningssituatie waarin het routedeel zich volgens ontwerp standaard bevindt
         required: true
@@ -273,7 +273,7 @@ classes:
           - begrip:2whwi
         range: Decimaal getal
         unit:
-          ucum_code: MW
+          symbol: MW
       richting:
         description: geeft aan of de transporteenheid stroomafwaarts dan wel stroomopwaarts wordt beschouwd
         range: Ontwerprichting

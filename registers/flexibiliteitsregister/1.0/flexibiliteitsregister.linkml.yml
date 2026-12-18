@@ -78,14 +78,14 @@ classes:
           - Een positieve waarde representeert afname, een negatieve invoeding.
         range: Decimaal getal
         unit:
-          ucum_code: MW
+          symbol: MW
       ondergrens:
         description: minimaal toegestane capaciteit
         comments:
           - Een positieve waarde representeert afname, een negatieve invoeding.
         range: Decimaal getal
         unit:
-          ucum_code: MW
+          symbol: MW
       # relaties:
       van:
         range: Capaciteitssturingsdienst bij richting
@@ -124,7 +124,7 @@ classes:
         range: Decimaal getal
         required: true
         unit:
-          ucum_code: EUR/MWh
+          symbol: EUR/MWh
       partiële afroepbaarheid:
         description: fractie van het volume dat minimaal moet worden afgeroepen
         range: Decimaal getal
@@ -187,7 +187,7 @@ classes:
           - Verplicht bij als dit de gekozen `grondslag voor vergoeding` is, anders verboden.
         range: Decimaal getal
         unit:
-          ucum_code: MW
+          symbol: MW
       # relaties:
       onder:
         range: Marktactiviteit
@@ -209,30 +209,30 @@ classes:
         description: kleinste capaciteitswijziging die kan worden afgeroepen
         range: Decimaal getal
         unit:
-          ucum_code: MW
+          symbol: MW
         required: true
       maximaal afroepbare capaciteit:
         description: hoogste capaciteitswijziging die kan worden afgeroepen
         range: Decimaal getal
         unit:
-          ucum_code: MW
+          symbol: MW
         required: true
       stapgrootte:
         description: kleinste discrete eenheid waarmee een afroep kan worden gevarieerd
         range: Decimaal getal
         unit:
-          ucum_code: MW
+          symbol: MW
         required: true
       maximaal volume per afroep:
         description: maximale hoeveelheid energie die gedurende één aaneengesloten afroep kan worden gestuurd
         range: Decimaal getal
         unit:
-          ucum_code: MWh
+          symbol: MWh
       maximaal volume per dag:
         description: maximale cumulatieve hoeveelheid energie die binnen één kalenderdag over alle afroepen heen kan worden gestuurd
         range: Decimaal getal
         unit:
-          ucum_code: MWh
+          symbol: MWh
       minimale rusttijd tussen afroepen:
         description: minimale tijd die moet verstrijken tussen het einde van een afroep en de aanvang van een opvolgende afroep
         range: Tijdsduur
@@ -308,7 +308,7 @@ classes:
           - "Bij `vast` geldt: bij `afregelen` moet de aangeslotene boven deze waarde blijven, bij `opregelen` eronder."
         range: Decimaal getal
         unit:
-          ucum_code: MW
+          symbol: MW
       # relaties:
       deel van:
         range: Capaciteitssturingsdienst bij richting
@@ -329,7 +329,7 @@ classes:
         range: Decimaal getal
         required: true
         unit:
-          ucum_code: MWh
+          symbol: MWh
       # relaties:
       deel van:
         range: Redispatchbehoefte
@@ -407,13 +407,13 @@ classes:
           - Een negatieve waarde representeert invoeding, een positieve afname.
         required: true
         unit:
-          ucum_code: MW
+          symbol: MW
       maximale transportvraag:
         description: bovengrens van de transportvraag waarboven geen redispatchbiedingen hoeven te worden gedaan
         comments:
           - Een negatieve waarde representeert invoeding, een positieve afname.
         unit:
-          ucum_code: MW
+          symbol: MW
       variabel:
         description: geeft aan of de transportvraag in delen beschikbaar is voor het doen van biedingen redispatch
         required: true
@@ -422,7 +422,7 @@ classes:
         description: minimale hoeveelheid waarin de transportvraag kan worden gevarieerd
         required: true
         unit:
-          ucum_code: MW
+          symbol: MW
       # relaties:
       biedplicht bij:
         range: Marktactiviteit
@@ -513,14 +513,14 @@ classes:
           - Een positieve waarde representeert afname, een negatieve invoeding.
         range: Decimaal getal
         unit:
-          ucum_code: MW
+          symbol: MW
       ondergrens:
         description: minimaal toegestane capaciteit
         comments:
           - Een positieve waarde representeert afname, een negatieve invoeding.
         range: Decimaal getal
         unit:
-          ucum_code: MW
+          symbol: MW
       # relaties:
       op:
         range: Aansluiting
@@ -645,7 +645,7 @@ slots:
     description: hoeveelheid energie (het gaat hier niet om een gemeten maar een toegezegd volume, vandaar als decimaal getal)
     range: Decimaal getal
     unit:
-      ucum_code: MWh
+      symbol: MWh
 
 enums:
   Feestdagen:

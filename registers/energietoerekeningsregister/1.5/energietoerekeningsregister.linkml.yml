@@ -119,10 +119,13 @@ classes:
       te verrekenen bedrag:
         description: hoeveelheid geld dat vanwege het toegerekend volume in de berekening moet worden meegenomen
         range: Decimaal getal
+        unit:
+          symbol: EUR
       typering:
         description: classificatie
         comments:
           - Conform ENTSO-E Codelist zoals A15 (netverlies) of A20 (onbalansvolume).
+        range: Code
       waarde:
         description: hoeveelheid eenheden
         range: Decimaal getal
@@ -217,10 +220,12 @@ classes:
           - "Validatie: komt overeen met tijdlijn registratie."
         see_also:
           - nce:hoofdstuk=10&paragraaf=10.5&artikel=10.27&g=2025-12-31
+        range: Code
       versie:
         description: relatief moment waarop de uitgewisselde energie wordt toegerekend
         comments:
           - Bijvoorbeeld `N-1`, `N-3`, etc.
+        range: Code
         required: true
     unique_keys:
       identificatie:
@@ -320,8 +325,11 @@ enums:
   Eenheid:
     permissible_values:
       kWh:
+        description: kilowattuur
       m3(n):
+        description: kubieke meter herleid volume
       m3(n;35,17):
+        description: kubieke meter Groningen gas
   Energierichting:
     permissible_values:
       afname:

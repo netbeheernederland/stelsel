@@ -33,6 +33,8 @@ classes:
       gewogen gemiddeld tarief:
         description: tarief per eenheid afgenomen energie, berekend als het naar rato van het afgenomen volume bepaalde gemiddelde van de geldende tijdsafhankelijke transporttarieven in de betreffende periode
         range: Decimaal getal
+        unit:
+          symbol: EUR
         required: true
   Volumeafhankelijke niet-tijdsafhankelijke transportkosten:
     class_uri: Volumeafhankelijke-niet-tijdsafhankelijke-transportkosten
@@ -59,6 +61,8 @@ classes:
         description: hoeveelheid euro's exclusief btw
         range: Decimaal getal
         required: true
+        unit:
+          symbol: EUR
       beginmoment:
         description: eerste moment waarop iets geldt
         range: Tijdstip
@@ -72,7 +76,7 @@ classes:
         range: Decimaal getal
         required: true
         unit:
-          ucum_code: kW.h
+          symbol: kWh
       # relaties:
       voor:
         range: Allocatiepunt bij aansluiting
@@ -94,6 +98,8 @@ classes:
         description: hoeveelheid euro's exclusief btw
         range: Decimaal getal
         required: true
+        unit:
+          symbol: EUR
       # relaties:
       voor:
         range: Aansluiting

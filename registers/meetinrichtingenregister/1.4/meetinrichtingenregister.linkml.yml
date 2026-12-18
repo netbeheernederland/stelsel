@@ -150,12 +150,10 @@ classes:
         description: geeft weer tijdens welke tariefperiode(n) het telwerk de energie-uitwisseling registreert
         comments:
           - Bij een zogenaamde Amsterdamse meter meet het totaaltelwerk tijdens normaal- en laaguren, en het laagtelwerk alleen tijdens laaguren.
-        range: tariefzone
+        range: Tariefzone
         required: true
       telwerkindicatie:
         description: identificatie van de onderscheiden telwerken op een meetinrichting
-        comments:
-          - Bij een handopgenomen meetinrichting zoals zichtbaar op de meter zelf. Bij een meetinrichting die op afstand uitleesbaar is door middel van de OBIS-code.
         range: Any
         exactly_one_of:
           - range: Cijfer
@@ -234,21 +232,21 @@ enums:
   Meetsoort:
     permissible_values:
       actieve energie:
-        description: elektrische energie die wordt omgezet in nuttige arbeid, uitgedrukt in kWh
+        description: elektrische energie die wordt omgezet in nuttige arbeid, doorgaans uitgedrukt in kWh
       reactieve energie:
-        description: elektrische energie die periodiek wordt uitgewisseld tussen bron en belasting voor het opbouwen van elektrische of magnetische velden en niet wordt omgezet in netto nuttige energie, uitgedrukt in kvarh
+        description: elektrische energie die periodiek wordt uitgewisseld tussen bron en belasting voor het opbouwen van elektrische of magnetische velden en niet wordt omgezet in netto nuttige energie, doorgaans uitgedrukt in kvarh
       actief vermogen:
-        description: snelheid waarmee actieve energie wordt overgedragen, uitgedrukt in kW
+        description: snelheid waarmee actieve energie wordt overgedragen, doorgaans uitgedrukt in kW
       reactief vermogen:
-        description: snelheid waarmee reactieve energie wordt uitgewisseld, uitgedrukt in kvar
+        description: snelheid waarmee reactieve energie wordt uitgewisseld, doorgaans uitgedrukt in kvar
       niet-herleid volume:
-        description: volume aardgas gemeten onder de actuele druk- en temperatuuromstandigheden, uitgedrukt in kubieke meter [m3]
+        description: volume aardgas gemeten onder de actuele druk- en temperatuuromstandigheden, doorgaans uitgedrukt in kubieke meter [m3]
       herleid volume:
-        description: volume aardgas herleid naar vastgestelde referentieomstandigheden voor druk en temperatuur, uitgedrukt in normaal kubieke meter [m3(n)]
+        description: volume aardgas herleid naar vastgestelde referentieomstandigheden voor druk en temperatuur, doorgaans uitgedrukt in normaal kubieke meter [m3(n)]
       calorisch gecorrigeerd volume:
-        description: volume aardgas gecorrigeerd voor druk, temperatuur en calorische waarde ten behoeve van vergelijking en verrekening, uitgedrukt in kubieke meter Groningen gas [m3(n;35,17)]
+        description: volume aardgas gecorrigeerd voor druk, temperatuur en calorische waarde ten behoeve van vergelijking en verrekening, doorgaans uitgedrukt in kubieke meter Groningen gas [m3(n;35,17)]
       calorische waarde:
-        description: hoeveelheid energie die vrijkomt bij volledige verbranding van een eenheid aardgas, uitgedrukt in MJ/m3(n)
+        description: hoeveelheid energie die vrijkomt bij volledige verbranding van een eenheid aardgas, doorgaans uitgedrukt in MJ/m3(n)
   Reden communicatiefunctionaliteit niet in gebruik:
     permissible_values:
       "39.1":
@@ -268,23 +266,18 @@ enums:
       normaal:
       laag:
       totaal:
-  OBIS-code:
-    permissible_values:
-      1.8.1:
-      1.8.2:
-      2.8.1:
-      2.8.2:
   Wijze van bemeting:
     permissible_values:
-      MDN:
-        description: maandelijks
-      JRL:
-        description: jaarlijks
-      TMT:
-        description: telemetrie
+      maandelijks:
+      jaarlijks:
+      telemetrie:
 
 types:
   Cijfer:
     description: enkel karakter dat een numeriek symbool weergeeft
     typeof: Code
     pattern: "^[0-9]$"
+  OBIS-code:
+    description: gestandaardiseerde identificatiecode (IEC 62056-61) voor een telwerk op een elektriciteitsmeetinrichting in de verkorte driedelige notatie (C.D.E)
+    typeof: Code
+    pattern: "^\\d+\\.\\d+\\.\\d+$"

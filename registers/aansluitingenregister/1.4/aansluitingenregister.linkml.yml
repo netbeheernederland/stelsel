@@ -66,12 +66,6 @@ classes:
       - EAN-code
       - energiedrager
     attributes:
-      gecontracteerde transportcapaciteit:
-        exact_mappings:
-          - begrip:bp9rr #gecontracteerde transportcapaciteit
-        see_also:
-          - tce:hoofdstuk=3&paragraaf=3.7&artikel=3.7.4&g=2022-05-18
-          - tcg:hoofdstuk=2&paragraaf=2.6&artikel=2.33&g=2023-05-02
       technische grootte:
         description: aanduiding van het formaat van de aansluiting op basis van de gewenste aansluitcapaciteiten van de overdrachtspunten
         comments:
@@ -188,12 +182,12 @@ classes:
         description: oost-westpositie van een punt in het Rijksdriehoeksstelsel (RD)
         range: Decimaal getal
         unit:
-          ucum_code: m
+          symbol: m
       y-coördinaat:
         description: noord-zuidpositie van een punt in het Rijksdriehoeksstelsel (RD)
         range: Decimaal getal
         unit:
-          ucum_code: m
+          symbol: m
       # relaties
       in zelfde onroerende zaak als:
         comments:
@@ -359,7 +353,7 @@ classes:
           - "Bij een groot overdrachtspunt voor elektriciteit een geheel getal (eenheid: kVA) of groot (indien onbekend)."
           - "Bij een groot overdrachtspunt voor gas een geheel getal (eenheid: m3(n)/uur) of groot (indien onbekend)."
         range: Any
-        any_of:
+        exactly_one_of:
           - range: Niet-numerieke aansluitcapaciteit
           - range: Decimaal getal
       aansluitspanning of leveringsdruk:
@@ -566,7 +560,7 @@ classes:
           - begrip:3j33z #afname
         range: Decimaal getal
         unit:
-          ucum_code: kW
+          symbol: kW
       volledig variabele transportcapaciteit voor invoeding:
         description: transportcapaciteit behorende bij het volledig variabele transportrecht voor invoeding
         broad_mappings:
@@ -575,7 +569,7 @@ classes:
           - begrip:j8cpp #invoeding
         range: Decimaal getal
         unit:
-          ucum_code: kW
+          symbol: kW
       tijdsduurgebonden transportcapaciteit voor afname:
         description: transportcapaciteit behorende bij het tijdsduurgebonden transportrecht voor invoeding
         broad_mappings:
@@ -584,7 +578,7 @@ classes:
           - begrip:3j33z #afname
         range: Decimaal getal
         unit:
-          ucum_code: kW
+          symbol: kW
       tijdsduurgebonden transportcapaciteit voor invoeding:
         description: transportcapaciteit behorende bij het tijdsduurgebonden transportrecht voor invoeding
         broad_mappings:
@@ -593,7 +587,7 @@ classes:
           - begrip:j8cpp #invoeding
         range: Decimaal getal
         unit:
-          ucum_code: kW
+          symbol: kW
   Tijdsblokgebonden transportcapaciteit:
     class_uri: Tijdsblokgebonden-transportcapaciteit
     exact_mappings:
@@ -642,7 +636,7 @@ classes:
         description: hoeveelheid eenheden
         range: Decimaal getal
         unit:
-          ucum_code: kW
+          symbol: kW
       # relaties:
       deel van:
         range: Grootverbruiktransportrecht

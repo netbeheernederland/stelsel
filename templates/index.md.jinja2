@@ -84,8 +84,8 @@
     {%- else -%}
         {{link(slot.range, true)}}
     {%- endif -%}
-    {%- if slot.unit.ucum_code -%}
-        &nbsp;({{slot.unit.ucum_code}})
+    {%- if slot.unit.symbol -%}
+        &nbsp;({{slot.unit.symbol}})
     {%- endif -%}
 {%- endmacro -%}
 

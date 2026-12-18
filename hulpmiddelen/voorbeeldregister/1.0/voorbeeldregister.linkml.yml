@@ -108,7 +108,7 @@ classes:
         comments:
           - "Validatie: de waarde mag niet kleiner zijn dan 0." # eenvoudig patroon voor validatieregels (in natuurlijke maar precieze taal)
         unit:
-          ucum_code: m # ucum_codes voor eenheden
+          symbol: m # mensleesbare symbolen voor eenheden
       # relaties zijn attributes met als range een class:
       bij: # vast patroon voor relatienamen, zie https://tdan.com/relationships-are-not-verbs-part-one/26996
         range: Aansluiting

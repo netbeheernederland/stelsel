@@ -40,6 +40,7 @@ classes:
         range: Marktrol
       marktsegment:
         description: aanduiding van de categorie waartoe een aansluiting behoort, te weten klein- of grootverbruikaansluiting
+        range: Marktsegment
       vereist marktrolbeschikking:
         description: geeft aan of het een activiteitencategorie betreft die een marktrolbeschikking vereist
         comments:
@@ -95,6 +96,7 @@ classes:
         comments:
           - Bijvoorbeeld 'algemeen', 'afdracht', 'ATO-bewijsvoering', 'periodieke netwerktarieven' of 'algemene voorwaarden'.
         required: true
+        range: Code
       marktrol:
         description: marktrol die een marktpartijregistratie moet hebben om een contactlidmaatschap te mogen hebben voor deze contactgroep
         range: Marktrol

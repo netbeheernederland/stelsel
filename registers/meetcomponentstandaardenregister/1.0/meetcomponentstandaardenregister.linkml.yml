@@ -30,6 +30,7 @@ classes:
       gatewaycode:
         description: unieke code die een type meetgateway identificeert op basis van gedeelde technische eigenschappen en fabrikant
         required: true
+        range: Code
       mobiele-netwerktechnologie:
         description: technologie voor draadloze communicatie via publieke of private mobiele netwerken volgens gestandaardiseerde telecomprotocollen
         range: Mobiele-netwerktechnologie
@@ -100,6 +101,7 @@ classes:
         range: Meeteenheid
       OBIS-code:
         description: gestandaardiseerde aanduiding van telwerkbetekenis conform IEC 62056
+        range: OBIS-code
       tariefzone:
         description: aanduiding die aangeeft tijdens welke tariefperiode het telwerk de energie-uitwisseling registreert
         range: Tariefzone
@@ -164,3 +166,9 @@ enums:
     permissible_values:
       kWh:
       m3:
+
+types:
+  OBIS-code:
+    description: gestandaardiseerde identificatiecode (IEC 62056-61) voor een telwerk op een elektriciteitsmeetinrichting in de verkorte driedelige notatie (C.D.E)
+    typeof: Code
+    pattern: "^\\d+\\.\\d+\\.\\d+$"

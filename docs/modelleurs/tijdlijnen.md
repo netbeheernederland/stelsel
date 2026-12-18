@@ -11,6 +11,8 @@ Omdat we de tijdlijn registratie beschouwen als een generiek implementatiekader 
 
 ## Wanneer pas je een geldigheidstijdlijn toe?
 
+We passen een geldigheidstijdlijn toe als het van belang is om de werkelijke overgangsmomenten tussen toestanden vast te leggen, onafhankelijk van de registratiemomenten. Zo kunnen we situaties in het verleden met terugwerkende kracht corrigeren en verwachte toekomstige situaties alvast vastleggen.
+
 Een geldigheidstijdlijn (`⏲`) mag alleen worden toegepast onder de volgende voorwaarden:
 
 * **Alleen op blijvende objecten die van toestand veranderen (*enduranten*):** Denk aan entiteiten zoals een aansluiting, meetinrichting of tarief, die gedurende hun levensduur hun identiteit behouden terwijl eigenschappen wijzigen.

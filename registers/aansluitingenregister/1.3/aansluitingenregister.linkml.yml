@@ -172,12 +172,12 @@ classes:
         description: oost-westpositie van een punt in het Rijksdriehoeksstelsel (RD)
         range: Decimaal getal
         unit:
-          ucum_code: m
+          symbol: m
       y-coördinaat:
         description: noord-zuidpositie van een punt in het Rijksdriehoeksstelsel (RD)
         range: Decimaal getal
         unit:
-          ucum_code: m
+          symbol: m
       # relaties
       in zelfde onroerende zaak als:
         comments:
@@ -381,12 +381,12 @@ classes:
         description: maximale belasting waarbij de meettransformator de maximaal toelaatbare meetfout behorend bij de nauwkeurigheidsklasse niet overschrijdt
         range: Decimaal getal
         unit:
-          ucum_code: V.A
+          symbol: VA
       meetbereik ondergrens:
         description: minimale belasting waarbij de meettransformator de maximaal toelaatbare meetfout behorend bij de nauwkeurigheidsklasse niet overschrijdt
         range: Decimaal getal
         unit:
-          ucum_code: V.A
+          symbol: VA
       nauwkeurigheidsklasse:
         description: gestandaardiseerde cijfercode waarmee men de maximaal toelaatbare meetfout van meetapparatuur definieert
         range: Nauwkeurigheidsklasse
@@ -394,7 +394,7 @@ classes:
         description: maximaal vermogen bij continu gebruik waarbij een maximaal rendement wordt behaald
         range: Decimaal getal
         unit:
-          ucum_code: V.A
+          symbol: VA
       serienummer:
         description: code die door de fabrikant aan een exemplaar uit een reeks producten wordt gegeven
         range: Code
@@ -534,7 +534,7 @@ classes:
           - iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.4&g=2023-06-28
         range: Decimaal getal
         unit:
-          ucum_code: A
+          symbol: A
       # relaties
       deel van:
         range: Any
@@ -585,7 +585,7 @@ classes:
           -  In afwijking van de Meetcode elektriciteit spreken we niet van 'smeltveiligheid' om ook zekeringen die niet smelten in te sluiten.
         range: Decimaal getal
         unit:
-          ucum_code: A
+          symbol: A
   Primair deel gas- of waterstofmeetinrichting:
     class_uri: Primair-deel-gas-of-waterstofmeetinrichting
     is_a: Primair deel meetinrichting
@@ -599,7 +599,7 @@ classes:
           - Ook bekend als inbouwmaat.
         range: Decimaal getal
         unit:
-          ucum_code: mm
+          symbol: mm
       flensdrukklasse:
         description: maximale druk die de flenzen, waartussen het secundaire gedeelte van de meetinrichting geplaatst kan worden, kunnen weerstaan bij een bepaalde temperatuur
         range: Flensdrukklasse
@@ -610,7 +610,7 @@ classes:
         description: spanning van het gas of de waterstof, indien deze speciaal ten behoeve van het secundaire gedeelte van de meetinrichting wordt geregeld
         range: Decimaal getal
         unit:
-          ucum_code: mbar
+          symbol: mbar
       meetdruk geregeld:
         description: aanduiding of de druk speciaal ten behoeve van het secundair gedeelte van de meetinrichting wordt geregeld
         range: Waar of onwaar
@@ -620,7 +620,7 @@ classes:
           - Het secundaire gedeelte van de meetinrichting wordt óf op een schroefdraad óf tussen twee flenzen geplaatst.
         range: Decimaal getal
         unit:
-          ucum_code: "[in_i]"
+          symbol: in
   Primair deel meetinrichting:
     class_uri: Primair-deel-meetinrichting
     broad_mappings:
@@ -669,12 +669,12 @@ classes:
         description: oppervlakte van een elektrisch geleidende draad bij een doorsnijding loodrecht op de lengterichting
         range: Decimaal getal
         unit:
-          ucum_code: mm2
+          symbol: mm2
       lengte:
         description: afmeting van de grootste kant van de kabel
         range: Decimaal getal
         unit:
-          ucum_code: m
+          symbol: m
       # relaties
       verbonden met:
         range: Meettransformator
@@ -699,7 +699,7 @@ classes:
           - Ook wel bekend als rated thermal limiting output (Sth).
         range: Decimaal getal
         unit:
-          ucum_code: V.A
+          symbol: VA
   Stroommeettransformator:
     class_uri: Stroommeettransformator
     is_a: Meettransformator
@@ -710,7 +710,7 @@ classes:
         description: maximale continue belasting van de meettransformator die geen schade veroorzaakt, uitgedrukt als factor van de nominale belasting - 100%
         range: Decimaal getal
         unit:
-          ucum_code: "%"
+          symbol: "%"
       overstroomfactor:
         description: verhouding van de primaire kortsluitstroom en de primaire nominale stroom van de stroomtransformator
         comments:

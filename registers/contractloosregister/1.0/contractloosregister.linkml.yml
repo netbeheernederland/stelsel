@@ -174,7 +174,7 @@ classes:
         range: Oorzaak contractloze situatie
         required: true
       afgenomen volume:
-        description: hoeveelheid van het energienet onttrokken energie in kWh voor elektriciteit of m3 voor gas
+        description: hoeveelheid van het energienet onttrokken energie in kWh voor elektriciteit of m3(n;35,17) voor gas
         range: Decimaal getal
       datum laatste tellerstand:
         description: dag waarop de (eventueel berekende) tellerstand betrekking heeft die als basis is gebruikt om het afgenomen volume te bepalen
