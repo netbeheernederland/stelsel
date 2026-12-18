@@ -186,12 +186,12 @@ classes:
         required: true
       x-coördinaat:
         description: oost-westpositie van een punt in het Rijksdriehoeksstelsel (RD)
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: m
       y-coördinaat:
         description: noord-zuidpositie van een punt in het Rijksdriehoeksstelsel (RD)
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: m
       # relaties
@@ -520,7 +520,7 @@ classes:
         description: gecontracteerde transportcapaciteit voor de energierichting afname
         comments:
           - Uitgedrukt in kW (bij elektriciteit) of m3(n;35,17)/uur (bij gas).
-          - Gelijk aan de som van de volledig vaste, volledig variabele en tijdsduurgebonden transportcapaciteit voor afname, vermeerderd met de hoogste waarde van de tijdsblokgebonden transportrechten voor afname (of 0 indien deze er niet zijn).
+          - Gelijk aan de som van de volledig vaste, volledig variabele en tijdsduurgebonden transportcapaciteit voor afname, vermeerderd met de hoogste waarde van de tijdsblokgebonden transportcapaciteiten voor afname (of 0 indien deze er niet zijn).
         broad_mappings:
           - begrip:bp9rr #gecontracteerde transportcapaciteit
         related_mappings:
@@ -531,7 +531,7 @@ classes:
         description: gecontracteerde transportcapaciteit voor de energierichting invoeding
         comments:
           - Uitgedrukt in kW (bij elektriciteit) of m3(n;35,17)/uur (bij gas).
-          - Gelijk aan de som van de volledig vaste, volledig variabele en tijdsduurgebonden transportcapaciteit voor invoeding, vermeerderd met de hoogste waarde van de tijdsblokgebonden transportrechten voor invoeding (of 0 indien deze er niet zijn).
+          - Gelijk aan de som van de volledig vaste, volledig variabele en tijdsduurgebonden transportcapaciteit voor invoeding, vermeerderd met de hoogste waarde van de tijdsblokgebonden transportcapaciteiten voor invoeding (of 0 indien deze er niet zijn).
         broad_mappings:
           - begrip:bp9rr #gecontracteerde transportcapaciteit
         related_mappings:
@@ -594,8 +594,8 @@ classes:
         range: Decimaal getal
         unit:
           ucum_code: kW
-  Tijdsblokgebonden transportrecht:
-    class_uri: Tijdsblokgebonden-transportrecht
+  Tijdsblokgebonden transportcapaciteit:
+    class_uri: Tijdsblokgebonden-transportcapaciteit
     exact_mappings:
       - begrip:9yxny
     attributes:
@@ -638,8 +638,8 @@ classes:
           - Indien `eindtijd` kleiner is dan `begintijd` (bijv. van 22 tot 6 uur), dan loopt het venster door tot de volgende kalenderdag, tenzij die dag na de `eindmaand` valt..
         required: true
         range: Kloktijd
-      transportcapaciteit:
-        description: maximale capaciteit die mag worden gebruikt binnen dit tijdsblok, onder het tijdsblokgebonden transportrecht
+      waarde:
+        description: hoeveelheid eenheden
         range: Decimaal getal
         unit:
           ucum_code: kW

@@ -89,19 +89,19 @@ classes:
         description: factor waarmee het getal van de telwerken vermenigvuldigd moet worden om de meetwaarde te corrigeren voor hoogteligging
         comments:
           - Bij een niet-temperatuurgecorrigeerde gasmeetinrichting geldt de waarde uit de Meetcode gas (B1.3.5.1) op basis van postcode en nha.nl, anders 1.
-        range: Reëel getal
+        range: Decimaal getal
         required: true
       correctiefactor voor indirecte meting:
         description: factor waarmee het getal van de telwerken vermenigvuldigd moet worden om de meetwaarde te corrigeren voor een meting via meettransformatoren
         comments:
           - De waarde is afkomstig uit het Meetcomponentenregister.
-        range: Reëel getal
+        range: Decimaal getal
         required: true
       correctiefactor voor leveringsdruk:
         description: factor waarmee het getal van de telwerken vermenigvuldigd moet worden om de meetwaarde te corrigeren voor leveringsdruk (afleveringsdruk + atmosferische druk)
         comments:
           - Bij een niet-temperatuurgecorrigeerde gasmeetinrichting geldt de waarde uit de Meetcode gas (B.1.3.5.3), anders 1.
-        range: Reëel getal
+        range: Decimaal getal
         required: true
       meternummer:
         description: identificatie van de meetinrichting
@@ -165,7 +165,7 @@ classes:
         description: samenstel van alle specifiek voor de meetinrichting van toepassing zijnde correctiefactoren, met uitzondering van de volumeherleidingsfactor, die nodig zijn om uit de tellerstanden de daadwerkelijke hoeveelheid met het net uitgewisselde energie te kunnen vaststellen of om tot een normaalvolume te komen
         comments:
           - "Validatie bij telwerk van kleinverbruikmeetinrichting: product van de correctiefactoren voor hoogteligging, leveringsdruk en indirecte meting."
-        range: Reëel getal
+        range: Decimaal getal
         required: true
       # relaties:
       deel van:

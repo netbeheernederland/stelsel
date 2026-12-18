@@ -608,7 +608,7 @@ slots:
     required: true
   waarde:
     description: hoeveelheid eenheden
-    range: Reëel getal
+    range: Decimaal getal
     required: true
 
 enums:

@@ -35,13 +35,13 @@ classes:
         required: true
       betrouwbaarheid:
         description: mate van zekerheid dat de apparaatdetectie correct is ⚠️ (%) ⚠️
-        range: Reëel getal
+        range: Decimaal getal
         comments: 
           - "Uitgedrukt als een waarde tussen 0 en 1."
         required: true
       geschat vermogen:
         description: vermoedelijke maximale vermogen van de gedetecteerde apparaten gezamenlijk ⚠️ kW ⚠️
-        range: Reëel getal
+        range: Decimaal getal
         comments:
           - "Validatie: de waarde mag niet kleiner zijn dan 0."
         unit:
@@ -49,7 +49,7 @@ classes:
         required: true
       geschatte opslagcapaciteit:
         description: vermoedelijke maximale hoeveelheid energie die de gedetecteerde apparaten gezamenlijk kunnen opslaan in ⚠️ kWh ⚠️
-        range: Reëel getal
+        range: Decimaal getal
         comments:
           - "Validatie: de waarde mag niet kleiner zijn dan 0."
         unit:

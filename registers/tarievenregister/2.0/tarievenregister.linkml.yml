@@ -262,8 +262,8 @@ enums:
   Systeemtariefsoort:
     permissible_values:
       VO:
-        meaning: begrip:jn6a3 #verbruiksonafhankelijk systeemtarief
+        meaning: begrip:jn6a3 #volumeonafhankelijk systeemtarief
       VA-TA:
-        meaning: begrip:7jthh #verbruiksafhankelijk tijdsafhankelijk transporttarief
+        meaning: begrip:7jthh #volumeafhankelijk tijdsafhankelijk transporttarief
       VA-NTA:
-        meaning: begrip:3twby #verbruiksafhankelijk niet-tijdsafhankelijk transporttarief
+        meaning: begrip:3twby #volumeafhankelijk niet-tijdsafhankelijk transporttarief

@@ -140,7 +140,7 @@ classes:
         comments:
           - Alleen van toepassing op elektriciteitsmeters.
           - Als de meter zelf corrigeert, is de waarde `1`.
-        range: Reëel getal
+        range: Decimaal getal
       deelpopulatiecodering:
         description: aanvullende codering die, samen met de metercode, een subset van meters met gedeelde kenmerken aanduidt die binnen het meterpark apart worden behandeld
         range: Cijfer

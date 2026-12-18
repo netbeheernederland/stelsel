@@ -1,38 +1,176 @@
-<svg host="65bd71144e" xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; color-scheme: light;" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="622px" height="643px" viewBox="0 0 622 643" id="ge-svg-XXnIKrI94YVA79PY9ckC" content="&lt;mxfile pages=&quot;2&quot;&gt;&lt;diagram id=&quot;_9zGzDGaf6AnGYY5Rs40&quot; name=&quot;Page-1&quot;&gt;7VrbcuI4EP0aHrOFLxh4JAzJ7G6mZmqS2q19lK22rSBblCyHkK9fyZbwFQIZyGapPA1qtVp2n6PTbWUGzjx5vuVoFX9jGOjAHuLngfNlYNvWcDSS/yjLprRMXa80RJxg7VQZ7skLmJXamhMMWWnTJsEYFWSVNVYHLE0hEA0b4pytm24ho81dVyiCRnRluA8QhY7b3wSLuLRORjXvr0Ci2OxsDfVMgoyzNmQxwmxdMzmLgTPnjInyV/I8B6qSZ/JSrrvZMbt9MA6pOGTBn3x5C1+f/D9IOiN5LB7Y7c2VZ3fD6MiZ2JgkZGuSUJTK0XUQE4rv0IblyjsTKFia0XXMOHlhqUBUTlnSIKe50JjKjNU97tVKaVZWzvIUA9aLQjmv11iuGetnGRZBOVtuwbDVesik/w/zCsOt6Q5lwjyKyb6axSiLi/3UAFESpfJ3IFcDVwYe6P3V9uuYCLhfoUAZ1pLkKgmMUrTKiF89lHQgaaQ2U8OQUDpnlPEifw4ewQS722evzUxs3/E8OVPm/AnRXOf8L+A+z8kyQ2GM0iVQ8rgExX6O0mzFuFiyTECq1wEX8FyDT1PgFlgCgm+kS1xjqe1pTq4rSnuGpzqMq4eb5hDp8xRtI1eUkz80645hoNNl4F6q1nhpoKMQik52U1YQtg6FNmmw7opVX9wW5xSjVD6JFIGZ3kCwlSEVqkDnTCBRG8tXMHTTclSb7AAs0ZcGHyKSJjKX8t1tKY1OwZ/Bwh5Mx4PJzWBuD2ZDICne4yPDMponsGPSB8xR9DaiWHuIopkxOgEz3k2Fxp8qdJQKlSR9aGvOUL6ZMKR7A6+2VbLGK2vSEiCvybPt/K8QrUdsLk1Waic/gjWLCrwiSAiWvRlWFQRxAuGbcHP2wKZhGp8AJdc9RA+aB7bvhCA/kxwVMNueJat+7qwWjhhClFOxE6gmwFbtxP3UKbJ6IZnJ00NzIqQjpFwKfqaO+KnOzauF+wSATI/Ho9KvIim98HQ0rxev/aoWhuAFQZ+q4fHUH/YDQikLkCCwylVJHfrkUSWogulN4LhdbOyWpjktTXPP1laZ767PkvrRSuquxj4lIK4EecTn6PgPKbjnqLf93PQObPkNiS+mNhfd/EeuvP0wHCT/n1rycbTkv5SR99MRs9HrOjK9MB2p9fgx8CVLMtm1YFL0NP87efG0lgA2V7E9d5tGb1jOA9gXrPs5BymeqZtgOVr8TFCKvxdQqu2MZAD12XpRGa7lmhuiXkOriYSnivECnD2wbyjdmLmab7m9NEYgGs1z56v6iTH+OjLmeoUDleg+NTNUg2vUPIVXw99GY8vdDZne9QcjRQtsXFgYZvLBGxfJxsfQadQkhuO0mFGCpFcdEchtXyWVWewEKli2TddBxIun/j+/B86GsXkiouvnZfY9vXLH71XXPi+/j65raxTEAkolO9tF+OToz2nvFJ/T/WycdNm4l7aXWM1+4a66p4Sd46q6H5JLuyA5/1XIOW5CerExoB/bXhx69s7UXpRRXu8u9vLx/XuOczQc43af0NbgQxuOdqCRfaqGQw6rv+SX7tX/h3AW/wI=&lt;/diagram&gt;&lt;diagram id=&quot;nb-Ej05h6B1F5eYZtMIp&quot; name=&quot;Sjablonen&quot;&gt;7V1tc6I6FP41zux+sIMgqB/7enfm7t7utHd3P0cImIrEG2Jt++tvEhJBSytaqOic7k4rJwl5OedJzkOOoeNczp7+Ymg++UEDHHdsK3jqOFcd2x45lvgtBc+ZwHPtTBAxEmSiXi64Jy9YC3W5aEECnK5l5JTGnMzXhT5NEuzzNRlijC7Xs4U0Xq91jiL8SnDvo/i19A8J+ERLe94oT/iGSTTRVQ/tQZYwQyaz7kk6QQFdFkTOdcf2OrbzhDrORUfK1v87l4xSvjWbyTx7usSxHHszrlm9N/vfYNV3hhNe0z2/Oc9X07u7l7tvs3R2tUyfl+Pf3ZKKtCjlz0YT6ZLMYpSIqwt/QuLgO3qmC5k75cifmquLCWXkhSYcxSKpJwQimXFtWK61luNelhRiKWV0kQQ40IVCka7L9PrmWrfFUjdldLqyCFuWx6nI/9N0wVqJvqOUm6YYE5CpAUonqj55gWISJeKzL0pjJgXM1/XL6pcTwvH9HPlSsBRAk93gM9NFn8YxmqdkvGpfSOL4ksaUqbFzwqGPfX/V7kLKeOj21ahk4/2I4oUeb6HgWA5oOkfJmia8/xbSLNWYdFPVyHORoWfPn9R9TLr4FMm/l2fOmUi/TfiSTKc4JkkkLrG8KUmEdpJgQhdBJn1UdeEEs4iI35yrbGOc8gWTH7MmCQvMWpVVoJuOGcdPBeupZqO5pf6F6Qxz9iyuJwVE25YG8DLH/wrUuj7XXOtZzh7oa6Snn2h1753gI/JqBNULOPs14N4DZgGFxlBjHPJX9pRQBc+i8WmRUJcvNPxdlbrqbyBM4keqj4h591xXwOncQAjlds0oR7xwLXpgwFXAw5u2HJDH3Gi2mPdYzA2RmhW6ftYZaeWcoSQ143ahFp5VWiyNphsgNv3CovEXoRGhQMv8+Zr9lSm262YXxQ9fv5aiR+hcaVNUSELiY1Fz8CYOVuKSjh5j36/tzmjQGd5IJIk1/yFQk8H0M4ag7r5Z1cb0rSG42NLh1vfDthKC+c6KbL2JftgOlXGHMSbBGCF2PPoE/B1VP6SDoJvKGZlikxAhxDPvSayX8bqPtZaxLo2P2e5FhRLEInCh2J+YPGLyIAc7wnEghlQg56N3YjgioreIE7zXrTIUF26Iw1Cw0QVmyq0tv2OTTmvPfcdp1U6qydJSH9UBUtgsKQxcPAz6nRJSOLTHjuflRtoIKexJUvi3UJ7heIFkfO3leP3jonj9ihTPAYp3eB8SKB5QvFNwMYHiAcUD/AHFA4oHFK+Cj+oCxWuY4iE8DEv3/Tx/iMdhbqSNUDxbUrzrbDNvNYFRAYc27+XZw+Miel5FoucC0Tu8JwlED4jeKTiaQPSA6AH+gOgB0QOiV8FHHQDRazjAM8ReeYBnMBiNraYDPD1J9K4kx9OhmzMxMcqpKBRUISbtJnybwZtur91gGlYkfAMgfIf3KIHwAeE7BYcTCB8QPsAfED4gfED4Kvioo9c+KhC+Ogkf7gUuHnRKCN/IGzio6eDNfmFnb7Wt19Hf6uuuvrg3Q9MWE7+NiM628z7TvK3EbwTE7/CeJRA/IH6n4HgC8QPiB/gD4gfED4hfFScVznJpfKsvtN/Y6vPGnts083Ml8/uD2fQFoZnotOJ5C8IfabbJZ6GyI1xaygA3Yz1bTwErH9wCJ7e0wMkEDggc8BR8UOCAwAEBf8ABgQMCB6zipcLRLU1zQFf+65RwQE/96B4W5NlPbr2NcEPrrLVMb2Ovz2k5gqqe3tKD41ta4EgCzwOedwp+JvA84HmAP+B5wPOA51XxUvWREjh49Q6N94ifWFLO5Zs5xNX13Qtm9F96q1zQgn+Ys7eMnQknsryMSrohsm8qq7h54cr4wiwb9wvZUkP7cDymy+tccKEEIsH4ueVuam0GYJTLcCys+nF9BAtGYfJpG+xaZ57tvm0Xu7Qub+NPShKeV9Jbvz8Nw1R6BjtY3ZYK+t66pfeM5ZsqU7pgPtal6qvXsbbUK8wpwnzfejXWVho/OEK9jyN0hpJgN3zmJQCdp4HOzYXos9C5We+JoXNQ1/r5AyXPOy+guhBg9DQwakJZPhujm/WeGEaHH8coTfDOEC2WAYSeBEJta3S20alPwmhJzSeG0krfN1zfEtyyB1fDyxLeecdBk08WjNlV3w0btPxBg2l9c+rd5+uUu34Lsl06H7Z8C7TaOvshSO9xOO62M20PrOPNeObWA9tuWsn7RMvvG+TeMuW3HuGVwoQ+pPw9Xntb59tqD2wQmwebtX42KIl6qXs22P2YvKqn27VM2a1Hf6XD/z+k7BqD5LLYtpZN8G3XsFdFwxAGukMY6Cu73BrcUDV48zrhoi2EvxlD0KTt73NKZ9uNv+TI23dRAhGcB47g9NBMjkYyTueFph9r0Fsel3mS/Tr6fpyYWuxTNDQdO7ZTvyCEbLdlsuQw6xpZgFkZNwmApX6K3lpPX/xEgsUzuTiKllnDCj6XcF6jNQu+/qf7675oUZXcMp1VJYRoRuLnLOl8zmmaWWsqMNBNMSNhuQv3pFpuYiWFv3kIX24PHtOzDvaKrV9iOG/HD9jnSpNjHGcN+M0QirI2cUpjTubrui+GyNpbjXy0z/hq+FRFhlWFT8yIb5jOFHN/YhIW7BHfEM6JMmUpeiBRpCqRfmMUozTdJDvvMe63ePXbTLwGo2zCNEe1HAiyv32KEgUTrXfuNQxqCz+foDlWUynH200sX71vFzwmCV5NrWx6K/kJlwNrnVlu2cx6O59hNlXPVls2RY1G7V5HHTh2qe5nLTvNkLVPhE0+4nFuWvuUZ2OTup7pt0HYlexfvotPeMoDT3ngKQ885TnS7pyiocFTnj2WSZWXUfoeJzFBosLXmvyggaTW1/8D&lt;/diagram&gt;&lt;/mxfile&gt;">
+<svg host="65bd71144e" xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; color-scheme: light;" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="383px" height="742px" viewBox="0 0 383 742" id="ge-svg-PwS47d8_i9nnaCR5Oa40" content="&lt;mxfile pages=&quot;2&quot;&gt;&lt;diagram id=&quot;_9zGzDGaf6AnGYY5Rs40&quot; name=&quot;Page-1&quot;&gt;7VrbcuI4EP0aHrNlfAMegZDMzmRqUklmL09bwmrbCrJFyXKAfP3KtoQvGCdh8NRMKk9BrVZL7tM6OrIzsObR9pqjdfiVYaAD08DbgXU5ME1zaI/kn8yyKywT2y0MASe4MA1Lwz15BmU0lDUlGJLCpkyCMSrIOqmN9lgcgydqNsQ529TdfEbrs65RALXomeHeQxQO3P4mWISFdexUvD8BCUI989BQPRHSzsqQhAizTcVkLQbWnDMmil/Rdg40S57OSzHu6kjvfmEcYvGaAbZ9OEIFScROPy9naYwhGzIcWLNNSATcr5GX9W4kwtKGlgmjqYAp9xRcmSdGSbgf5hNK54wyLtsYfJRSOd/sCbggMrNTSoJY9giWhUtkdBIHN+Bna5Kw7013Kq25rVjoE6KpWugUxQlNiZCOEHMISCKAKy85EWwrT6gScg0sAsF30iWsYqYh25QAW2NlU2Fs1VRV7OghSJVXsA9dIiB/KBDaAZm8HQ9U5tw4Bo/KrieDyoQcw0vlWEeqIjYwLd8H1/MyN8HZCio9eDRZGu2AUMo8JAisU/k4prEkj1mCSphOAsc+xGY4qmNjWg1w7DOA84WvruHT0/IziackDcUDu766cBU+gIMmPRxiyFLuKa9b9+6fzWgtMbj8chl+Hof/Wd8v9H6sgA0xnmacJVuLuwjF+Fsse2bZdPfKC+iSbRalYSbHXJHsMS7zrSMQF2WMZ+DsgX1F8U73VXwVmyIegKhVZAVUiXhmYIy/DJXmRA5UlsFTPUMV/Jw6fBfGH85oaB+HTM16y0heV9qF+X4iF16jPO2j66uxbe3mti1AUqO6AjmNQE4jUJHFg0B5le3T9arCCyfLf//0rB1j80gEs+0q+RZf6FO0myuSDYkoykvGCwnFN2jH0sxbIu+tdGsWMk6eWSwQ1VyQFYbiBseoedxnI1W91KnIl/2aT2zdVmsx9syhz0wzGw+J9L/Vj2DsTTcoEXop+pA0qmeK0cprez6zj1ChxyhF64Qsy0V1sh52YIztNtYbm0vLddtY7y/gG+SFAvJtQtMIkB+ieAWUPK4yo+CSAdeMixWTJ1R8EgmO33xAjc5xQLWX4viwFDtrtlKgGkOaH/aNNMcsr9wqJspUlwh2o/jMo9Iiry5Uos+ZQKLSlo+g607Jx0rnIRUuzMFkNBhfZWcbYI5OO9CsDiz36qIv7N6b5OhBXDROJ7cHbdGKjZ73rdritXuvJ21RRHlZWnTW488XHH2ojVFDJDjuiWqjGcgd96Y2OpXph9r45dRGXwrDct8sMc7BhO3l5xyW32tvUL+3wsi5bwkBiSOZy2xzu9JWvP/Yq4+5OZgaQGLc4aO16JHOH5Evw5+jX9oBdz+I6dckpqJ0H5pMJI/mROhSPM/F56W3P9Y5bj7t1ddyCe8s03fDSxXqCGDDghzaACKCMVBcKD0C/mmE0gFx73zScpfth09GH3zy40InJiAuBHnESQ8KyGz5CvDCZXDY1OXnK8yWi3pnBb8bqsnVzUkADtuYpHGTGvUFWPk98INJfgMm6YtE2j4lviRY+mMRp+UNUmf1vhsWqQiWEPiKRYmQFyaSf57sS6WcwC2yWX7/L97elP9FYS3+Bw==&lt;/diagram&gt;&lt;diagram id=&quot;nb-Ej05h6B1F5eYZtMIp&quot; name=&quot;Sjablonen&quot;&gt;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&lt;/diagram&gt;&lt;/mxfile&gt;">
     <style type="text/css">
-        @supports (color: light-dark(#000, #fff)) { #ge-svg-XXnIKrI94YVA79PY9ckC { --ge-adaptive-bg: light-dark(#ffffff, var(--ge-dark-color, #121212)); --ge-adaptive-fg: light-dark(#000000, var(--ge-light-color, #ffffff)); } }
+        @supports (color: light-dark(#000, #fff)) { #ge-svg-PwS47d8_i9nnaCR5Oa40 { --ge-adaptive-bg: light-dark(#ffffff, var(--ge-dark-color, #121212)); --ge-adaptive-fg: light-dark(#000000, var(--ge-light-color, #ffffff)); } }
     </style>
     <defs/>
     <g>
         <g data-cell-id="0">
             <g data-cell-id="1">
-                <g data-cell-id="KrkGeHvbJinAiuhtToGF-62">
-                    <g>
-                        <path d="M 621 51 L 621 7 Q 621 1 615 1 L 7 1 Q 1 1 1 7 L 1 51" fill="#d5e8d4" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
-                        <path d="M 1 51 L 1 255 Q 1 261 7 261 L 615 261 Q 621 261 621 255 L 621 51" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
-                        <path d="M 1 51 L 621 51" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                <g data-cell-id="44">
+                    <g transform="translate(0.5,0.5)">
+                        <rect x="1" y="461" width="380" height="100" rx="10" ry="10" fill="#ffffff" stroke="#000000" stroke-dasharray="3 3" pointer-events="all" style="fill: var(--ge-adaptive-bg, #ffffff); stroke: var(--ge-adaptive-fg, #000000);"/>
                     </g>
                     <g>
                         <g>
                             <switch>
                                 <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 602px; height: 1px; padding-top: 26px; margin-left: 10px;">
+                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe flex-start; justify-content: unsafe center; width: 358px; height: 1px; padding-top: 468px; margin-left: 12px;">
                                         <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
-                                            <div style="display: inline-block; font-size: 14px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
-                                                Verbruiksafhankelijke transportkosten
+                                            <div style="display: inline-block; font-size: 12px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                Aansluitingenregister
                                             </div>
                                         </div>
                                     </div>
                                 </foreignObject>
-                                <text x="311" y="30" fill="#000000" font-family="Helvetica" font-size="14px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
-                                    Verbruiksafhankelijke transportkosten
+                                <text x="191" y="480" fill="#000000" font-family="Helvetica" font-size="12px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                    Aansluitingenregister
                                 </text>
                             </switch>
                         </g>
                     </g>
-                    <g data-cell-id="KrkGeHvbJinAiuhtToGF-63">
+                </g>
+                <g data-cell-id="9">
+                    <g transform="translate(0.5,0.5)">
+                        <rect x="191" y="501" width="170" height="40" rx="5" ry="5" fill="#ffe6cc" stroke="#d79b00" pointer-events="all" style="fill: light-dark(rgb(255, 230, 204), rgb(54, 33, 10)); stroke: light-dark(rgb(215, 155, 0), rgb(153, 101, 0));"/>
+                    </g>
+                    <g>
                         <g>
-                            <rect x="1" y="51" width="620" height="210" fill="none" stroke="none" pointer-events="all"/>
+                            <switch>
+                                <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 152px; height: 1px; padding-top: 521px; margin-left: 200px;">
+                                        <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                            <div style="display: inline-block; font-size: 12px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                Allocatiepunt bij aansluiting
+                                            </div>
+                                        </div>
+                                    </div>
+                                </foreignObject>
+                                <text x="276" y="525" fill="#000000" font-family="Helvetica" font-size="12px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                    Allocatiepunt bij aansluiting
+                                </text>
+                            </switch>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="KrkGeHvbJinAiuhtToGF-61">
+                    <g transform="translate(0.5,0.5)">
+                        <path d="M 276 376.5 L 276 421 Q 276 431 276 441 L 276 501" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <ellipse cx="276" cy="373" rx="3" ry="3" fill="none" stroke="#000000" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 272 361 L 276 369 L 280 361 M 276 369 L 276 361" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 272 497 L 280 497 M 272 493 L 280 493" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                    <g>
+                        <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="11px" style="fill: var(--ge-adaptive-fg, #000000);">
+                            <rect fill="#ffffff" stroke="none" x="260" y="385" width="33" height="14" stroke-width="0" style="fill: var(--ge-adaptive-bg, #ffffff);"/>
+                            <text x="276" y="395.5">
+                                # voor
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="h9bYIc3yooCmtgBxksOn-47">
+                    <g>
+                        <path d="M 381 711 L 381 667 Q 381 661 375 661 L 7 661 Q 1 661 1 667 L 1 711" fill="#d5e8d4" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                        <path d="M 1 711 L 1 735 Q 1 741 7 741 L 375 741 Q 381 741 381 735 L 381 711" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                        <path d="M 1 711 L 381 711" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                    </g>
+                    <g>
+                        <g>
+                            <switch>
+                                <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 362px; height: 1px; padding-top: 686px; margin-left: 10px;">
+                                        <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                            <div style="display: inline-block; font-size: 14px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                Verwachte volumeafhankelijke transportkosten
+                                            </div>
+                                        </div>
+                                    </div>
+                                </foreignObject>
+                                <text x="191" y="690" fill="#000000" font-family="Helvetica" font-size="14px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                    Verwachte volumeafhankelijke transportkosten
+                                </text>
+                            </switch>
+                        </g>
+                    </g>
+                    <g data-cell-id="h9bYIc3yooCmtgBxksOn-48">
+                        <g>
+                            <rect x="1" y="711" width="380" height="30" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="12px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="7" y="729">
+                                    ● bedrag
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="h9bYIc3yooCmtgBxksOn-49">
+                    <g transform="translate(0.5,0.5)">
+                        <rect x="21" y="501" width="150" height="40" rx="5" ry="5" fill="#ffe6cc" stroke="#d79b00" pointer-events="all" style="fill: light-dark(rgb(255, 230, 204), rgb(54, 33, 10)); stroke: light-dark(rgb(215, 155, 0), rgb(153, 101, 0));"/>
+                    </g>
+                    <g>
+                        <g>
+                            <switch>
+                                <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 132px; height: 1px; padding-top: 521px; margin-left: 30px;">
+                                        <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                            <div style="display: inline-block; font-size: 12px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                Aansluiting
+                                            </div>
+                                        </div>
+                                    </div>
+                                </foreignObject>
+                                <text x="96" y="525" fill="#000000" font-family="Helvetica" font-size="12px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                    Aansluiting
+                                </text>
+                            </switch>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="h9bYIc3yooCmtgBxksOn-50">
+                    <g transform="translate(0.5,0.5)">
+                        <path d="M 96 645.5 L 96 611 Q 96 601 96 591 L 96 541" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <ellipse cx="96" cy="649" rx="3" ry="3" fill="none" stroke="#000000" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 92 657 L 100 657 M 96 652.5 L 96 661" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 100 545 L 92 545 M 100 549 L 92 549" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                    <g>
+                        <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="11px" style="fill: var(--ge-adaptive-fg, #000000);">
+                            <rect fill="#ffffff" stroke="none" x="80" y="625" width="33" height="14" stroke-width="0" style="fill: var(--ge-adaptive-bg, #ffffff);"/>
+                            <text x="96" y="635.5">
+                                # voor
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="P6RXw7pteADKDhJ8h_3U-44">
+                    <g>
+                        <path d="M 381 51 L 381 7 Q 381 1 375 1 L 7 1 Q 1 1 1 7 L 1 51" fill="#d5e8d4" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                        <path d="M 1 51 L 1 355 Q 1 361 7 361 L 375 361 Q 381 361 381 355 L 381 51" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                        <path d="M 1 51 L 381 51" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                    </g>
+                    <g>
+                        <g>
+                            <switch>
+                                <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 362px; height: 1px; padding-top: 26px; margin-left: 10px;">
+                                        <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                            <div style="display: inline-block; font-size: 14px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                Volumeafhankelijke transportkosten
+                                            </div>
+                                        </div>
+                                    </div>
+                                </foreignObject>
+                                <text x="191" y="30" fill="#000000" font-family="Helvetica" font-size="14px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                    Volumeafhankelijke transportkosten
+                                </text>
+                            </switch>
+                        </g>
+                    </g>
+                    <g data-cell-id="P6RXw7pteADKDhJ8h_3U-45">
+                        <g>
+                            <rect x="1" y="51" width="380" height="310" fill="none" stroke="none" pointer-events="all"/>
                         </g>
                         <g>
                             <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="12px" style="fill: var(--ge-adaptive-fg, #000000);">
@@ -52,17 +190,17 @@
                         </g>
                     </g>
                 </g>
-                <g data-cell-id="2">
+                <g data-cell-id="P6RXw7pteADKDhJ8h_3U-46">
                     <g>
-                        <path d="M 601 211 L 601 149.4 Q 601 141 592.6 141 L 429.4 141 Q 421 141 421 149.4 L 421 211" fill="#d5e8d4" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
-                        <path d="M 421 211 L 421 232.6 Q 421 241 429.4 241 L 592.6 241 Q 601 241 601 232.6 L 601 211" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
-                        <path d="M 421 211 L 601 211" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                        <path d="M 361 311 L 361 267 Q 361 261 355 261 L 197 261 Q 191 261 191 267 L 191 311" fill="#d5e8d4" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                        <path d="M 191 311 L 191 335 Q 191 341 197 341 L 355 341 Q 361 341 361 335 L 361 311" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                        <path d="M 191 311 L 361 311" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
                     </g>
                     <g>
                         <g>
                             <switch>
                                 <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 162px; height: 1px; padding-top: 176px; margin-left: 430px;">
+                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 152px; height: 1px; padding-top: 286px; margin-left: 200px;">
                                         <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
                                             <div style="display: inline-block; font-size: 14px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
                                                 # Transportkosten restvolume
@@ -70,251 +208,113 @@
                                         </div>
                                     </div>
                                 </foreignObject>
-                                <text x="511" y="172" fill="#000000" font-family="Helvetica" font-size="14px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
-                                    <tspan x="511" y="172">
+                                <text x="276" y="282" fill="#000000" font-family="Helvetica" font-size="14px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                    <tspan x="276" y="282">
                                         # Transportkosten
                                     </tspan>
-                                    <tspan x="511" y="189">
+                                    <tspan x="276" y="299">
                                         restvolume
                                     </tspan>
                                 </text>
                             </switch>
                         </g>
                     </g>
-                    <g data-cell-id="3">
+                    <g data-cell-id="P6RXw7pteADKDhJ8h_3U-47">
                         <g>
-                            <rect x="421" y="211" width="180" height="30" fill="none" stroke="none" pointer-events="all"/>
+                            <rect x="191" y="311" width="170" height="30" fill="none" stroke="none" pointer-events="all"/>
                         </g>
                         <g>
                             <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="12px" style="fill: var(--ge-adaptive-fg, #000000);">
-                                <text x="427" y="229">
+                                <text x="197" y="329">
                                     ● gewogen gemiddeld tarief
                                 </text>
                             </g>
                         </g>
                     </g>
                 </g>
-                <g data-cell-id="44">
-                    <g transform="translate(0.5,0.5)">
-                        <rect x="1" y="361" width="620" height="100" rx="10" ry="10" fill="#ffffff" stroke="#000000" stroke-dasharray="3 3" pointer-events="all" style="fill: var(--ge-adaptive-bg, #ffffff); stroke: var(--ge-adaptive-fg, #000000);"/>
+                <g data-cell-id="P6RXw7pteADKDhJ8h_3U-48">
+                    <g>
+                        <path d="M 171 211 L 171 149.4 Q 171 141 162.6 141 L 29.4 141 Q 21 141 21 149.4 L 21 211" fill="#d5e8d4" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                        <path d="M 21 211 L 21 332.6 Q 21 341 29.4 341 L 162.6 341 Q 171 341 171 332.6 L 171 211" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                        <path d="M 21 211 L 171 211" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
                     </g>
                     <g>
                         <g>
                             <switch>
                                 <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe flex-start; justify-content: unsafe center; width: 598px; height: 1px; padding-top: 368px; margin-left: 12px;">
-                                        <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
-                                            <div style="display: inline-block; font-size: 12px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
-                                                Aansluitingenregister
-                                            </div>
-                                        </div>
-                                    </div>
-                                </foreignObject>
-                                <text x="311" y="380" fill="#000000" font-family="Helvetica" font-size="12px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
-                                    Aansluitingenregister
-                                </text>
-                            </switch>
-                        </g>
-                    </g>
-                </g>
-                <g data-cell-id="9">
-                    <g transform="translate(0.5,0.5)">
-                        <rect x="321" y="401" width="280" height="40" rx="5" ry="5" fill="#ffe6cc" stroke="#d79b00" pointer-events="all" style="fill: light-dark(rgb(255, 230, 204), rgb(54, 33, 10)); stroke: light-dark(rgb(215, 155, 0), rgb(153, 101, 0));"/>
-                    </g>
-                    <g>
-                        <g>
-                            <switch>
-                                <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 262px; height: 1px; padding-top: 421px; margin-left: 330px;">
-                                        <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
-                                            <div style="display: inline-block; font-size: 12px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
-                                                Allocatiepunt bij aansluiting
-                                            </div>
-                                        </div>
-                                    </div>
-                                </foreignObject>
-                                <text x="461" y="425" fill="#000000" font-family="Helvetica" font-size="12px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
-                                    Allocatiepunt bij aansluiting
-                                </text>
-                            </switch>
-                        </g>
-                    </g>
-                </g>
-                <g data-cell-id="KrkGeHvbJinAiuhtToGF-55">
-                    <g>
-                        <path d="M 201 211 L 201 149.4 Q 201 141 192.6 141 L 29.4 141 Q 21 141 21 149.4 L 21 211" fill="#d5e8d4" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
-                        <path d="M 21 211 L 21 232.6 Q 21 241 29.4 241 L 192.6 241 Q 201 241 201 232.6 L 201 211" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
-                        <path d="M 21 211 L 201 211" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
-                    </g>
-                    <g>
-                        <g>
-                            <switch>
-                                <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 162px; height: 1px; padding-top: 176px; margin-left: 30px;">
+                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 132px; height: 1px; padding-top: 176px; margin-left: 30px;">
                                         <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
                                             <div style="display: inline-block; font-size: 14px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
-                                                Verbruiksafhankelijke niet-tijdsafhankelijke transportkosten
+                                                Volumeafhankelijke niet-tijdsafhankelijke transportkosten
                                             </div>
                                         </div>
                                     </div>
                                 </foreignObject>
-                                <text x="111" y="163" fill="#000000" font-family="Helvetica" font-size="14px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
-                                    <tspan x="111" y="163">
-                                        Verbruiksafhankelijke
+                                <text x="96" y="163" fill="#000000" font-family="Helvetica" font-size="14px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                    <tspan x="96" y="163">
+                                        Volumeafhankelijke
                                     </tspan>
-                                    <tspan x="111" y="180">
+                                    <tspan x="96" y="180">
                                         niet-tijdsafhankelijke
                                     </tspan>
-                                    <tspan x="111" y="197">
+                                    <tspan x="96" y="197">
                                         transportkosten
                                     </tspan>
                                 </text>
                             </switch>
                         </g>
                     </g>
-                    <g data-cell-id="KrkGeHvbJinAiuhtToGF-56">
+                    <g data-cell-id="P6RXw7pteADKDhJ8h_3U-49">
                         <g>
-                            <rect x="21" y="211" width="180" height="30" fill="none" stroke="none" pointer-events="all"/>
+                            <rect x="21" y="211" width="150" height="130" fill="none" stroke="none" pointer-events="all"/>
                         </g>
                         <g>
                             <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="12px" style="fill: var(--ge-adaptive-fg, #000000);"/>
                         </g>
                     </g>
                 </g>
-                <g data-cell-id="KrkGeHvbJinAiuhtToGF-59">
+                <g data-cell-id="P6RXw7pteADKDhJ8h_3U-50">
                     <g>
-                        <path d="M 401 211 L 401 149.4 Q 401 141 392.6 141 L 229.4 141 Q 221 141 221 149.4 L 221 211" fill="#d5e8d4" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
-                        <path d="M 221 211 L 221 232.6 Q 221 241 229.4 241 L 392.6 241 Q 401 241 401 232.6 L 401 211" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
-                        <path d="M 221 211 L 401 211" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                        <path d="M 361 211 L 361 149.4 Q 361 141 352.6 141 L 199.4 141 Q 191 141 191 149.4 L 191 211" fill="#d5e8d4" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                        <path d="M 191 211 L 191 232.6 Q 191 241 199.4 241 L 352.6 241 Q 361 241 361 232.6 L 361 211" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+                        <path d="M 191 211 L 361 211" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
                     </g>
                     <g>
                         <g>
                             <switch>
                                 <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 162px; height: 1px; padding-top: 176px; margin-left: 230px;">
+                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 152px; height: 1px; padding-top: 176px; margin-left: 200px;">
                                         <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
                                             <div style="display: inline-block; font-size: 14px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
-                                                Verbruiksafhankelijke tijdsafhankelijke transportkosten
+                                                Volumeafhankelijke tijdsafhankelijke transportkosten
                                             </div>
                                         </div>
                                     </div>
                                 </foreignObject>
-                                <text x="311" y="163" fill="#000000" font-family="Helvetica" font-size="14px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
-                                    <tspan x="311" y="163">
-                                        Verbruiksafhankelijke
+                                <text x="276" y="163" fill="#000000" font-family="Helvetica" font-size="14px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                    <tspan x="276" y="163">
+                                        Volumeafhankelijke
                                     </tspan>
-                                    <tspan x="311" y="180">
+                                    <tspan x="276" y="180">
                                         tijdsafhankelijke
                                     </tspan>
-                                    <tspan x="311" y="197">
+                                    <tspan x="276" y="197">
                                         transportkosten
                                     </tspan>
                                 </text>
                             </switch>
                         </g>
                     </g>
-                    <g data-cell-id="KrkGeHvbJinAiuhtToGF-60">
+                    <g data-cell-id="P6RXw7pteADKDhJ8h_3U-51">
                         <g>
-                            <rect x="221" y="211" width="180" height="30" fill="none" stroke="none" pointer-events="all"/>
+                            <rect x="191" y="211" width="170" height="30" fill="none" stroke="none" pointer-events="all"/>
                         </g>
                         <g>
                             <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="12px" style="fill: var(--ge-adaptive-fg, #000000);">
-                                <text x="227" y="229">
+                                <text x="197" y="229">
                                     ● herkomstindicatie
                                 </text>
                             </g>
-                        </g>
-                    </g>
-                </g>
-                <g data-cell-id="KrkGeHvbJinAiuhtToGF-61">
-                    <g transform="translate(0.5,0.5)">
-                        <path d="M 461 276.5 L 461 321 Q 461 331 461 341 L 461 401" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
-                        <ellipse cx="461" cy="273" rx="3" ry="3" fill="none" stroke="#000000" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
-                        <path d="M 457 261 L 461 269 L 465 261 M 461 269 L 461 261" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
-                        <path d="M 457 397 L 465 397 M 457 393 L 465 393" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
-                    </g>
-                    <g>
-                        <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="11px" style="fill: var(--ge-adaptive-fg, #000000);">
-                            <rect fill="#ffffff" stroke="none" x="445" y="285" width="33" height="14" stroke-width="0" style="fill: var(--ge-adaptive-bg, #ffffff);"/>
-                            <text x="461" y="295.5">
-                                # voor
-                            </text>
-                        </g>
-                    </g>
-                </g>
-                <g data-cell-id="h9bYIc3yooCmtgBxksOn-47">
-                    <g>
-                        <path d="M 621 611 L 621 567 Q 621 561 615 561 L 7 561 Q 1 561 1 567 L 1 611" fill="#d5e8d4" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
-                        <path d="M 1 611 L 1 635 Q 1 641 7 641 L 615 641 Q 621 641 621 635 L 621 611" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
-                        <path d="M 1 611 L 621 611" fill="none" stroke="#82b366" stroke-width="2" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
-                    </g>
-                    <g>
-                        <g>
-                            <switch>
-                                <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 602px; height: 1px; padding-top: 586px; margin-left: 10px;">
-                                        <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
-                                            <div style="display: inline-block; font-size: 14px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
-                                                Verwachte verbruiksafhankelijke transportkosten
-                                            </div>
-                                        </div>
-                                    </div>
-                                </foreignObject>
-                                <text x="311" y="590" fill="#000000" font-family="Helvetica" font-size="14px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
-                                    Verwachte verbruiksafhankelijke transportkosten
-                                </text>
-                            </switch>
-                        </g>
-                    </g>
-                    <g data-cell-id="h9bYIc3yooCmtgBxksOn-48">
-                        <g>
-                            <rect x="1" y="611" width="620" height="30" fill="none" stroke="none" pointer-events="all"/>
-                        </g>
-                        <g>
-                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="12px" style="fill: var(--ge-adaptive-fg, #000000);">
-                                <text x="7" y="629">
-                                    ● bedrag
-                                </text>
-                            </g>
-                        </g>
-                    </g>
-                </g>
-                <g data-cell-id="h9bYIc3yooCmtgBxksOn-49">
-                    <g transform="translate(0.5,0.5)">
-                        <rect x="21" y="401" width="280" height="40" rx="5" ry="5" fill="#ffe6cc" stroke="#d79b00" pointer-events="all" style="fill: light-dark(rgb(255, 230, 204), rgb(54, 33, 10)); stroke: light-dark(rgb(215, 155, 0), rgb(153, 101, 0));"/>
-                    </g>
-                    <g>
-                        <g>
-                            <switch>
-                                <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 262px; height: 1px; padding-top: 421px; margin-left: 30px;">
-                                        <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
-                                            <div style="display: inline-block; font-size: 12px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
-                                                Aansluiting
-                                            </div>
-                                        </div>
-                                    </div>
-                                </foreignObject>
-                                <text x="161" y="425" fill="#000000" font-family="Helvetica" font-size="12px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
-                                    Aansluiting
-                                </text>
-                            </switch>
-                        </g>
-                    </g>
-                </g>
-                <g data-cell-id="h9bYIc3yooCmtgBxksOn-50">
-                    <g transform="translate(0.5,0.5)">
-                        <path d="M 161 545.5 L 161 511 Q 161 501 161 491 L 161 441" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
-                        <ellipse cx="161" cy="549" rx="3" ry="3" fill="none" stroke="#000000" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
-                        <path d="M 157 557 L 165 557 M 161 552.5 L 161 561" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
-                        <path d="M 165 445 L 157 445 M 165 449 L 157 449" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
-                    </g>
-                    <g>
-                        <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="11px" style="fill: var(--ge-adaptive-fg, #000000);">
-                            <rect fill="#ffffff" stroke="none" x="145" y="525" width="33" height="14" stroke-width="0" style="fill: var(--ge-adaptive-bg, #ffffff);"/>
-                            <text x="161" y="535.5">
-                                # voor
-                            </text>
                         </g>
                     </g>
                 </g>

@@ -24,7 +24,7 @@ related_mappings:
 classes:
   Transportkosten restvolume:
     class_uri: Transportkosten-restvolume
-    is_a: Verbruiksafhankelijke transportkosten
+    is_a: Volumeafhankelijke transportkosten
     exact_mappings:
       - begrip:6rp4j
     annotations:
@@ -34,14 +34,14 @@ classes:
         description: tarief per eenheid afgenomen energie, berekend als het naar rato van het afgenomen volume bepaalde gemiddelde van de geldende tijdsafhankelijke transporttarieven in de betreffende periode
         range: Decimaal getal
         required: true
-  Verbruiksafhankelijke niet-tijdsafhankelijke transportkosten:
-    class_uri: Verbruiksafhankelijke-niet-tijdsafhankelijke-transportkosten
-    is_a: Verbruiksafhankelijke transportkosten
+  Volumeafhankelijke niet-tijdsafhankelijke transportkosten:
+    class_uri: Volumeafhankelijke-niet-tijdsafhankelijke-transportkosten
+    is_a: Volumeafhankelijke transportkosten
     exact_mappings:
       - begrip:q3hp7
-  Verbruiksafhankelijke tijdsafhankelijke transportkosten:
-    class_uri: Verbruiksafhankelijke-tijdsafhankelijke-transportkosten
-    is_a: Verbruiksafhankelijke transportkosten
+  Volumeafhankelijke tijdsafhankelijke transportkosten:
+    class_uri: Volumeafhankelijke-tijdsafhankelijke-transportkosten
+    is_a: Volumeafhankelijke transportkosten
     exact_mappings:
       - begrip:2jcky
     attributes:
@@ -50,8 +50,8 @@ classes:
         source: bce2026:g=2026-07-09
         range: Herkomstindicatie
         required: true
-  Verbruiksafhankelijke transportkosten:
-    class_uri: Verbruiksafhankelijke-transportkosten
+  Volumeafhankelijke transportkosten:
+    class_uri: Volumeafhankelijke-transportkosten
     exact_mappings:
       - begrip:p9c84
     attributes:
@@ -85,8 +85,8 @@ classes:
         unique_key_slots:
           - beginmoment
           - voor
-  Verwachte verbruiksafhankelijke transportkosten:
-    class_uri: Verwachte-verbruiksafhankelijke-transportkosten
+  Verwachte volumeafhankelijke transportkosten:
+    class_uri: Verwachte-volumeafhankelijke-transportkosten
     exact_mappings:
       - begrip:z6pkn
     attributes:

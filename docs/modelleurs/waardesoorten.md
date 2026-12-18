@@ -7,7 +7,7 @@ parent: Modelleurs
 
 In dit stelsel wordt gewerkt met een eigen set conceptuele waardesoorten. Deze waardesoorten categoriseren elementaire informatie (waarden) en maken deel uit van het conceptuele informatiemodel (_Requirements_‑laag, R, volgens het WRSPM‑model).
 
-De waardesoorten doen uitdrukkelijk geen uitspraken over technische realisatie. Zij leggen niet vast dat iets een `string`, `float`, `double` of ander technisch datatype moet zijn. Dergelijke keuzes horen thuis in de _System Specification_‑laag (S) en kunnen per toepassing verschillen.
+De waardesoorten doen uitdrukkelijk geen uitspraken over technische realisatie. Zij leggen niet vast dat iets een `string`, `decimal`, `int` of ander technisch datatype moet zijn. Dergelijke keuzes horen thuis in de _System Specification_‑laag (S) en kunnen per toepassing verschillen.
 
 Door betekenis en techniek te scheiden:
 
@@ -17,13 +17,9 @@ Door betekenis en techniek te scheiden:
 
 ## Voorbeeld
 
-De waardesoort **Reëel getal** beschrijft een *continue, fysiek meetbare hoeveelheid*. In een concrete implementatie kan dit bijvoorbeeld worden gerepresenteerd als:
+De waardesoort **Decimaal getal** beschrijft een _afgesproken of vastgestelde numerieke waarde_. In een concrete implementatie kan dit bijvoorbeeld worden gerepresenteerd als `integer`, als de afgesproken precisie dat toelaat.
 
-- een `float`,
-- een `double`,
-- een `integer` als benadering omwille van prestatieoptimalisatie onder geaccepteerd verlies van precisie.
-
-De waardesoort **Tijdsduur** beschrijft de *lengte van een tijdsinterval*. Afhankelijk van de toepassing kan dit technisch worden vastgelegd als:
+De waardesoort **Tijdsduur** beschrijft de _lengte van een tijdsinterval_. Afhankelijk van de toepassing kan dit technisch worden vastgelegd als:
 
 - een tekenreeks conform een ISO‑standaard (bijv. `PT15M` voor 15 minuten),
 - een geheel getal dat een aantal seconden, milliseconden of microseconden telt,
@@ -67,29 +63,20 @@ Gebruik voor:
 - ordinalen
 - tellingen
 
-### Reëel getal
-
-Continue, fysiek meetbare hoeveelheid.
-
-Gebruik voor:
-
-- vermogen
-- spanning
-- lengte
-- volume
-- snelheid
-
 ### Decimaal getal
 
-Exact afgesproken numerieke waarde.
+Afgesproken of vastgestelde numerieke waarde.
 
 Gebruik voor:
 
 - geldbedragen
 - tarieven
-- contractuele percentages
+- meetwaarden
 
-Dit type wordt gebruikt wanneer afronding of benadering niet is toegestaan.
+{: .note-title }
+> Reëel getal
+>
+> Gegevens in de registers hebben een rechtsgevolg: het zijn altijd overeengekomen of vastgestelde waarden. Daarom kennen ze een eindige precisie en komen reële getallen niet voor.
 
 ### Waarheidswaarde
 

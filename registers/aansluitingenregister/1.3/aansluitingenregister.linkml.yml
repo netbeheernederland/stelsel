@@ -170,12 +170,12 @@ classes:
         required: true
       x-coördinaat:
         description: oost-westpositie van een punt in het Rijksdriehoeksstelsel (RD)
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: m
       y-coördinaat:
         description: noord-zuidpositie van een punt in het Rijksdriehoeksstelsel (RD)
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: m
       # relaties
@@ -216,7 +216,7 @@ classes:
         range: Waar of onwaar
       nominale waarde:
         description: hoeveelheid spanning of stroom waarvoor de aftakking is ontworpen, en die in combinatie met de waarde van de aftakking aan de andere zijde de overzetverhouding vormt
-        range: Reëel getal
+        range: Decimaal getal
         comments:
           - "Eenheid: volt (V) of ampère (A)."
       zijde:
@@ -379,12 +379,12 @@ classes:
         description: bedrijf dat industrieel goederen vervaardigt
       meetbereik bovengrens:
         description: maximale belasting waarbij de meettransformator de maximaal toelaatbare meetfout behorend bij de nauwkeurigheidsklasse niet overschrijdt
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: V.A
       meetbereik ondergrens:
         description: minimale belasting waarbij de meettransformator de maximaal toelaatbare meetfout behorend bij de nauwkeurigheidsklasse niet overschrijdt
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: V.A
       nauwkeurigheidsklasse:
@@ -392,7 +392,7 @@ classes:
         range: Nauwkeurigheidsklasse
       nominaal vermogen:
         description: maximaal vermogen bij continu gebruik waarbij een maximaal rendement wordt behaald
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: V.A
       serienummer:
@@ -499,7 +499,7 @@ classes:
         range: Any
         any_of:
           - range: Niet-numerieke aansluitcapaciteit
-          - range: Reëel getal
+          - range: Decimaal getal
       aansluitspanning of leveringsdruk:
         description: nominale spanning of druk op het overdrachtspunt
         comments:
@@ -508,7 +508,7 @@ classes:
           - nce:hoofdstuk=13&paragraaf=13.1&artikel=13.1&g=2023-06-10
           - iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.4&g=2023-06-28
           - iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.5&g=2023-06-28
-        range: Reëel getal
+        range: Decimaal getal
       energierichting:
         description: richting waarin energie kan stromen over het overdrachtspunt
         broad_mappings:
@@ -532,7 +532,7 @@ classes:
           - In geval van een door de netbeheerder geplaatste LS-hoofdzekering.
         see_also:
           - iceg:hoofdstuk=2&paragraaf=2.11&artikel=2.11.4&g=2023-06-28
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: A
       # relaties
@@ -567,7 +567,7 @@ classes:
       trafocorrectiefactor:
         description: factor waarmee vermenigvuldigd moet worden om de meetwaarde te corrigeren voor energieverlies in de MS/LS-transformator, indien deze zich bevindt tussen het overdrachtspunt en het meetpunt
         source: mce:hoofdstuk=4&paragraaf=4.3&sub-paragraaf=4.3.1&artikel=4.3.1.3&g=2022-10-25
-        range: Reëel getal
+        range: Decimaal getal
       soort meetzekering:
         description: aanduiding van een verzameling meetzekeringen die een gemeenschappelijk karakter hebben
         source: mce:hoofdstuk=4&paragraaf=4.3&sub-paragraaf=4.3.2&artikel=4.3.2.4&g=2022-10-25
@@ -583,7 +583,7 @@ classes:
         source: mce:hoofdstuk=4&paragraaf=4.3&sub-paragraaf=4.3.2&artikel=4.3.2.4&g=2022-10-25
         comments:
           -  In afwijking van de Meetcode elektriciteit spreken we niet van 'smeltveiligheid' om ook zekeringen die niet smelten in te sluiten.
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: A
   Primair deel gas- of waterstofmeetinrichting:
@@ -597,7 +597,7 @@ classes:
         description: afstand tussen de flenzen waartussen het secundaire gedeelte van de meetinrichting kan worden geplaatst
         comments:
           - Ook bekend als inbouwmaat.
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: mm
       flensdrukklasse:
@@ -608,7 +608,7 @@ classes:
         range: Flensmaat
       geregelde meetdruk:
         description: spanning van het gas of de waterstof, indien deze speciaal ten behoeve van het secundaire gedeelte van de meetinrichting wordt geregeld
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: mbar
       meetdruk geregeld:
@@ -618,7 +618,7 @@ classes:
         description: doorsnede van het schroefdraad waarop het secundaire gedeelte van de meetinrichting kan worden geplaatst
         comments:
           - Het secundaire gedeelte van de meetinrichting wordt óf op een schroefdraad óf tussen twee flenzen geplaatst.
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: "[in_i]"
   Primair deel meetinrichting:
@@ -667,12 +667,12 @@ classes:
         range: Geheel getal
       aderdoorsnede:
         description: oppervlakte van een elektrisch geleidende draad bij een doorsnijding loodrecht op de lengterichting
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: mm2
       lengte:
         description: afmeting van de grootste kant van de kabel
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: m
       # relaties
@@ -697,7 +697,7 @@ classes:
         description: maximaal complex vermogen dat de transformator permanent kan leveren zonder de in de normen vastgelegde temperatuurlimieten te overschrijden
         comments:
           - Ook wel bekend als rated thermal limiting output (Sth).
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: V.A
   Stroommeettransformator:
@@ -708,14 +708,14 @@ classes:
     attributes:
       overbelastbaarheid:
         description: maximale continue belasting van de meettransformator die geen schade veroorzaakt, uitgedrukt als factor van de nominale belasting - 100%
-        range: Reëel getal
+        range: Decimaal getal
         unit:
           ucum_code: "%"
       overstroomfactor:
         description: verhouding van de primaire kortsluitstroom en de primaire nominale stroom van de stroomtransformator
         comments:
           - Ook bekend als factor of security (FS) en instrumentsveiligheidsfactor.
-        range: Reëel getal
+        range: Decimaal getal
   Tarieftoepassing:
     class_uri: Tarieftoepassing
     description: tariefregel die voor een aansluiting vastlegt welke tariefcomponent geldt en hoe vaak deze in rekening wordt gebracht

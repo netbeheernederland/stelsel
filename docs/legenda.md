@@ -70,7 +70,7 @@ Een entiteit die wordt omsloten door een andere entiteit is daarvan een speciali
 
 Standaard geldt dat de combinatie van identificerende eigenschappen en relaties (`#`) op de omvattende entiteit uniek is over alle specialisaties heen. Soms is die combinatie echter alleen uniek binnen elke afzonderlijke specialisatie. In dat geval spreken we van lokale identificatie en beginnen de namen van de specialisaties met een `#`.
 
-## Tijdsaspecten
+## Tijdlijnen
 
 Sommige entiteiten veranderen in de tijd, zoals de verzwaring van een aansluiting. Dat moment in de werkelijkheid valt vaak niet samen met het moment waarop de wijziging wordt geregistreerd. Als het van belang is om die werkelijke overgangen vast te leggen, staat er een kloksymbool (`⏲`) achter de entiteitnaam. Dit heet een geldigheidstijdlijn. Daarmee kunnen we situaties in het verleden met terugwerkende kracht corrigeren en verwachte toekomstige situaties alvast vastleggen.
 

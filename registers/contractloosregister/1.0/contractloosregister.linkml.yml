@@ -175,7 +175,7 @@ classes:
         required: true
       afgenomen volume:
         description: hoeveelheid van het energienet onttrokken energie in kWh voor elektriciteit of m3 voor gas
-        range: Reëel getal
+        range: Decimaal getal
       datum laatste tellerstand:
         description: dag waarop de (eventueel berekende) tellerstand betrekking heeft die als basis is gebruikt om het afgenomen volume te bepalen
         range: Datum

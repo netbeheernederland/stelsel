@@ -13,9 +13,6 @@ types:
   Geheel getal:
     description: telbare hoeveelheid zonder decimalen
 
-  Reëel getal:
-    description: continue, fysiek meetbare hoeveelheid
-
   Decimaal getal:
     description: exact afgesproken numerieke waarde
 
