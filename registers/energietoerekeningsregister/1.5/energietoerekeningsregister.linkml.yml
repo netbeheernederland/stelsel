@@ -1,7 +1,7 @@
 id: https://modellen.netbeheernederland.nl/stelsel/registers/energietoerekeningsregister
 name: energietoerekeningsregister
 title: Energietoerekeningsregister
-version: "1.6-draft"
+version: "1.5"
 description: Het energietoerekeningsregister bevat de verklaringen van netbeheerders over de uitgewisselde energie die marktpartijen toebehoort zodat zij deze kunnen verrekenen.
 see_also:
   - iceg:hoofdstuk=7&z=2025-01-01&g=2025-01-01
@@ -48,6 +48,7 @@ classes:
       - eindmoment
       - eenheid
       - energierichting
+      - grootheid
       - proces
       - tariefperiode
     slot_usage:
